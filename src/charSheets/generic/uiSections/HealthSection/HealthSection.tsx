@@ -21,15 +21,6 @@ const arr: [keyof Health, string][] = [
   ["incapacitated", ""],
 ];
 
-const iconMap: Record<number, string> = {
-  0: "images/injure_no.svg",
-  1: "images/injure_wound.svg",
-  2: "images/injure_deadly.svg",
-  3: "images/injure_aggravated.svg",
-};
-
-const healthIconStateNumber = Object.keys(iconMap).length;
-
 export const HealthSection = memo(function HealthSection(
   props: HealthSectionProps,
 ) {
@@ -49,13 +40,13 @@ export const HealthSection = memo(function HealthSection(
         <div className="tw-flex tw-justify-center">
           <div className="tw-w-36"></div>
           <div
-            className="tw-w-5 tw-text-center"
+            className="health-column tw-w-6 tw-text-center"
             title={t("charsheet.status.health-real-long")}
           >
             {t("charsheet.status.health-real-short")}
           </div>
           <div
-            className="tw-w-5 tw-text-center"
+            className="health-column tw-w-6 tw-text-center"
             title={t("charsheet.status.health-chimerical-long")}
           >
             {t("charsheet.status.health-chimerical-short")}
@@ -69,26 +60,24 @@ export const HealthSection = memo(function HealthSection(
           className="health-stat tw-flex tw-justify-center tw-mb-1 print:tw-mb-0"
           aria-labelledby={`healthLevel.label.${name}`}
         >
-          <label className="tw-mb-0" id={`healthLevel.label.${name}`}>
+          <span className="tw-mb-0" id={`healthLevel.label.${name}`}>
             <span className="health-stat-label tw-text-sm tw-inline-block tw-w-28">
               {t(`charsheet.status.${name}`)}
             </span>
             <span className="health-stat-sublabel tw-text-sm tw-text-center tw-inline-block tw-w-8">
               {sublabel}
             </span>
-          </label>
+          </span>
           <HealthInput
-            name={`healthLevel.${name}`}
+            label={t("charsheet.status.health-real-long")}
             value={health[name]}
-            onClick={(value) => setHealth(name, value % healthIconStateNumber)}
+            onClick={(value) => setHealth(name, value)}
           />
           {variant === "changeling" && (
             <HealthInput
-              name={`healthLevel.chimerical.${name}`}
+              label={t("charsheet.status.health-chimerical-long")}
               value={healthChimerical[name]}
-              onClick={(value) =>
-                setHealthChimerical(name, value % healthIconStateNumber)
-              }
+              onClick={(value) => setHealthChimerical(name, value)}
             />
           )}
         </div>

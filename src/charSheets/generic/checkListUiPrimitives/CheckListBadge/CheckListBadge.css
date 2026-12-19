@@ -1,16 +1,17 @@
-input.CheckListBadge {
+.CheckListBadge {
   appearance: none;
-  background: rgb(220, 53, 69);
+  background: var(--bs-danger);
   width: 0.75rem;
   height: 0.75rem;
   display: inline-block;
+  flex-shrink: 0;
   padding: 0.2rem 0.3rem;
   box-sizing: content-box;
   border-radius: 0.25rem;
   margin-top: 0.25rem;
 }
 
-input.CheckListBadge::after {
+.CheckListBadge::after {
   content: "";
   width: 0.75rem;
   height: 0.75rem;
@@ -20,11 +21,11 @@ input.CheckListBadge::after {
   background-color: white;
 }
 
-input.CheckListBadge:checked::after {
+.CheckListBadge[data-checked="true"]::after {
   -webkit-mask: url("../../../../../images/circle-check-solid.svg");
   mask: url("../../../../../images/circle-check-solid.svg");
 }
 
-input.CheckListBadge:checked {
-  background: rgb(40, 167, 69);
+.CheckListBadge[data-checked="true"] {
+  background: var(--bs-success);
 }

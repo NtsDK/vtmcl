@@ -61,11 +61,15 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
     state: CharSheet,
     [itemName, value]: [keyof Profile, string],
   ): CharSheet {
-    return mutateObj(
-      state,
-      "profile",
-      mutateObj(state.profile, itemName, value),
-    );
+    const profile = mutateObj(state.profile, itemName, value);
+    const next = mutateObj(state, "profile", profile);
+    if (itemName === "generation") {
+      const limit = getLimits(next).bloodPerTurnLimit;
+      if (limit !== getLimits(state).bloodPerTurnLimit) {
+        next.state = { ...state.state, bloodPerTurn: String(limit) };
+      }
+    }
+    return next;
   },
   setAttribute(
     state: CharSheet,

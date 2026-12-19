@@ -25,7 +25,14 @@ export const enTranslation: TranslationInfo = {
   },
   errors: {
     "error-on-file-loading": "Error on file loading",
-    "check-developer-console": "Check developer console",
+    invalidFile:
+      "Choose a JSON file exported from this app. Your current sheet is unchanged.",
+    unreadable:
+      "The saved sheet could not be read. Autosave is off to protect the original data. Download your sheet before leaving.",
+    unsaved:
+      "Changes could not be saved in the browser. Download your sheet before leaving.",
+    invalidImage: "Could not open the image. Choose a different file.",
+    fullscreen: "Full screen is unavailable.",
   },
   "visual-settings": {
     header: "Visual Settings",
@@ -66,6 +73,9 @@ export const enTranslation: TranslationInfo = {
     possessions: "Possessions",
   },
   common: {
+    yes: "Yes",
+    no: "No",
+    close: "Close",
     to: "to",
     ok: "OK",
     cancel: "Cancel",

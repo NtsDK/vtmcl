@@ -36,26 +36,28 @@ export const RangeInput2 = memo(function RangeInput2<DataContext>(
     function (event: React.MouseEvent<HTMLInputElement, MouseEvent>) {
       const { index } = event.currentTarget.dataset;
       const indexNum = Number(index);
-      onClick(indexNum === value ? indexNum - 1 : indexNum, dataContext);
+      const next = indexNum === value ? Math.max(0, indexNum - 1) : indexNum;
+      const group = event.currentTarget.parentElement;
+      onClick(next, dataContext);
+      if (event.detail === 0 && next !== indexNum) {
+        requestAnimationFrame(() => {
+          group
+            ?.querySelector<HTMLInputElement>(":checked")
+            ?.focus({ preventScroll: true });
+        });
+      }
     },
     [value, onClick, dataContext],
   );
 
-  const style = useMemo(() => {
-    const cellWidth = 1.0 * multiplier;
-    const cellHeight = 1.25 * multiplier;
-    return {
-      display: "inline-grid",
-      gridTemplateRows:
-        splitEvery === undefined
-          ? `${cellHeight}rem`
-          : `repeat(${Math.ceil(max / splitEvery)}, ${cellHeight}rem)`,
-      gridTemplateColumns:
-        splitEvery === undefined
-          ? `repeat(${max}, ${cellWidth}rem)`
-          : `repeat(${splitEvery}, ${cellWidth}rem)`,
-    };
-  }, [splitEvery, max, multiplier]);
+  const style = useMemo(
+    () =>
+      ({
+        "--columns": splitEvery ?? max,
+        "--scale": multiplier,
+      }) as React.CSSProperties,
+    [splitEvery, max, multiplier],
+  );
 
   const onChange = useCallback(() => {}, []);
 
@@ -64,9 +66,9 @@ export const RangeInput2 = memo(function RangeInput2<DataContext>(
       className={classNames(
         "RangeInput2 tw-text-center tw-leading-4 print:tw-leading-3",
         className,
-      )} //
+      )}
     >
-      <div className="" style={style}>
+      <div className="rating-grid" style={style}>
         {R.range(0, max + 1).map((index) => {
           return (
             <input
@@ -80,7 +82,7 @@ export const RangeInput2 = memo(function RangeInput2<DataContext>(
               onClick={onClickWrapper}
               data-index={index}
               data-variant={variant}
-              checked={index === value}
+              checked={index === Math.min(max, Math.max(0, value))}
               onChange={onChange}
             />
           );

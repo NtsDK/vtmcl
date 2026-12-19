@@ -20,7 +20,7 @@ export const initialVtMState: VtMState = {
   bearingModifier: "",
 
   bloodpool: 0,
-  bloodPerTurn: "",
+  bloodPerTurn: "1",
 
   weakness: "",
 };

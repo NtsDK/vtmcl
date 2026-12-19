@@ -1,12 +1,11 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import classnames from "classnames";
 import Button from "react-bootstrap/cjs/Button";
 import * as R from "ramda";
 import { useTranslation } from "react-i18next";
 
-import { useCharSheetStorage } from "../../../../charSheets/root/services/storageAdapter";
+import { useStore } from "../../../../charSheets/root/services/store";
 import {
-  CharSheet,
   FreebiePointItem,
   FreebiePointsConfig,
 } from "../../../../charSheets/root/domain";
@@ -40,11 +39,12 @@ export function FreebiePointsPanel(
   const { className, freebiePointsConfig } = props;
   const { t } = useTranslation();
 
-  const { charSheet, setCharSheet } = useCharSheetStorage();
-
-  const [prevCharSheet, setPrevCharSheet] = useState<CharSheet | undefined>(
-    undefined,
-  );
+  const {
+    charSheet,
+    setCharSheet,
+    freebieStart: prevCharSheet,
+    setFreebieStart: setPrevCharSheet,
+  } = useStore();
 
   const freebiePointsStatus = useMemo<FreebiePointStats>(() => {
     if (prevCharSheet === undefined) {
@@ -151,7 +151,6 @@ export function FreebiePointsPanel(
               className="custom-btn-bg-color tw-w-32 tw-flex-0"
               onClick={() => {
                 setCharSheet(prevCharSheet);
-                setPrevCharSheet(undefined);
               }}
             >
               {t("common.cancel")}

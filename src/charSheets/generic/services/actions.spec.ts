@@ -16,6 +16,24 @@ describe("genericActions", () => {
     expect(charSheet.profile.clan).toBe("2233");
   });
 
+  it("updates blood per turn when generation changes the limit", () => {
+    const sheet = reduce(initialCharSheet, {
+      type: "setProfileItem",
+      props: ["generation", "4-е"],
+    });
+    expect(sheet.state.bloodPerTurn).toBe("10");
+    const edited = reduce(sheet, {
+      type: "setState",
+      props: ["bloodPerTurn", "8"],
+    });
+    const translated = reduce(edited, {
+      type: "setProfileItem",
+      props: ["generation", "4th"],
+    });
+    expect(translated.state.bloodPerTurn).toBe("8");
+    expect(initialCharSheet.state.bloodPerTurn).toBe("1");
+  });
+
   it("setAttribute", () => {
     expect(initialCharSheet.attributes.appearance).toBe(1);
     const charSheet = reduce(initialCharSheet, {

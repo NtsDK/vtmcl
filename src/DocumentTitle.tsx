@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 
 export default function DocumentTitle({
   title,
@@ -6,11 +6,9 @@ export default function DocumentTitle({
 }: {
   title: string;
   children: ReactNode;
-}) {
-  return (
-    <>
-      <title>{title}</title>
-      {children}
-    </>
-  );
+}): ReactNode {
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+  return children;
 }

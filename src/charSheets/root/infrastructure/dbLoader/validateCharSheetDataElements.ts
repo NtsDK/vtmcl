@@ -152,13 +152,13 @@ export const realmsSchema: JSONSchemaType<Realms> = {
 export const healthSchema: JSONSchemaType<Health> = {
   type: "object",
   properties: {
-    bruised: { type: "number" },
-    hurt: { type: "number" },
-    injured: { type: "number" },
-    wounded: { type: "number" },
-    mauled: { type: "number" },
-    crippled: { type: "number" },
-    incapacitated: { type: "number" },
+    bruised: { type: "integer", minimum: 0, maximum: 3 },
+    hurt: { type: "integer", minimum: 0, maximum: 3 },
+    injured: { type: "integer", minimum: 0, maximum: 3 },
+    wounded: { type: "integer", minimum: 0, maximum: 3 },
+    mauled: { type: "integer", minimum: 0, maximum: 3 },
+    crippled: { type: "integer", minimum: 0, maximum: 3 },
+    incapacitated: { type: "integer", minimum: 0, maximum: 3 },
   },
   required: [
     "bruised",

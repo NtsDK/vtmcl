@@ -1,19 +1,11 @@
-import React, { ChangeEvent, memo } from "react";
+import React, { memo, useRef } from "react";
 import Button from "react-bootstrap/cjs/Button";
 import { useTranslation } from "react-i18next";
 
+import { useImageUpload } from "../../../../ui/useImageUpload";
 import { AppearanceService } from "../../application/ports";
 
 interface CharacterImageSectionProps extends AppearanceService {}
-
-// @ts-ignore
-function uploadDatabaseFile(evt) {
-  const input = evt.target.querySelector("input");
-  if (input) {
-    input.value = "";
-    input.click();
-  }
-}
 
 export const CharacterImageSection = memo(function CharacterImageSection(
   props: CharacterImageSectionProps,
@@ -21,18 +13,8 @@ export const CharacterImageSection = memo(function CharacterImageSection(
   const { characterImage, setCharacterImage } = props;
   const { t } = useTranslation();
 
-  function readImage(event: ChangeEvent<HTMLInputElement>) {
-    const reader = new FileReader();
-    reader.onload = (readerEvent) => {
-      const imageData = readerEvent.target?.result;
-      if (typeof imageData === "string") {
-        setCharacterImage(imageData);
-      }
-    };
-    if (event.target.files && event.target.files[0]) {
-      reader.readAsDataURL(event.target.files[0]);
-    }
-  }
+  const input = useRef<HTMLInputElement>(null);
+  const readImage = useImageUpload(setCharacterImage);
 
   return (
     <div className="CharacterImageSection">
@@ -43,22 +25,19 @@ export const CharacterImageSection = memo(function CharacterImageSection(
           alt={t("charsheet.characterImage")}
         />
       )}
+      <input
+        ref={input}
+        hidden
+        type="file"
+        accept="image/*"
+        aria-labelledby="uploadCharacterImageButton"
+        onChange={readImage}
+      />
       <Button
-        className="tw-bg-transparent hover:tw-bg-transparent
-          tw-outline-1 tw-outline tw-outline-slate-700
-          tw-border-transparent tw-text-slate-700
-          hover:tw-text-slate-700
-          "
+        className="custom-btn-bg-color print:tw-hidden"
         id="uploadCharacterImageButton"
-        onClick={uploadDatabaseFile}
+        onClick={() => input.current?.click()}
       >
-        <input
-          type="file"
-          className="tw-hidden"
-          tabIndex={-1}
-          aria-labelledby="uploadCharacterImageButton"
-          onChange={readImage}
-        />
         {t("charsheet.uploadCharacterImage")}
       </Button>
     </div>

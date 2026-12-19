@@ -14,19 +14,17 @@ interface CreateDatabaseButtonProps extends CharSheetStorageService {
   className?: string;
 }
 
-export function CreateDatabaseButton(props: CreateDatabaseButtonProps) {
+export function CreateDatabaseButton(
+  props: CreateDatabaseButtonProps,
+): React.JSX.Element {
   const { t } = useTranslation();
   const [showModal, setShowModal] = useState(false);
 
   const { setCharSheet, className } = props;
 
-  function setEmptyCharSheet() {
-    setCharSheet(R.clone(initialCharSheet));
-  }
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  function onSubmit(e: FormEvent<HTMLFormElement>): void {
     e.preventDefault();
-    setEmptyCharSheet();
+    setCharSheet(R.clone(initialCharSheet));
     setShowModal(false);
   }
 
@@ -41,10 +39,14 @@ export function CreateDatabaseButton(props: CreateDatabaseButtonProps) {
       >
         {t("actionMenu.create-database")}
       </Dropdown.Item>
-      <Modal show={showModal} onHide={() => setShowModal(false)}>
+      <Modal
+        aria-labelledby="create-sheet-title"
+        show={showModal}
+        onHide={() => setShowModal(false)}
+      >
         <Form onSubmit={onSubmit}>
-          <Modal.Header closeButton>
-            <Modal.Title>
+          <Modal.Header closeButton closeLabel={t("common.close")}>
+            <Modal.Title id="create-sheet-title">
               {t("actionMenu.create-database-modal-title")}
             </Modal.Title>
           </Modal.Header>

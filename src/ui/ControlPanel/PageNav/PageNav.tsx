@@ -1,7 +1,7 @@
 import React from "react";
 import "./PageNav.css";
 import Nav from "react-bootstrap/cjs/Nav";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import classnames from "classnames";
 
@@ -13,13 +13,12 @@ export function PageNav(props: PageNavProps): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 
-  // from
-  // https://stackoverflow.com/questions/35687353/react-bootstrap-link-item-in-a-navitem
+  const { pathname } = useLocation();
   return (
     <Nav as="nav" className={classnames("PageNav", className)}>
       <Nav.Link
         as={NavLink}
-        to="/charsheet"
+        to={pathname === "/" ? "/" : "/charsheet"}
         className="tw-px-5 tw-py-3 tw-text-gray-900"
       >
         {t("charsheet.charsheet")}

@@ -12,7 +12,7 @@ interface LangButtonProps {
   className?: string;
 }
 
-export function LangButton(props: LangButtonProps) {
+export function LangButton(props: LangButtonProps): React.JSX.Element {
   const { t } = useTranslation();
   const { lang, className } = props;
 
@@ -20,6 +20,7 @@ export function LangButton(props: LangButtonProps) {
     <Dropdown.Item
       as="button"
       type="button"
+      aria-pressed={i18n.language === lang}
       onClick={() => i18n.changeLanguage(lang)}
       className={classnames("LangButton", className)}
     >

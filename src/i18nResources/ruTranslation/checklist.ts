@@ -1,6 +1,6 @@
 export const checklist = {
   header: "Чеклист создания персонажа",
-  fix: "Фикс",
+  fix: "Исправить",
   // rules
   "attribute-dots": "Точки по характеристикам {{expected}} (факт\xa0{{value}})",
   "ability-dots": "Точки по способностям {{expected}} (факт\xa0{{value}})",

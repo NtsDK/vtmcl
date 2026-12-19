@@ -1,6 +1,5 @@
 import React from "react";
 import Accordion from "react-bootstrap/cjs/Accordion";
-import Card from "react-bootstrap/cjs/Card";
 import { useTranslation } from "react-i18next";
 import classnames from "classnames";
 
@@ -8,8 +7,6 @@ import { AccordionToggle } from "../../../uiLib/AccordionToggle";
 import { useExternalPresetProps } from "../../../charSheets";
 
 import { FreebiePointsPanel } from "./FreebiePointsPanel/FreebiePointsPanel";
-
-// import { FreebiePointsPanel } from "./FreebiePointsPanel";
 
 interface GameUtilsPanelProps {
   className?: string;
@@ -36,10 +33,9 @@ export function GameUtilsPanel(
     >
       <Accordion className="tw-sticky tw-top-0">
         {CheckList && (
-          <Card className="tw-bg-gray-200">
+          <Accordion.Item eventKey="0">
             <AccordionToggle
               ariaId="checklist-toggle"
-              eventKey="0"
               title={t("checklist.header")}
               ariaControls="checklist-panel"
             />
@@ -54,13 +50,12 @@ export function GameUtilsPanel(
                 <CheckList />
               </div>
             </Accordion.Collapse>
-          </Card>
+          </Accordion.Item>
         )}
         {freebiePointsConfig && (
-          <Card className="tw-bg-gray-200">
+          <Accordion.Item eventKey="1">
             <AccordionToggle
               ariaId="freebie-points-toggle"
-              eventKey="1"
               title={t("freebiePoints.header")}
               ariaControls="freebie-points-panel"
             />
@@ -73,7 +68,7 @@ export function GameUtilsPanel(
             >
               <FreebiePointsPanel freebiePointsConfig={freebiePointsConfig} />
             </Accordion.Collapse>
-          </Card>
+          </Accordion.Item>
         )}
       </Accordion>
     </aside>

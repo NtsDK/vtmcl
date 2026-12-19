@@ -7,15 +7,16 @@ export function saveCharSheetInLS(charSheet: CharSheet): void {
   localStorage.setItem(LS_KEY, JSON.stringify(serverDbForJson));
 }
 
-export function getCharSheetFromLS(): CharSheet | null {
-  const str = localStorage.getItem(LS_KEY);
-  if (str === null) {
-    return null;
-  }
+export type SavedSheet = { sheet: CharSheet | null; unreadable: boolean };
+
+export function getCharSheetFromLS(): SavedSheet {
   try {
-    return strToCharSheet(str);
-  } catch (error) {
-    console.log("Ошибка разбора данных из local storage 2", str, error);
+    const str = localStorage.getItem(LS_KEY);
+    return {
+      sheet: str === null ? null : strToCharSheet(str),
+      unreadable: false,
+    };
+  } catch {
+    return { sheet: null, unreadable: true };
   }
-  return null;
 }

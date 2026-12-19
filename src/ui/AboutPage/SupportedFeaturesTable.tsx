@@ -21,7 +21,7 @@ export function SupportedFeaturesTable(
   return (
     <div className={classnames("SupportedFeaturesTable", className)}>
       <h2 className="tw-text-lg">{t("about.supported-features")}</h2>
-      <Table>
+      <Table responsive>
         <thead>
           <tr>
             <th>{t("about.char-sheet-type")}</th>
