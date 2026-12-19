@@ -13,7 +13,7 @@ interface VirtuesSectionProps extends VirtuesService {
 const virtuesArr: (keyof Virtues)[] = ["conscience", "self_control", "courage"];
 
 export const VirtuesSection = memo(function VirtuesSection(
-  props: VirtuesSectionProps
+  props: VirtuesSectionProps,
 ) {
   const { className, setVirtue, virtues } = props;
   const { t } = useTranslation();

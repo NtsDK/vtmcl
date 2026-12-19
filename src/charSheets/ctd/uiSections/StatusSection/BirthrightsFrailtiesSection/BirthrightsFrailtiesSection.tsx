@@ -1,5 +1,6 @@
 import React, { memo } from "react";
 import { useTranslation } from "react-i18next";
+
 import { StatusService } from "../../../../generic/application/ports";
 import { TextAreaSection } from "../../../../generic/uiPrimitives";
 
@@ -9,7 +10,7 @@ interface BirthrightsFrailtiesSectionProps extends StatusService {
 
 export const BirthrightsFrailtiesSection = memo(
   function BirthrightsFrailtiesSection(
-    props: BirthrightsFrailtiesSectionProps
+    props: BirthrightsFrailtiesSectionProps,
   ) {
     const { t } = useTranslation();
     const { className, state, setState } = props;
@@ -23,5 +24,5 @@ export const BirthrightsFrailtiesSection = memo(
         rows={7}
       />
     );
-  }
+  },
 );

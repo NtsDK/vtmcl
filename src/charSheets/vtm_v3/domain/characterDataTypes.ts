@@ -1,9 +1,9 @@
 import {
+  DisciplinePaths,
+  Disciplines,
+  Rituals,
   VtMProfile,
   VtMState,
-  Disciplines,
-  DisciplinePaths,
-  Rituals,
 } from "../../vtm/domain";
 
 export interface VtM_V3Profile extends VtMProfile {}

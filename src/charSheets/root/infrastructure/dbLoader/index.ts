@@ -20,11 +20,11 @@ export function strToCharSheet(str: string): CharSheet {
           console.error(
             "errors.error-on-file-loading",
             dbObj,
-            JSON.stringify(validateCharSheetInJson.errors, null, "  ")
+            JSON.stringify(validateCharSheetInJson.errors, null, "  "),
           );
           throw new Error(
             "Ошибка в мигрированной версии листа персонажа " +
-              JSON.stringify(validateCharSheetInJson.errors, null, "  ")
+              JSON.stringify(validateCharSheetInJson.errors, null, "  "),
           );
         }
 
@@ -33,7 +33,7 @@ export function strToCharSheet(str: string): CharSheet {
         console.error("errors.error-on-file-loading", dbObj, error);
         throw new Error(
           "Ошибка в мигрированной версии листа персонажа " +
-            JSON.stringify(validateCharSheetInJson.errors, null, "  ")
+            JSON.stringify(validateCharSheetInJson.errors, null, "  "),
         );
       }
     }
@@ -41,7 +41,7 @@ export function strToCharSheet(str: string): CharSheet {
   } catch (error) {
     console.log("Ошибка разбора данных", str, error);
     throw new Error(
-      "Ошибка разбора данных" + JSON.stringify(error, null, "  ")
+      "Ошибка разбора данных" + JSON.stringify(error, null, "  "),
     );
   }
 }

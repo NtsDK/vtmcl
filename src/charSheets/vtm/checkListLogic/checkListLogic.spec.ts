@@ -5,9 +5,9 @@ import { initialDisciplines, initialVtMState } from "../services/initialValues";
 
 import {
   checkBloodpool,
-  checkVampireWillpower,
-  checkHumanity,
   checkDisciplines,
+  checkHumanity,
+  checkVampireWillpower,
   EXPECTED_DISCIPLINE_DOTS,
 } from "./index";
 
@@ -91,7 +91,7 @@ describe("Vampire character checks", () => {
     it("Disciplines zero - invalid", () => {
       const disciplines = R.clone(initialDisciplines);
       expect(
-        checkDisciplines(disciplines, EXPECTED_DISCIPLINE_DOTS)
+        checkDisciplines(disciplines, EXPECTED_DISCIPLINE_DOTS),
       ).toStrictEqual({
         value: 0,
         checked: false,
@@ -107,10 +107,10 @@ describe("Vampire character checks", () => {
         {
           name: "223322",
           value: 1,
-        }
+        },
       );
       expect(
-        checkDisciplines(disciplines, EXPECTED_DISCIPLINE_DOTS)
+        checkDisciplines(disciplines, EXPECTED_DISCIPLINE_DOTS),
       ).toStrictEqual({
         value: 2,
         checked: false,
@@ -126,10 +126,10 @@ describe("Vampire character checks", () => {
         {
           name: "223322",
           value: 2,
-        }
+        },
       );
       expect(
-        checkDisciplines(disciplines, EXPECTED_DISCIPLINE_DOTS)
+        checkDisciplines(disciplines, EXPECTED_DISCIPLINE_DOTS),
       ).toStrictEqual({
         value: 3,
         checked: true,
@@ -145,10 +145,10 @@ describe("Vampire character checks", () => {
         {
           name: "223322",
           value: 2,
-        }
+        },
       );
       expect(
-        checkDisciplines(disciplines, EXPECTED_DISCIPLINE_DOTS)
+        checkDisciplines(disciplines, EXPECTED_DISCIPLINE_DOTS),
       ).toStrictEqual({
         value: 5,
         checked: false,

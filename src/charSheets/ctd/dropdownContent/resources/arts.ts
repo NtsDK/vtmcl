@@ -1,12 +1,13 @@
 import * as R from "ramda";
 
-import { artsSource } from "./artsSource";
 import {
   generateEnRuEntities,
   generateSequence,
   makeTranslateFunction,
   sortStrArr,
 } from "../../../generic/dropdownContent";
+
+import { artsSource } from "./artsSource";
 
 const sourceArr = [...generateEnRuEntities(generateSequence(2, artsSource))];
 

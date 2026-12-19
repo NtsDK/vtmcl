@@ -4,8 +4,8 @@ import { initialAbilities } from "../../../charSheets/root/services/initialValue
 import { abilitiesConfig as vampireAbilitiesConfig } from "../../vtm/presetSettings/abilitiesConfig";
 import { attributesConfig } from "../presetSettings/attributesConfig";
 import {
-  initialAttributes,
   initialAbilitiesExtension,
+  initialAttributes,
   initialBackgrounds,
   initialVirtues,
 } from "../services/initialValues";
@@ -30,8 +30,8 @@ describe("Common character checks", () => {
         checkAttributesFilled(
           attributes,
           attributesConfig,
-          EXPECTED_ATTRIBUTE_DOTS
-        )
+          EXPECTED_ATTRIBUTE_DOTS,
+        ),
       ).toStrictEqual({
         arr: [0, 0, 0],
         checked: false,
@@ -47,8 +47,8 @@ describe("Common character checks", () => {
         checkAttributesFilled(
           attributes,
           attributesConfig,
-          EXPECTED_ATTRIBUTE_DOTS
-        )
+          EXPECTED_ATTRIBUTE_DOTS,
+        ),
       ).toStrictEqual({
         arr: [2, 2, 2],
         checked: false,
@@ -67,8 +67,8 @@ describe("Common character checks", () => {
         checkAttributesFilled(
           attributes,
           attributesConfig,
-          EXPECTED_ATTRIBUTE_DOTS
-        )
+          EXPECTED_ATTRIBUTE_DOTS,
+        ),
       ).toStrictEqual({
         arr: [7, 5, 3],
         checked: true,
@@ -89,8 +89,8 @@ describe("Common character checks", () => {
         checkAttributesFilled(
           attributes,
           attributesConfig,
-          EXPECTED_ATTRIBUTE_DOTS
-        )
+          EXPECTED_ATTRIBUTE_DOTS,
+        ),
       ).toStrictEqual({
         arr: [9, 7, 5],
         checked: false,
@@ -107,8 +107,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          EXPECTED_ABILITY_DOTS
-        )
+          EXPECTED_ABILITY_DOTS,
+        ),
       ).toStrictEqual({
         arr: [0, 0, 0],
         checked: false,
@@ -126,8 +126,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          EXPECTED_ABILITY_DOTS
-        )
+          EXPECTED_ABILITY_DOTS,
+        ),
       ).toStrictEqual({
         arr: [7, 1, 0],
         checked: false,
@@ -148,8 +148,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          EXPECTED_ABILITY_DOTS
-        )
+          EXPECTED_ABILITY_DOTS,
+        ),
       ).toStrictEqual({
         arr: [18, 0, 0],
         checked: false,
@@ -164,8 +164,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          EXPECTED_ABILITY_DOTS
-        )
+          EXPECTED_ABILITY_DOTS,
+        ),
       ).toStrictEqual({
         arr: [0, 0, 0],
         checked: false,
@@ -182,8 +182,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          EXPECTED_ABILITY_DOTS
-        )
+          EXPECTED_ABILITY_DOTS,
+        ),
       ).toStrictEqual({
         arr: [6, 0, 0],
         checked: false,
@@ -203,8 +203,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          ABILITY_LIMIT
-        )
+          ABILITY_LIMIT,
+        ),
       ).toStrictEqual(true);
     });
 
@@ -219,8 +219,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          ABILITY_LIMIT
-        )
+          ABILITY_LIMIT,
+        ),
       ).toStrictEqual(true);
     });
     it("Main ability is greater than ABILITY_LIMIT - invalid", () => {
@@ -232,8 +232,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          ABILITY_LIMIT
-        )
+          ABILITY_LIMIT,
+        ),
       ).toStrictEqual(false);
     });
 
@@ -248,8 +248,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          ABILITY_LIMIT
-        )
+          ABILITY_LIMIT,
+        ),
       ).toStrictEqual(true);
     });
     it("Extra ability is bigger than ABILITY_LIMIT - invalid", () => {
@@ -261,8 +261,8 @@ describe("Common character checks", () => {
           abilities,
           vampireAbilitiesConfig,
           abilitiesExtension,
-          ABILITY_LIMIT
-        )
+          ABILITY_LIMIT,
+        ),
       ).toStrictEqual(false);
     });
   });
@@ -270,7 +270,7 @@ describe("Common character checks", () => {
     it("Empty backgrounds - invalid", () => {
       const backgrounds = R.clone(initialBackgrounds);
       expect(
-        checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS)
+        checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS),
       ).toStrictEqual({
         checked: false,
         value: 0,
@@ -286,10 +286,10 @@ describe("Common character checks", () => {
         {
           name: "223322",
           value: 1,
-        }
+        },
       );
       expect(
-        checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS)
+        checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS),
       ).toStrictEqual({
         checked: false,
         value: 2,
@@ -305,10 +305,10 @@ describe("Common character checks", () => {
         {
           name: "223322",
           value: 2,
-        }
+        },
       );
       expect(
-        checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS)
+        checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS),
       ).toStrictEqual({
         checked: true,
         value: 5,
@@ -324,10 +324,10 @@ describe("Common character checks", () => {
         {
           name: "223322",
           value: 3,
-        }
+        },
       );
       expect(
-        checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS)
+        checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS),
       ).toStrictEqual({
         checked: false,
         value: 6,

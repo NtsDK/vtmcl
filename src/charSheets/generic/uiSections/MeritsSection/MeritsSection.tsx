@@ -3,7 +3,6 @@ import classnames from "classnames";
 import { useTranslation } from "react-i18next";
 
 import { NameSection } from "../../uiPrimitives/NameSection";
-
 import { OptionGroup } from "../../../root/domain";
 import { MeritsNFlawsService } from "../../application/ports";
 
@@ -13,7 +12,7 @@ interface MeritsSectionProps extends MeritsNFlawsService {
 }
 
 export const MeritsSection = memo(function MeritsSection(
-  props: MeritsSectionProps
+  props: MeritsSectionProps,
 ) {
   const { t } = useTranslation();
   const { merits, addMerit, removeMerit, setMerit, meritOptions, className } =

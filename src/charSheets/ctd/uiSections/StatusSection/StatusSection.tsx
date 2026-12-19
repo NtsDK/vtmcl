@@ -4,10 +4,11 @@ import classnames from "classnames";
 
 import {
   ExperienceSection,
-  WillSection,
   HealthSection,
+  WillSection,
 } from "../../../generic/uiSections";
 import { Subheader } from "../../../generic/uiPrimitives";
+import { useHealth, useStatus } from "../../../generic/services/storageAdapter";
 
 import { GlamourSection } from "./GlamourSection";
 import { BanalitySection } from "./BanalitySection";
@@ -15,7 +16,6 @@ import { NightmareSection } from "./NightmareSection";
 import { AntitesisSection } from "./AntitesisSection";
 import { BirthrightsFrailtiesSection } from "./BirthrightsFrailtiesSection";
 import { ThresholdsSection } from "./ThresholdsSection";
-import { useHealth, useStatus } from "../../../generic/services/storageAdapter";
 
 interface StatusSectionProps {
   className?: string;

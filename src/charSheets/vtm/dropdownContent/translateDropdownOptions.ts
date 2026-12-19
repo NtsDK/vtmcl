@@ -14,7 +14,7 @@ import { translateConcept } from "./resources/concepts";
 export function translateDropdownOptions(
   store: StateStore,
   prevLanguage: string,
-  lng: string
+  lng: string,
 ): void {
   const {
     profile,
@@ -37,39 +37,39 @@ export function translateDropdownOptions(
 
   setProfileItem(
     "nature",
-    translateArchetype(profile.nature, prevLanguage, lng)
+    translateArchetype(profile.nature, prevLanguage, lng),
   );
   setProfileItem(
     "demeanor",
-    translateArchetype(profile.demeanor, prevLanguage, lng)
+    translateArchetype(profile.demeanor, prevLanguage, lng),
   );
   setProfileItem(
     "generation",
-    translateGeneration(profile.generation, prevLanguage, lng)
+    translateGeneration(profile.generation, prevLanguage, lng),
   );
   setProfileItem("clan", translateClan(profile.clan, prevLanguage, lng));
   setProfileItem(
     "concept",
-    translateConcept(profile.concept, prevLanguage, lng)
+    translateConcept(profile.concept, prevLanguage, lng),
   );
 
   // vampire
   backgrounds.forEach((background, index) => {
     setBackgroundName(
       index,
-      v20_translateBackground(background.name, prevLanguage, lng)
+      v20_translateBackground(background.name, prevLanguage, lng),
     );
   });
   disciplines.forEach((discipline, index) => {
     setDisciplineName(
       index,
-      translateDiscipline(discipline.name, prevLanguage, lng)
+      translateDiscipline(discipline.name, prevLanguage, lng),
     );
   });
   disciplinePaths.forEach((disciplinePath, index) => {
     setDisciplinePathName(
       index,
-      translateDisciplinePath(disciplinePath.name, prevLanguage, lng)
+      translateDisciplinePath(disciplinePath.name, prevLanguage, lng),
     );
   });
   rituals.forEach((ritual, index) => {

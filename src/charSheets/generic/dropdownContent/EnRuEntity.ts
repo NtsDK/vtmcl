@@ -24,7 +24,7 @@ export const enRuEntitySchema: JSONSchemaType<EnRuEntity> = {
 export const validateEnRuEntity = ajv.compile(enRuEntitySchema);
 
 export function* generateEnRuEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<EnRuEntity, void, unknown> {
   for (let value of gen) {
     const arr = value.split("\n  ");
@@ -33,13 +33,13 @@ export function* generateEnRuEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validateEnRuEntity.errors, null, "  ")
+        JSON.stringify(validateEnRuEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validateEnRuEntity.errors, null, "  ")
+          JSON.stringify(validateEnRuEntity.errors, null, "  "),
       );
     }
     yield el;

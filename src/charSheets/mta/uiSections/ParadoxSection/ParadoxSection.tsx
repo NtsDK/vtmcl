@@ -30,7 +30,7 @@ export const ParadoxSection = memo(function ParadoxSection(
         onClick={(value: number) => {
           if (linkQnP) {
             const quintessenceLimit = 20 - value;
-            if( state.quintessence > quintessenceLimit ) {
+            if (state.quintessence > quintessenceLimit) {
               setState("quintessence", quintessenceLimit);
             }
           }

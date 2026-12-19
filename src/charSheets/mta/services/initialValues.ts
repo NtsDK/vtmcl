@@ -1,9 +1,13 @@
-import { initialCommonAbilities, initialCommonProfile, initialCommonState } from "../../generic/services/initialValues";
+import {
+  initialCommonAbilities,
+  initialCommonProfile,
+  initialCommonState,
+} from "../../generic/services/initialValues";
 import { MtAAbilities, MtAProfile, MtAState, Spheres } from "../domain";
 
 export const initialMtAProfile: MtAProfile = {
   ...initialCommonProfile,
-  age:"",
+  age: "",
   sex: "",
   nature: "",
   demeanor: "",

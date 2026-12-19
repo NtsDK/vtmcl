@@ -18,7 +18,7 @@ export function RemoveEntityButton(props: RemoveEntityButtonProps) {
     <button
       className={classnames(
         "RemoveEntityButton tw-flex print:tw-hidden tw-w-6 tw-h-6 tw-justify-center tw-items-center",
-        className
+        className,
       )}
       onClick={onClick}
       aria-label={title}

@@ -5,9 +5,9 @@ import {
   FreebiePointsConfig,
 } from "../../../charSheets/root/domain";
 import {
-  sumAttributes,
   attributesConfig,
   sumAbilities,
+  sumAttributes,
   sumBackgrounds,
   willpowerRating,
 } from "../../generic/presetSettings";

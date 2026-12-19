@@ -2,13 +2,13 @@ import * as R from "ramda";
 
 import { strToNumber } from "../../../../lib/miscUtils";
 import {
-  generateEnRuEntities,
-  generateSequence,
-  makeTranslateFunction,
-  generateIdEnRuEntities,
-  sortStrArr,
-  IdEnRuEntity,
   EnRuEntity,
+  generateEnRuEntities,
+  generateIdEnRuEntities,
+  generateSequence,
+  IdEnRuEntity,
+  makeTranslateFunction,
+  sortStrArr,
 } from "../../../generic/dropdownContent";
 import {
   mentalFlawsSource,

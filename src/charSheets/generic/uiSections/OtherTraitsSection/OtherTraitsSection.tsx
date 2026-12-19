@@ -1,8 +1,8 @@
 import React, { memo } from "react";
-import { NameNumberSection } from "../../uiPrimitives/NameNumberSection";
-
 import classnames from "classnames";
 import { useTranslation } from "react-i18next";
+
+import { NameNumberSection } from "../../uiPrimitives/NameNumberSection";
 import { Limits } from "../../../root/domain";
 import { OtherTraitsService } from "../../application/ports";
 
@@ -12,7 +12,7 @@ interface OtherTraitsSectionProps extends OtherTraitsService {
 }
 
 export const OtherTraitsSection = memo(function OtherTraitsSection(
-  props: OtherTraitsSectionProps
+  props: OtherTraitsSectionProps,
 ) {
   const { t } = useTranslation();
   const {

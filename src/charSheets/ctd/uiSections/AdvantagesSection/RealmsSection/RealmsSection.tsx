@@ -1,9 +1,8 @@
 import React, { memo, useCallback } from "react";
-
 import classnames from "classnames";
 import { useTranslation } from "react-i18next";
-import { Realms } from "../../../domain";
 
+import { Realms } from "../../../domain";
 import { RangeInput2 } from "../../../../generic/uiPrimitives";
 import { RealmsService } from "../../../application/ports";
 
@@ -21,7 +20,7 @@ const realmsArr: (keyof Realms)[] = [
 ];
 
 export const RealmsSection = memo(function RealmsSection(
-  props: RealmsSectionProps
+  props: RealmsSectionProps,
 ) {
   const { className, realms, setRealm } = props;
   const { t } = useTranslation();
@@ -30,7 +29,7 @@ export const RealmsSection = memo(function RealmsSection(
     function setValue(value: number, realmName: keyof Realms) {
       setRealm(realmName, value);
     },
-    [setRealm]
+    [setRealm],
   );
 
   return (
@@ -43,7 +42,7 @@ export const RealmsSection = memo(function RealmsSection(
             "tw-text-sm tw-text-center print:tw-mb-0 tw-flex",
             {
               "tw-mb-1": index + 1 !== realmsArr.length,
-            }
+            },
           )}
           aria-labelledby={`realm.label.${item}`}
         >

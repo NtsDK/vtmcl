@@ -19,10 +19,7 @@ const ajv = new Ajv({
 });
 
 type DisciplinePathGroupName =
-  | "assamite_sorcery"
-  | "koldunic_sorcery"
-  | "necromancy"
-  | "thaumaturgy";
+  "assamite_sorcery" | "koldunic_sorcery" | "necromancy" | "thaumaturgy";
 
 interface DisciplinePathEntity {
   en: string;

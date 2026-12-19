@@ -1,37 +1,37 @@
 import { CommonFreebiePointName } from "../../generic/domain";
 import {
+  CtDAbilities,
+  CtDFreebiePointName,
+  CtDPresetName,
   CtDProfile,
   CtDState,
-  CtDAbilities,
-  CtDPresetName,
-  CtDFreebiePointName,
 } from "../../ctd/domain";
 import {
+  VtMAbilities,
+  VtMFreebiePointName,
+  VtMPresetName,
   VtMProfile,
   VtMState,
-  VtMAbilities,
-  VtMPresetName,
-  VtMFreebiePointName,
 } from "../../vtm/domain";
 import {
+  VtDAAbilities,
+  VtDAFreebiePointName,
+  VtDAPresetName,
   VtDAProfile,
   VtDAState,
-  VtDAAbilities,
-  VtDAPresetName,
-  VtDAFreebiePointName,
 } from "../../vtda/domain";
 import {
+  HH2Abilities,
+  HH2FreebiePointName,
+  HH2PresetName,
   HH2Profile,
   HH2State,
-  HH2Abilities,
-  HH2PresetName,
-  HH2FreebiePointName,
 } from "../../hh2/domain";
 import {
-  VtM_V3Profile,
-  VtM_V3State,
   VtM_V3Abilities,
   VtM_V3PresetName,
+  VtM_V3Profile,
+  VtM_V3State,
 } from "../../vtm_v3/domain";
 import {
   MtAAbilities,
@@ -43,7 +43,8 @@ import {
 
 // Profile
 export interface Profile
-  extends VtMProfile,
+  extends
+    VtMProfile,
     CtDProfile,
     HH2Profile,
     VtDAProfile,
@@ -51,15 +52,11 @@ export interface Profile
     MtAProfile {}
 
 export interface State
-  extends VtMState,
-    CtDState,
-    HH2State,
-    VtDAState,
-    VtM_V3State,
-    MtAState {}
+  extends VtMState, CtDState, HH2State, VtDAState, VtM_V3State, MtAState {}
 
 export interface Abilities
-  extends VtMAbilities,
+  extends
+    VtMAbilities,
     CtDAbilities,
     HH2Abilities,
     VtDAAbilities,

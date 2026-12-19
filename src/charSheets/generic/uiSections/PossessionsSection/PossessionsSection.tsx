@@ -1,6 +1,5 @@
 import React, { memo } from "react";
 import classnames from "classnames";
-
 import { useTranslation } from "react-i18next";
 
 import { TextAreaSection } from "../../uiPrimitives/TextAreaSection";
@@ -11,7 +10,7 @@ interface PossessionsSectionProps extends PossessionsService {
 }
 
 export const PossessionsSection = memo(function PossessionsSection(
-  props: PossessionsSectionProps
+  props: PossessionsSectionProps,
 ) {
   const { className, possessions, setPossessions } = props;
   const { t } = useTranslation();
@@ -23,7 +22,7 @@ export const PossessionsSection = memo(function PossessionsSection(
       value={possessions}
       className={classnames(
         "tw-outline-1 tw-outline tw-outline-slate-700",
-        className
+        className,
       )}
       rows={8}
     />

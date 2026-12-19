@@ -1,4 +1,4 @@
-import { Realms, Arts } from "../domain";
+import { Arts, Realms } from "../domain";
 
 export interface CombinedCtDService extends RealmsService, ArtsService {}
 

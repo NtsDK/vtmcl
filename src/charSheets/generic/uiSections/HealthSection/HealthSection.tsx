@@ -31,7 +31,7 @@ const iconMap: Record<number, string> = {
 const healthIconStateNumber = Object.keys(iconMap).length;
 
 export const HealthSection = memo(function HealthSection(
-  props: HealthSectionProps
+  props: HealthSectionProps,
 ) {
   const { t } = useTranslation();
   const {

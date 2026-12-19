@@ -2,26 +2,26 @@ import { Arts, Realms } from "../../../ctd/domain";
 import { NuminaAndOtherTraits } from "../../../hh2/domain";
 import { Settings, Version } from "../../../misc/domain";
 import { Spheres } from "../../../mta/domain";
-import { Disciplines, DisciplinePaths, Rituals } from "../../../vtm/domain";
+import { DisciplinePaths, Disciplines, Rituals } from "../../../vtm/domain";
 import {
-  Profile,
-  Attributes,
   Abilities,
-  Backgrounds,
-  Merits,
-  Flaws,
-  State,
-  Notes,
-  Health,
   AbilitiesExtension,
-  PresetName,
-  CharHistory,
-  Goals,
   AlliesAndContacts,
   AppearanceDescription,
+  Attributes,
+  Backgrounds,
   CharacterImage,
+  CharHistory,
+  Flaws,
+  Goals,
+  Health,
+  Merits,
+  Notes,
   OtherTraits,
   Possessions,
+  PresetName,
+  Profile,
+  State,
   Virtues,
 } from "../../domain";
 

@@ -14,7 +14,7 @@ const sourceArr = [
   ...generateEnRuEntities(generateSequence(2, archetypesSource)),
   ...sourceArr1.filter(
     (el) =>
-      !removeArchetypes.includes(el.en) && !removeArchetypes.includes(el.ru)
+      !removeArchetypes.includes(el.en) && !removeArchetypes.includes(el.ru),
   ),
 ];
 

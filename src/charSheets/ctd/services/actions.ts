@@ -9,12 +9,12 @@ import { getLimits, ServiceToActions } from "../../root/services/public";
 export const ctdActions: ServiceToActions<CombinedCtDService> = {
   setRealm(
     state: CharSheet,
-    [realmName, value]: [keyof Realms, number]
+    [realmName, value]: [keyof Realms, number],
   ): CharSheet {
     return mutateObj(
       state,
       "realms",
-      mutateObj(state.realms, realmName, value)
+      mutateObj(state.realms, realmName, value),
     );
   },
 
@@ -22,7 +22,7 @@ export const ctdActions: ServiceToActions<CombinedCtDService> = {
     return mutateObj(
       state,
       "arts",
-      R.append({ name: "", value: 0 }, state.arts)
+      R.append({ name: "", value: 0 }, state.arts),
     );
   },
   removeArt(state: CharSheet, [index]: [number]): CharSheet {
@@ -38,8 +38,8 @@ export const ctdActions: ServiceToActions<CombinedCtDService> = {
           ...state.arts[index],
           name,
         },
-        state.arts
-      )
+        state.arts,
+      ),
     );
   },
   setArtValue(state: CharSheet, [index, value]: [number, number]): CharSheet {
@@ -53,8 +53,8 @@ export const ctdActions: ServiceToActions<CombinedCtDService> = {
           ...state.arts[index],
           value: applyRange(0, limits.parameterLimit, value),
         },
-        state.arts
-      )
+        state.arts,
+      ),
     );
   },
 };

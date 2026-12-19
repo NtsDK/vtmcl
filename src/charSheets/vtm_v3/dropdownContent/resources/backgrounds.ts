@@ -9,8 +9,8 @@ import {
 import { sourceArr as sourceArr1 } from "../../../vtm/dropdownContent/resources/backgrounds";
 
 import {
-  removeBackgrounds,
   additionalBackgroundsSource,
+  removeBackgrounds,
 } from "./backgroundsSource";
 
 export const sourceArr = [

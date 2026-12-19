@@ -1,15 +1,15 @@
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  monospace;
 }
 
 
@@ -58,11 +58,12 @@ code {
 }
 
 body {
-  font-family: CentSchbkCyrill,Helvetica Neue,Helvetica,Arial,sans-serif;
+  font-family: CentSchbkCyrill, Helvetica Neue, Helvetica, Arial, sans-serif;
 }
 
 .custom-btn-bg-color {
   background-color: #337ab7;
 }
+
 /* style={{backgroundColor: '#337ab7'}} */
 /* style={{backgroundColor: '#007bff'}} */

@@ -10,7 +10,7 @@ import { removeBackgrounds } from "./backgroundsSource";
 
 export const sourceArr = sourceArr1.filter(
   (el) =>
-    !removeBackgrounds.includes(el.en) && !removeBackgrounds.includes(el.ru)
+    !removeBackgrounds.includes(el.en) && !removeBackgrounds.includes(el.ru),
 );
 
 export const backgrounds_en: string[] = sortStrArr(R.pluck("en", sourceArr));

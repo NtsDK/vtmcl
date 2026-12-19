@@ -2,16 +2,17 @@ import Ajv, { JSONSchemaType } from "ajv";
 import * as R from "ramda";
 
 import {
-  disciplinePathGroupsSource,
-  disciplinePathsSource,
-} from "./disciplinePathsSource";
-
-import {
   generateIdEnRuEntities,
   generateSequence,
   makeTranslateFunction,
   sortStrArr,
 } from "../../../generic/dropdownContent";
+
+import {
+  disciplinePathGroupsSource,
+  disciplinePathsSource,
+} from "./disciplinePathsSource";
+
 
 const ajv = new Ajv({
   allErrors: true,
@@ -20,10 +21,7 @@ const ajv = new Ajv({
 });
 
 type DisciplinePathGroupName =
-  | "assamite_sorcery"
-  | "koldunic_sorcery"
-  | "necromancy"
-  | "thaumaturgy";
+  "assamite_sorcery" | "koldunic_sorcery" | "necromancy" | "thaumaturgy";
 
 interface DisciplinePathEntity {
   en: string;
@@ -52,11 +50,11 @@ export const disciplinePathEntitySchema: JSONSchemaType<DisciplinePathEntity> =
   };
 
 export const validateDisciplinePathEntity = ajv.compile(
-  disciplinePathEntitySchema
+  disciplinePathEntitySchema,
 );
 
 export function* generateDisciplinePathEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<DisciplinePathEntity, void, unknown> {
   for (let value of gen) {
     const [en, ru, groupName] = value.split("\n").map(R.trim);
@@ -71,13 +69,13 @@ export function* generateDisciplinePathEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validateDisciplinePathEntity.errors, null, "  ")
+        JSON.stringify(validateDisciplinePathEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validateDisciplinePathEntity.errors, null, "  ")
+          JSON.stringify(validateDisciplinePathEntity.errors, null, "  "),
       );
     }
     yield el;

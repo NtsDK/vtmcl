@@ -8,7 +8,7 @@ import {
   sortStrArr,
 } from "../../../generic/dropdownContent";
 
-import { roadsSource, aurasSource } from "./roadsSource";
+import { aurasSource, roadsSource } from "./roadsSource";
 
 const ajv = new Ajv({
   allErrors: true,
@@ -50,7 +50,7 @@ export const validateAuraEntity = ajv.compile(auraEntitySchema);
 const index = R.indexBy(R.prop("en"), sourceArr);
 
 export function* generateAuraEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<AuraEntity, void, unknown> {
   for (let value of gen) {
     const [roadEn, en, ru] = value.split("\n").map(R.trim);
@@ -65,13 +65,13 @@ export function* generateAuraEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validateAuraEntity.errors, null, "  ")
+        JSON.stringify(validateAuraEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validateAuraEntity.errors, null, "  ")
+          JSON.stringify(validateAuraEntity.errors, null, "  "),
       );
     }
     yield el;
@@ -89,7 +89,7 @@ export const auraGroups_en = R.sortBy(
   auraSourceArr.map((el) => ({
     groupName: el.roadEn,
     arr: [el.en],
-  }))
+  })),
 );
 
 export const auraGroups_ru = R.sortBy(
@@ -97,5 +97,5 @@ export const auraGroups_ru = R.sortBy(
   auraSourceArr.map((el) => ({
     groupName: el.roadRu,
     arr: [el.ru],
-  }))
+  })),
 );

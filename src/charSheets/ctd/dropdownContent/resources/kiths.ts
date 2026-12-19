@@ -1,20 +1,21 @@
 import * as R from "ramda";
 
 import {
-  kithGroupsSource,
+  generateEnRuEntities,
+  generateIdEnRuEntities,
+  generateSequence,
+  IdEnRuEntity,
+  makeTranslateFunction,
+  sortStrArr,
+} from "../../../generic/dropdownContent";
+
+import {
   kithainSource,
+  kithGroupsSource,
   nunnehiSource,
   thallainSource,
 } from "./kithsSource";
 
-import {
-  generateEnRuEntities,
-  generateSequence,
-  makeTranslateFunction,
-  generateIdEnRuEntities,
-  sortStrArr,
-  IdEnRuEntity,
-} from "../../../generic/dropdownContent";
 
 type KithsGroups = "kithain" | "thallain" | "nunnehi";
 

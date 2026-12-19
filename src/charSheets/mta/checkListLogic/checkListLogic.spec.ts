@@ -1,16 +1,13 @@
 import * as R from "ramda";
 
-import {
-  initialMtAState,
-  initialSpheres,
-} from "../services/initialValues";
+import { initialMtAState, initialSpheres } from "../services/initialValues";
 
 import {
   checkArete,
   checkMageWillpower,
   checkParadox,
   checkSpheres,
-  checkSpheresDotLimit
+  checkSpheresDotLimit,
 } from "./index";
 
 describe("Mage character checks", () => {

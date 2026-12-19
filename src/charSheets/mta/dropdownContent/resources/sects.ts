@@ -8,7 +8,7 @@ import {
   sortStrArr,
 } from "../../../generic/dropdownContent";
 
-import { sectsSource, factionsSource } from "./sectsSource";
+import { factionsSource, sectsSource } from "./sectsSource";
 
 const ajv = new Ajv({
   allErrors: true,

@@ -2,16 +2,16 @@ import * as R from "ramda";
 
 import {
   initialArts,
-  initialRealms,
   initialCtDState,
+  initialRealms,
 } from "../services/initialValues";
 
 import {
+  checkArts,
+  checkBanality,
   checkChangelingWillpower,
   checkGlamour,
-  checkBanality,
   checkRealms,
-  checkArts,
 } from "./index";
 
 describe("Changeling character checks", () => {
@@ -117,7 +117,7 @@ describe("Changeling character checks", () => {
         {
           name: "223322",
           value: 1,
-        }
+        },
       );
       expect(checkArts(arts)).toStrictEqual({
         value: 2,
@@ -134,7 +134,7 @@ describe("Changeling character checks", () => {
         {
           name: "223322",
           value: 2,
-        }
+        },
       );
       expect(checkArts(arts)).toStrictEqual({
         value: 3,
@@ -151,7 +151,7 @@ describe("Changeling character checks", () => {
         {
           name: "223322",
           value: 2,
-        }
+        },
       );
       expect(checkArts(arts)).toStrictEqual({
         value: 5,

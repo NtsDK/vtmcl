@@ -26,7 +26,7 @@ export const SpheresSections = memo(function SpheresSections(
     function setValue(value: number, sphereName: keyof Spheres) {
       setSphere(sphereName, value);
     },
-    [setSphere]
+    [setSphere],
   );
 
   return (

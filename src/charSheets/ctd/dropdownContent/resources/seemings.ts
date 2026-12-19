@@ -1,11 +1,12 @@
 import * as R from "ramda";
 
-import { seemingsSource } from "./seemingsSource";
 import {
   generateEnRuEntities,
   generateSequence,
   makeTranslateFunction,
 } from "../../../generic/dropdownContent";
+
+import { seemingsSource } from "./seemingsSource";
 
 const sourceArr = [
   ...generateEnRuEntities(generateSequence(2, seemingsSource)),

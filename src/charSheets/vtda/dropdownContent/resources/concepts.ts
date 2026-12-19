@@ -13,7 +13,7 @@ import { conceptsSource, removeConcepts } from "./conceptsSource";
 const sourceArr = [
   ...generateEnRuEntities(generateSequence(2, conceptsSource)),
   ...sourceArr1.filter(
-    (el) => !removeConcepts.includes(el.en) && !removeConcepts.includes(el.ru)
+    (el) => !removeConcepts.includes(el.en) && !removeConcepts.includes(el.ru),
   ),
 ];
 

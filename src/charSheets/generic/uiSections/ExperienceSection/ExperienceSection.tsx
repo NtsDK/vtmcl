@@ -10,7 +10,7 @@ interface ExperienceSectionProps extends StatusService {
 }
 
 export const ExperienceSection = memo(function ExperienceSection(
-  props: ExperienceSectionProps
+  props: ExperienceSectionProps,
 ) {
   const { t } = useTranslation();
   const { className, state, setState } = props;

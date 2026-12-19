@@ -2,19 +2,19 @@ import * as R from "ramda";
 
 import { strToNumber } from "../../../../lib/miscUtils";
 import {
-  generateEnRuEntities,
-  generateSequence,
-  makeTranslateFunction,
-  generateIdEnRuEntities,
-  sortStrArr,
-  IdEnRuEntity,
   EnRuEntity,
+  generateEnRuEntities,
+  generateIdEnRuEntities,
+  generateSequence,
+  IdEnRuEntity,
+  makeTranslateFunction,
+  sortStrArr,
 } from "../../../generic/dropdownContent";
 
 import {
-  meritsAndFlawsGroupsSource,
   mentalFlawsSource,
   mentalMeritsSource,
+  meritsAndFlawsGroupsSource,
   physicalFlawsSource,
   physicalMeritsSource,
   socialFlawsSource,
@@ -36,7 +36,7 @@ type MeritsAndFlawsGroups =
 export function checkNumberEquivalence(el: EnRuEntity): EnRuEntity {
   if (strToNumber(el.en) !== strToNumber(el.ru)) {
     throw new Error(
-      `Point impact is different for merit/prop: ${JSON.stringify(el)}`
+      `Point impact is different for merit/prop: ${JSON.stringify(el)}`,
     );
   }
   return el;

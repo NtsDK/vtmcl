@@ -10,7 +10,7 @@ interface WeaknessSectionProps extends StatusService {
 }
 
 export const WeaknessSection = memo(function WeaknessSection(
-  props: WeaknessSectionProps
+  props: WeaknessSectionProps,
 ) {
   const { t } = useTranslation();
   const { className, state, setState } = props;

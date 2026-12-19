@@ -1,5 +1,6 @@
 import React, { memo } from "react";
 import { useTranslation } from "react-i18next";
+
 import { StatusService } from "../../../../generic/application/ports";
 import { LineSection } from "../../../../generic/uiPrimitives";
 
@@ -8,7 +9,7 @@ interface AntitesisSectionProps extends StatusService {
 }
 
 export const AntitesisSection = memo(function AntitesisSection(
-  props: AntitesisSectionProps
+  props: AntitesisSectionProps,
 ) {
   const { t } = useTranslation();
   const { className, state, setState } = props;

@@ -47,11 +47,16 @@ import {
   initialNuminaAndOtherTraits,
 } from "../../hh2/services/initialValues";
 import {
-  initialVtM_V3Profile,
   initialVtM_V3Abilities,
+  initialVtM_V3Profile,
   initialVtM_V3State,
 } from "../../vtm_v3/services/initialValues";
-import { initialMtAAbilities, initialMtAProfile, initialMtAState, initialSpheres } from "../../mta/services/initialValues";
+import {
+  initialMtAAbilities,
+  initialMtAProfile,
+  initialMtAState,
+  initialSpheres,
+} from "../../mta/services/initialValues";
 
 export const initialPreset: PresetName = "vampire_v20";
 
@@ -79,7 +84,7 @@ export const initialState: State = {
   ...initialHH2State,
   ...initialVtDAState,
   ...initialVtM_V3State,
-  ...initialMtAState
+  ...initialMtAState,
 };
 
 export const initialCharSheet: CharSheet = {

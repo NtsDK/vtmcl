@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as R from "ramda";
 
@@ -11,7 +11,7 @@ import { CtD } from "./ctd";
 import { HH2 } from "./hh2";
 import { VtM_v3 } from "./vtm_v3";
 import { MtA } from "./mta";
-import { PresetName, InternalPresetProps, presetList } from "./root/domain";
+import { InternalPresetProps, presetList, PresetName } from "./root/domain";
 import { ExternalPresetProps, Preset } from "./types";
 
 const presetIndex: Record<PresetName, Preset> = {

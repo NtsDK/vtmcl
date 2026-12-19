@@ -1,4 +1,5 @@
 import { JSONSchemaType } from "ajv";
+
 import { CURRENT_VERSION } from "../../../../constants";
 import { Settings, Version } from "../../../misc/domain";
 // import { Settings, Version } from "../../charSheets/misc/domain";

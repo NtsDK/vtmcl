@@ -16,15 +16,14 @@ import {
 } from "../../application/ports";
 
 interface AbilitiesSectionProps
-  extends AbilitiesService,
-    AbilitiesExtensionService {
+  extends AbilitiesService, AbilitiesExtensionService {
   limits: Limits;
   abilitiesConfig: AbilitiesConfig;
   className?: string;
 }
 
 export const AbilitiesSection = memo(function AbilitiesSection(
-  props: AbilitiesSectionProps
+  props: AbilitiesSectionProps,
 ) {
   const { t } = useTranslation();
   const {
@@ -42,17 +41,17 @@ export const AbilitiesSection = memo(function AbilitiesSection(
     function setValue(value: number, ability: keyof Abilities) {
       setAbility(ability, value);
     },
-    [setAbility]
+    [setAbility],
   );
 
   const setExtensionValue = useCallback(
     function setExtensionValue(
       value: number,
-      abilityName: AbilitiesExtensionValue
+      abilityName: AbilitiesExtensionValue,
     ) {
       setAbilityExtensionValue(abilityName, value);
     },
-    [setAbilityExtensionValue]
+    [setAbilityExtensionValue],
   );
 
   return (

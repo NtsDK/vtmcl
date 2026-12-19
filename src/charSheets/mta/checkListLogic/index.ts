@@ -1,8 +1,8 @@
 import * as R from "ramda";
 
 import {
-  CheckNumberResult,
   checkArrSumFilled,
+  CheckNumberResult,
 } from "../../generic/checkListLogic/generic";
 import { MtAState, Spheres } from "../domain";
 import { Backgrounds } from "../../root/domain";

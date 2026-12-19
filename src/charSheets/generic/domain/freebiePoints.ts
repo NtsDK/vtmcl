@@ -1,5 +1,2 @@
 export type CommonFreebiePointName =
-  | "attribute"
-  | "ability"
-  | "background"
-  | "willpower";
+  "attribute" | "ability" | "background" | "willpower";

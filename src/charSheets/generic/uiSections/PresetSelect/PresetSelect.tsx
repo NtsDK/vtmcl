@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import classnames from "classnames";
 import { useTranslation } from "react-i18next";
 
-import { PresetName, presetList } from "../../../root/domain";
+import { presetList, PresetName } from "../../../root/domain";
 import { PresetService } from "../../../../charSheets/root/application/ports";
 
 interface PresetSelectProps extends PresetService {
@@ -10,7 +10,7 @@ interface PresetSelectProps extends PresetService {
 }
 
 export const PresetSelect = memo(function PresetSelect(
-  props: PresetSelectProps
+  props: PresetSelectProps,
 ) {
   const { className, preset, setPreset } = props;
   const { t } = useTranslation();

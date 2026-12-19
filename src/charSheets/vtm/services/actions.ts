@@ -10,19 +10,19 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
     return mutateObj(
       state,
       "disciplines",
-      R.append({ name: "", value: 0 }, state.disciplines)
+      R.append({ name: "", value: 0 }, state.disciplines),
     );
   },
   removeDiscipline(state: CharSheet, [index]: [number]): CharSheet {
     return mutateObj(
       state,
       "disciplines",
-      R.remove(index, 1, state.disciplines)
+      R.remove(index, 1, state.disciplines),
     );
   },
   setDisciplineName(
     state: CharSheet,
-    [index, name]: [number, string]
+    [index, name]: [number, string],
   ): CharSheet {
     return mutateObj(
       state,
@@ -33,13 +33,13 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
           ...state.disciplines[index],
           name,
         },
-        state.disciplines
-      )
+        state.disciplines,
+      ),
     );
   },
   setDisciplineValue(
     state: CharSheet,
-    [index, value]: [number, number]
+    [index, value]: [number, number],
   ): CharSheet {
     const limits = getLimits(state);
     return mutateObj(
@@ -51,8 +51,8 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
           ...state.disciplines[index],
           value: applyRange(0, limits.parameterLimit, value),
         },
-        state.disciplines
-      )
+        state.disciplines,
+      ),
     );
   },
 
@@ -60,19 +60,19 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
     return mutateObj(
       state,
       "disciplinePaths",
-      R.append({ name: "", value: 0 }, state.disciplinePaths)
+      R.append({ name: "", value: 0 }, state.disciplinePaths),
     );
   },
   removeDisciplinePath(state: CharSheet, [index]: [number]): CharSheet {
     return mutateObj(
       state,
       "disciplinePaths",
-      R.remove(index, 1, state.disciplinePaths)
+      R.remove(index, 1, state.disciplinePaths),
     );
   },
   setDisciplinePathName(
     state: CharSheet,
-    [index, name]: [number, string]
+    [index, name]: [number, string],
   ): CharSheet {
     return mutateObj(
       state,
@@ -83,13 +83,13 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
           ...state.disciplinePaths[index],
           name,
         },
-        state.disciplinePaths
-      )
+        state.disciplinePaths,
+      ),
     );
   },
   setDisciplinePathValue(
     state: CharSheet,
-    [index, value]: [number, number]
+    [index, value]: [number, number],
   ): CharSheet {
     const limits = getLimits(state);
     return mutateObj(
@@ -101,8 +101,8 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
           ...state.disciplinePaths[index],
           value: applyRange(0, limits.parameterLimit, value),
         },
-        state.disciplinePaths
-      )
+        state.disciplinePaths,
+      ),
     );
   },
 
@@ -110,7 +110,7 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
     return mutateObj(
       state,
       "rituals",
-      R.append({ name: "", level: "" }, state.rituals)
+      R.append({ name: "", level: "" }, state.rituals),
     );
   },
   removeRitual(state: CharSheet, [index]: [number]): CharSheet {
@@ -126,13 +126,13 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
           ...state.rituals[index],
           name,
         },
-        state.rituals
-      )
+        state.rituals,
+      ),
     );
   },
   setRitualLevel(
     state: CharSheet,
-    [index, level]: [number, string]
+    [index, level]: [number, string],
   ): CharSheet {
     return mutateObj(
       state,
@@ -143,8 +143,8 @@ export const vtmActions: ServiceToActions<CombinedVtMService> = {
           ...state.rituals[index],
           level,
         },
-        state.rituals
-      )
+        state.rituals,
+      ),
     );
   },
 };

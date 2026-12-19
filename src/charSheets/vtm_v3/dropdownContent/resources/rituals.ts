@@ -2,10 +2,10 @@ import Ajv, { JSONSchemaType } from "ajv";
 import * as R from "ramda";
 
 import {
+  generateIdEnRuEntities,
   generateSequence,
   makeTranslateFunction,
   sortStrArr,
-  generateIdEnRuEntities,
 } from "../../../generic/dropdownContent";
 import {
   ritualGroupsSource,

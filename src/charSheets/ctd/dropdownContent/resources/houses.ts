@@ -1,14 +1,15 @@
 import Ajv, { JSONSchemaType } from "ajv";
 import * as R from "ramda";
 
-import { housesSource, houseGroupsSource } from "./housesSource";
-
 import {
   generateIdEnRuEntities,
   generateSequence,
   makeTranslateFunction,
   sortStrArr,
 } from "../../../generic/dropdownContent";
+
+import { houseGroupsSource, housesSource } from "./housesSource";
+
 
 const ajv = new Ajv({
   allErrors: true,
@@ -41,7 +42,7 @@ export const houseEntitySchema: JSONSchemaType<HouseEntity> = {
 export const validateHouseEntity = ajv.compile(houseEntitySchema);
 
 export function* generateHouseEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<HouseEntity, void, unknown> {
   for (let value of gen) {
     const [enLine, ruLine, groupLine] = value.split("\n");
@@ -60,13 +61,13 @@ export function* generateHouseEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validateHouseEntity.errors, null, "  ")
+        JSON.stringify(validateHouseEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validateHouseEntity.errors, null, "  ")
+          JSON.stringify(validateHouseEntity.errors, null, "  "),
       );
     }
     yield el;

@@ -3,7 +3,7 @@ import {
   initialCommonProfile,
   initialCommonState,
 } from "../../generic/services/initialValues";
-import { CtDProfile, Arts, Realms, CtDState, CtDAbilities } from "../domain";
+import { Arts, CtDAbilities, CtDProfile, CtDState, Realms } from "../domain";
 
 export const initialCtDProfile: CtDProfile = {
   ...initialCommonProfile,

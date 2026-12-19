@@ -10,7 +10,7 @@ interface NightmareSectionProps extends StatusService {
 }
 
 export const NightmareSection = memo(function NightmareSection(
-  props: NightmareSectionProps
+  props: NightmareSectionProps,
 ) {
   const { t } = useTranslation();
   const { className, state, setState } = props;

@@ -12,7 +12,7 @@ interface FlawsSectionProps extends MeritsNFlawsService {
 }
 
 export const FlawsSection = memo(function FlawsSection(
-  props: FlawsSectionProps
+  props: FlawsSectionProps,
 ) {
   const { t } = useTranslation();
   const { flaws, addFlaw, removeFlaw, setFlaw, flawOptions, className } = props;

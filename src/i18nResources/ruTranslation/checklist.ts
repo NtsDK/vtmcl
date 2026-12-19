@@ -28,10 +28,8 @@ export const checklist = {
   "sphere-dot-limit": "Не больше Арете ({{expected}}) точек на сферу",
   "mta-willpower-dots":
     "Сила воли = 5 (факт\xa0{{value}}\xa0=\xa0{{expected}})",
-  "arete-dots":
-    "Арете = 1 (факт\xa0{{value}}\xa0=\xa0{{expected}})",
-  "paradox-dots":
-    "Парадокс = 1 (факт\xa0{{value}}\xa0=\xa0{{expected}})",
+  "arete-dots": "Арете = 1 (факт\xa0{{value}}\xa0=\xa0{{expected}})",
+  "paradox-dots": "Парадокс = 1 (факт\xa0{{value}}\xa0=\xa0{{expected}})",
   "quintessence-dots":
     "Квинтэссенция = Аватар (факт\xa0{{value}}\xa0=\xa0{{expected}})",
 };

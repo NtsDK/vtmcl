@@ -17,11 +17,11 @@ import {
 } from "../../generic/domain";
 import { Arts, Realms } from "../../ctd/domain";
 import { Settings, Version } from "../../misc/domain";
-import { Disciplines, DisciplinePaths, Rituals } from "../../vtm/domain";
+import { DisciplinePaths, Disciplines, Rituals } from "../../vtm/domain";
 import { NuminaAndOtherTraits } from "../../hh2/domain";
 import { Spheres } from "../../mta/domain";
 
-import { Profile, State, Abilities, PresetName } from "./combinedDataTypes";
+import { Abilities, PresetName, Profile, State } from "./combinedDataTypes";
 
 export interface CharSheet {
   // root
