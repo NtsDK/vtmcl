@@ -1,4 +1,4 @@
-import React, { ChangeEventHandler, ChangeEvent } from "react";
+import React, { ChangeEvent } from "react";
 import Dropdown from "react-bootstrap/cjs/Dropdown";
 import { useTranslation } from "react-i18next";
 import classnames from "classnames";
@@ -20,14 +20,13 @@ function uploadDatabaseFile(evt): void {
 }
 
 interface UploadDatabaseButtonProps
-  extends ErrorDescriptionService,
-    CharSheetStorageService {
+  extends ErrorDescriptionService, CharSheetStorageService {
   className?: string;
 }
 
 export function UploadDatabaseButton(
   props: UploadDatabaseButtonProps,
-): JSX.Element {
+): import("react").JSX.Element {
   const { t } = useTranslation();
 
   const { setErrorDescription, setCharSheet, className } = props;

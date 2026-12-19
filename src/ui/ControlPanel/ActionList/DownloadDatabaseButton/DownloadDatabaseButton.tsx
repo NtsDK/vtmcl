@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React from "react";
 import Dropdown from "react-bootstrap/cjs/Dropdown";
 import { useTranslation } from "react-i18next";
 import classnames from "classnames";
@@ -13,7 +13,7 @@ interface DownloadDatabaseButtonProps extends CharSheetStorageService {
 
 export function DownloadDatabaseButton(
   props: DownloadDatabaseButtonProps,
-): JSX.Element {
+): import("react").JSX.Element {
   const { t } = useTranslation();
   const { charSheet, className } = props;
 

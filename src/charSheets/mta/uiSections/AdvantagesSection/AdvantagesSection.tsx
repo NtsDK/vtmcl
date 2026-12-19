@@ -8,17 +8,17 @@ import { useLimits } from "../../../../charSheets/root/services/storageAdapter";
 import { Subheader } from "../../../generic/uiPrimitives";
 import {
   BackgroundsSection,
-  OtherTraitsSection,
   ExperienceSection,
   HealthSection,
+  OtherTraitsSection,
   WillSection,
 } from "../../../generic/uiSections";
 import {
   useBackgrounds,
-  useVirtues,
+  useHealth,
   useOtherTraits,
   useStatus,
-  useHealth,
+  useVirtues,
 } from "../../../generic/services/storageAdapter";
 import { AreteSection } from "../AreteSection";
 import { QuintessenceSection } from "../QuintessenceSection";
@@ -29,7 +29,9 @@ interface AdvantagesSectionProps {
   className?: string;
 }
 
-export function AdvantagesSection(props: AdvantagesSectionProps): JSX.Element {
+export function AdvantagesSection(
+  props: AdvantagesSectionProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

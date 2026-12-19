@@ -21,7 +21,9 @@ interface ControlPanelProps {
   className?: string;
 }
 
-export function ControlPanel(props: ControlPanelProps): JSX.Element {
+export function ControlPanel(
+  props: ControlPanelProps,
+): import("react").JSX.Element {
   const { t } = useTranslation();
   const [showContent, setShowContent] = useState(true);
 

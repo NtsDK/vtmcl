@@ -1,5 +1,3 @@
-import * as R from "ramda";
-
 import { migrate } from "../../domainServices";
 import { PresetName } from "../../domain";
 

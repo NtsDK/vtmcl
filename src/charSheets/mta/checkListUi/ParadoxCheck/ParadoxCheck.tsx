@@ -1,20 +1,18 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../../generic/checkList";
-import {
-  checkParadox,
-  EXPECTED_PARADOX_DOTS,
-} from "../../checkListLogic";
+import { checkParadox, EXPECTED_PARADOX_DOTS } from "../../checkListLogic";
 import { useStatus } from "../../../generic/services/storageAdapter";
 
 interface ParadoxCheckProps {
   className?: string;
 }
 
-export function ParadoxCheck(props: ParadoxCheckProps): JSX.Element {
+export function ParadoxCheck(
+  props: ParadoxCheckProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

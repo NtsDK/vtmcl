@@ -7,7 +7,7 @@ interface ErrorNotificationProps {}
 
 export function ErrorNotification(
   props: ErrorNotificationProps,
-): JSX.Element | null {
+): import("react").JSX.Element | null {
   const { errorDescription, setErrorDescription } = useErrorDescription();
 
   if (errorDescription === null) {

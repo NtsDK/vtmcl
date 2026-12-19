@@ -9,21 +9,17 @@ import {
   useOtherTraits,
   usePossessions,
 } from "../generic/services/storageAdapter";
+import { CharSheetBody, SectionHeader } from "../generic/uiPrimitives";
 import {
-  CharSheetBody,
-  SectionHeader,
-  Subheader,
-} from "../generic/uiPrimitives";
-import {
-  OtherTraitsSection,
-  CharHistorySection,
-  GoalsSection,
   AlliesAndContactsSection,
-  PossessionsSection,
-  CharacterImageSection,
   AppearanceDescriptionSection,
-  NotesSection,
+  CharacterImageSection,
+  CharHistorySection,
   CharSheetStarter,
+  GoalsSection,
+  NotesSection,
+  OtherTraitsSection,
+  PossessionsSection,
 } from "../generic/uiSections";
 import { useLimits } from "../root/services/storageAdapter";
 
@@ -32,7 +28,7 @@ import { StatusSection } from "./uiSections/StatusSection";
 
 interface CharSheetProps {}
 
-export function CharSheet(props: CharSheetProps): JSX.Element {
+export function CharSheet(props: CharSheetProps): import("react").JSX.Element {
   const { t } = useTranslation();
 
   const { limits } = useLimits();

@@ -1,12 +1,11 @@
 import React, {
-  useState,
   PropsWithChildren,
-  useEffect,
-  useReducer,
-  useMemo,
   useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
 } from "react";
-import * as R from "ramda";
 
 import { CharSheet, ErrorDescription } from "../domain";
 import {
@@ -35,9 +34,8 @@ import { getLimits } from "./getLimits";
 import { CompositeReducer } from "./CompositeReducer";
 import { rootActions } from "./actions";
 
-type TakeActions<Reducer> = Reducer extends CompositeReducer<any, infer T>
-  ? T
-  : never;
+type TakeActions<Reducer> =
+  Reducer extends CompositeReducer<any, infer T> ? T : never;
 
 type TakeActionPairs<R extends { type: string; props: any }> = R extends unknown
   ? [R["type"], R["props"]]
@@ -48,7 +46,8 @@ type MergeTuples<T extends { type: string; props: any }> = {
 };
 
 export interface StateStore
-  extends CombinedRootService,
+  extends
+    CombinedRootService,
     CombinedGenericService,
     CombinedCtDService,
     CombinedVtMService,

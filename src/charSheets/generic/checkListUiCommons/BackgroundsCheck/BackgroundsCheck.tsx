@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../checkListUiPrimitives/CheckListItem";
@@ -15,13 +14,18 @@ interface BackgroundsCheckProps {
   className?: string;
 }
 
-export function BackgroundsCheck(props: BackgroundsCheckProps): JSX.Element {
+export function BackgroundsCheck(
+  props: BackgroundsCheckProps,
+): import("react").JSX.Element {
   const { className, expectedBackgroundDots } = props;
   const { t } = useTranslation();
 
   const { backgrounds } = useBackgrounds();
   const backgroundsFilled = useMemo(() => {
-    return checkBackgrounds(backgrounds, expectedBackgroundDots || EXPECTED_BACKGROUND_DOTS);
+    return checkBackgrounds(
+      backgrounds,
+      expectedBackgroundDots || EXPECTED_BACKGROUND_DOTS,
+    );
   }, [backgrounds]);
 
   return (

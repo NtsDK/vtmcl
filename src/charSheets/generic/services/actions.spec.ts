@@ -1,5 +1,3 @@
-import * as R from "ramda";
-
 import { capitalize } from "../../../lib/miscUtils";
 import { CharSheet } from "../../root/domain";
 import { CompositeReducer, initialCharSheet } from "../../root/services/public";

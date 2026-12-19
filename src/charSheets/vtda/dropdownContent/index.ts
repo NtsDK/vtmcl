@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -10,25 +10,6 @@ import {
   generations_en,
   generations_ru,
 } from "../../vtm/dropdownContent/resources/generations";
-
-import { archetypes_ru, archetypes_en } from "./resources/archetypes";
-import { backgrounds_ru, backgrounds_en } from "./resources/backgrounds";
-import { clanDisplayGroups_ru, clanDisplayGroups_en } from "./resources/clans";
-import { concepts_en, concepts_ru } from "./resources/concepts";
-import {
-  roads_en,
-  roads_ru,
-  auraGroups_en,
-  auraGroups_ru,
-} from "./resources/roads";
-// import {
-//   disciplinePathDisplayGroups_ru,
-//   disciplinePathDisplayGroups_en,
-// } from "./resources/disciplinePaths";
-import {
-  disciplineDisplayGroups_ru,
-  disciplineDisplayGroups_en,
-} from "./resources/disciplines";
 import {
   v20_flaws_en,
   v20_flaws_ru,
@@ -36,6 +17,25 @@ import {
   v20_merits_ru,
 } from "../../vtm/dropdownContent/resources/meritsAndFlaws";
 import { ritualValueOptions } from "../../vtm/dropdownContent/resources/rituals";
+
+import { archetypes_en, archetypes_ru } from "./resources/archetypes";
+import { backgrounds_en, backgrounds_ru } from "./resources/backgrounds";
+import { clanDisplayGroups_en, clanDisplayGroups_ru } from "./resources/clans";
+import { concepts_en, concepts_ru } from "./resources/concepts";
+import {
+  auraGroups_en,
+  auraGroups_ru,
+  roads_en,
+  roads_ru,
+} from "./resources/roads";
+// import {
+//   disciplinePathDisplayGroups_ru,
+//   disciplinePathDisplayGroups_en,
+// } from "./resources/disciplinePaths";
+import {
+  disciplineDisplayGroups_en,
+  disciplineDisplayGroups_ru,
+} from "./resources/disciplines";
 // import {
 //   ritualDisplayGroups_ru,
 //   ritualValueOptions,

@@ -9,7 +9,9 @@ import { GameUtilsPanel } from "./GameUtilsPanel";
 
 interface CharSheetPageProps {}
 
-export function CharSheetPage(props: CharSheetPageProps): JSX.Element {
+export function CharSheetPage(
+  props: CharSheetPageProps,
+): import("react").JSX.Element {
   const { CharSheet } = useExternalPresetProps();
 
   useTranslateDropdownOptions();

@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import classnames from "classnames";
+
 import {
   useHealth,
   useMeritsNFlaws,
@@ -17,14 +18,17 @@ import {
 } from "../../../generic/uiSections";
 import { BloodpoolSection } from "../../../vtm/uiSections/StatusSection/BloodpoolSection";
 import { WeaknessSection } from "../../../vtm/uiSections/StatusSection/WeaknessSection";
-import { RoadSection } from "./RoadSection";
 import { useDropdownOptions } from "../../dropdownContent";
+
+import { RoadSection } from "./RoadSection";
 
 interface StatusSectionProps {
   className?: string;
 }
 
-export function StatusSection(props: StatusSectionProps): JSX.Element {
+export function StatusSection(
+  props: StatusSectionProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

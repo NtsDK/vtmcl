@@ -1,9 +1,9 @@
 import {
   AbilitiesConfig,
   AttributesConfig,
-  ProfileConfig,
   DropdownOptions,
   FreebiePointsConfig,
+  ProfileConfig,
 } from "./root/domain";
 import { StateStore } from "./root/services/store";
 
@@ -16,8 +16,8 @@ export type Preset = {
   freebiePointsConfig?: FreebiePointsConfig;
   dropdownOptions?: DropdownOptions;
 
-  CharSheet: (props: {}) => JSX.Element;
-  CheckList?: (props: {}) => JSX.Element;
+  CharSheet: (props: {}) => import("react").JSX.Element;
+  CheckList?: (props: {}) => import("react").JSX.Element;
   translateDropdownOptions?: (
     store: StateStore,
     prevLanguage: string,

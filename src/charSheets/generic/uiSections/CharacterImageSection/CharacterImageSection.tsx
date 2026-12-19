@@ -1,6 +1,7 @@
-import React, { ChangeEventHandler, ChangeEvent, memo } from "react";
+import React, { ChangeEvent, memo } from "react";
 import Button from "react-bootstrap/cjs/Button";
 import { useTranslation } from "react-i18next";
+
 import { AppearanceService } from "../../application/ports";
 
 interface CharacterImageSectionProps extends AppearanceService {}

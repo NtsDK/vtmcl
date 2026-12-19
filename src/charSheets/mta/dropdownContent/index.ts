@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Merge } from "../../../lib/types";
@@ -17,7 +17,12 @@ import {
   sectDisplayGroups_en,
   sectDisplayGroups_ru,
 } from "./resources/sects";
-import { mta_flaws_en, mta_flaws_ru, mta_merits_en, mta_merits_ru } from "./resources/meritsAndFlaws";
+import {
+  mta_flaws_en,
+  mta_flaws_ru,
+  mta_merits_en,
+  mta_merits_ru,
+} from "./resources/meritsAndFlaws";
 
 export type MtADropdownOptions = Merge<
   CommonDropdownOptions,

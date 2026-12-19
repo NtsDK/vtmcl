@@ -21,7 +21,9 @@ interface NameSectionProps {
   nameLabel?: ParseKeys;
 }
 
-export function NameSection(props: NameSectionProps): JSX.Element {
+export function NameSection(
+  props: NameSectionProps,
+): import("react").JSX.Element {
   const {
     items,
     addItem,

@@ -16,7 +16,6 @@ import {
   unseelieSource,
 } from "./legaciesSource";
 
-
 type LegacyGroups = "seelie" | "unseelie" | "nightmare";
 
 const seelieArr = [...generateEnRuEntities(generateSequence(2, seelieSource))];

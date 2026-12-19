@@ -3,12 +3,12 @@ import { useTranslation } from "react-i18next";
 
 import { useLimits } from "../../charSheets/root/services/storageAdapter";
 import {
-  useOtherTraits,
-  useCharHistory,
   useAlliesAndContacts,
-  usePossessions,
   useAppearance,
+  useCharHistory,
   useNotes,
+  useOtherTraits,
+  usePossessions,
 } from "../generic/services/storageAdapter";
 import { CharSheetBody, SectionHeader } from "../generic/uiPrimitives";
 import {
@@ -38,7 +38,7 @@ import { useDropdownOptions } from "./dropdownContent";
 
 interface CharSheetProps {}
 
-export function CharSheet(props: CharSheetProps): JSX.Element {
+export function CharSheet(props: CharSheetProps): import("react").JSX.Element {
   const { t } = useTranslation();
 
   const otherTraitsService = useOtherTraits();

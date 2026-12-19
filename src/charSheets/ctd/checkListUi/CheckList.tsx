@@ -15,7 +15,7 @@ import { WillpowerCheck } from "./WillpowerCheck";
 
 interface CheckListProps {}
 
-export function CheckList(props: CheckListProps): JSX.Element {
+export function CheckList(props: CheckListProps): import("react").JSX.Element {
   return (
     <ul className="ChangelingCheckList">
       <AttributesCheck className="tw-mx-5 tw-my-3" />

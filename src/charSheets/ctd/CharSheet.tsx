@@ -3,13 +3,13 @@ import { useTranslation } from "react-i18next";
 
 import { useLimits } from "../../charSheets/root/services/storageAdapter";
 import {
-  useMeritsNFlaws,
-  useOtherTraits,
-  useCharHistory,
   useAlliesAndContacts,
-  usePossessions,
   useAppearance,
+  useCharHistory,
+  useMeritsNFlaws,
   useNotes,
+  useOtherTraits,
+  usePossessions,
 } from "../generic/services/storageAdapter";
 import {
   CharSheetBody,
@@ -17,17 +17,17 @@ import {
   Subheader,
 } from "../generic/uiPrimitives";
 import {
-  MeritsSection,
-  FlawsSection,
-  OtherTraitsSection,
-  CharHistorySection,
-  GoalsSection,
   AlliesAndContactsSection,
-  PossessionsSection,
-  CharacterImageSection,
   AppearanceDescriptionSection,
-  NotesSection,
+  CharacterImageSection,
+  CharHistorySection,
   CharSheetStarter,
+  FlawsSection,
+  GoalsSection,
+  MeritsSection,
+  NotesSection,
+  OtherTraitsSection,
+  PossessionsSection,
 } from "../generic/uiSections";
 
 import { useCtDDropdownOptions } from "./dropdownContent";
@@ -36,7 +36,7 @@ import { StatusSection } from "./uiSections/StatusSection";
 
 interface CharSheetProps {}
 
-export function CharSheet(props: CharSheetProps): JSX.Element {
+export function CharSheet(props: CharSheetProps): import("react").JSX.Element {
   const { t } = useTranslation();
 
   const meritsNFlawsService = useMeritsNFlaws();

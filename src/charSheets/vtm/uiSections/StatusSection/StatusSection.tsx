@@ -13,9 +13,9 @@ import {
 import { Subheader } from "../../../generic/uiPrimitives";
 import { useDropdownOptions } from "../../dropdownContent";
 import {
+  useHealth,
   useMeritsNFlaws,
   useStatus,
-  useHealth,
 } from "../../../generic/services/storageAdapter";
 
 import { HumanitySection } from "./HumanitySection";
@@ -26,7 +26,9 @@ interface StatusSectionProps {
   className?: string;
 }
 
-export function StatusSection(props: StatusSectionProps): JSX.Element {
+export function StatusSection(
+  props: StatusSectionProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

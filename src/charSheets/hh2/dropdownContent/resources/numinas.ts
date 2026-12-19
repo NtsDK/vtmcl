@@ -10,7 +10,6 @@ import {
 
 import { numinaGroupsSource, numinaSource } from "./numinaSource";
 
-
 const ajv = new Ajv({
   allErrors: true,
   // removeAdditional: true,

@@ -11,14 +11,16 @@ interface SelectButtonProps {
   selectOptionMsg?: string;
 }
 
-export function SelectButton(props: SelectButtonProps): JSX.Element {
+export function SelectButton(
+  props: SelectButtonProps,
+): import("react").JSX.Element {
   const { options, onChange, className, selectOptionMsg } = props;
 
   return (
     <select
       className={classnames(
         "SelectButton tw-appearance-none tw-w-6",
-        className
+        className,
       )}
       value=""
       onChange={(e) => onChange(e.currentTarget.value)}

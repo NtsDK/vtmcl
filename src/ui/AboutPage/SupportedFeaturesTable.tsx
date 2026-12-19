@@ -12,7 +12,7 @@ interface SupportedFeaturesTableProps {
 
 export function SupportedFeaturesTable(
   props: SupportedFeaturesTableProps,
-): JSX.Element {
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

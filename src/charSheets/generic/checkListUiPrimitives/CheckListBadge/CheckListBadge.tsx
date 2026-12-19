@@ -8,7 +8,9 @@ interface CheckListBadgeProps {
   className?: string;
 }
 
-export function CheckListBadge(props: CheckListBadgeProps): JSX.Element {
+export function CheckListBadge(
+  props: CheckListBadgeProps,
+): import("react").JSX.Element {
   const { checked, className } = props;
   return (
     <input

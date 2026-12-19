@@ -1,10 +1,9 @@
 import i18n from "i18next";
-import { initReactI18next, Resources } from "react-i18next";
-import { resources, defaultLang } from "./i18nResources";
+import { initReactI18next } from "react-i18next";
+
+import { defaultLang, resources } from "./i18nResources";
 // see https://www.npmjs.com/package/i18next-browser-languagedetector
 // for details
-import LanguageDetector from "i18next-browser-languagedetector";
-import { envInfo } from "./lib/envUtils";
 // const languageDetector = new LanguageDetector();
 // languageDetector.addDetector({
 //   name: 'reactSnap',

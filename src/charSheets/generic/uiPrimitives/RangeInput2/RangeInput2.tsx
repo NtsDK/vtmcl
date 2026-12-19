@@ -1,4 +1,4 @@
-import React, { MouseEventHandler, useMemo, useCallback, memo } from "react";
+import React, { memo, useCallback, useMemo } from "react";
 import * as R from "ramda";
 import classNames from "classnames";
 
@@ -8,16 +8,17 @@ interface RangeInput2Props<DataContext> {
   max: number;
   value: number;
   dataContext: DataContext;
-  onClick(value: number, dataContext: DataContext): void;
   name: string;
   className?: string;
   splitEvery?: number;
   variant?: "circle" | "square";
   multiplier?: number;
+
+  onClick(value: number, dataContext: DataContext): void;
 }
 
 export const RangeInput2 = memo(function RangeInput2<DataContext>(
-  props: RangeInput2Props<DataContext>
+  props: RangeInput2Props<DataContext>,
 ) {
   const {
     max,
@@ -37,7 +38,7 @@ export const RangeInput2 = memo(function RangeInput2<DataContext>(
       const indexNum = Number(index);
       onClick(indexNum === value ? indexNum - 1 : indexNum, dataContext);
     },
-    [value, onClick, dataContext]
+    [value, onClick, dataContext],
   );
 
   const style = useMemo(() => {
@@ -62,7 +63,7 @@ export const RangeInput2 = memo(function RangeInput2<DataContext>(
     <div
       className={classNames(
         "RangeInput2 tw-text-center tw-leading-4 print:tw-leading-3",
-        className
+        className,
       )} //
     >
       <div className="" style={style}>

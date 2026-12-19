@@ -16,7 +16,6 @@ import {
   thallainSource,
 } from "./kithsSource";
 
-
 type KithsGroups = "kithain" | "thallain" | "nunnehi";
 
 const kithainArr = [

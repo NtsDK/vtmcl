@@ -9,7 +9,6 @@ import {
 
 import { pathsSource } from "./pathsSource";
 
-
 const ajv = new Ajv({
   allErrors: true,
   // removeAdditional: true,

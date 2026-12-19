@@ -1,4 +1,4 @@
-import { Profile, Abilities, State } from "../../root/domain";
+import { Abilities, Profile, State } from "../../root/domain";
 import {
   AbilitiesExtension,
   AbilitiesExtensionName,
@@ -20,7 +20,8 @@ import {
 } from "../domain";
 
 export interface CombinedGenericService
-  extends ProfileService,
+  extends
+    ProfileService,
     AttributesService,
     AbilitiesService,
     AbilitiesExtensionService,
@@ -56,11 +57,11 @@ export interface AbilitiesExtensionService {
   abilitiesExtension: AbilitiesExtension;
   setAbilityExtensionName(
     abilityName: AbilitiesExtensionName,
-    name: string
+    name: string,
   ): void;
   setAbilityExtensionValue(
     abilityName: AbilitiesExtensionValue,
-    value: number
+    value: number,
   ): void;
 }
 
@@ -83,10 +84,14 @@ export interface OtherTraitsService {
 // generic
 export interface MeritsNFlawsService {
   merits: Merits;
-  addMerit(): void;
-  setMerit(index: number, name: string): void;
-  removeMerit(index: number): void;
   flaws: Flaws;
+
+  addMerit(): void;
+
+  setMerit(index: number, name: string): void;
+
+  removeMerit(index: number): void;
+
   addFlaw(): void;
   setFlaw(index: number, name: string): void;
   removeFlaw(index: number): void;
@@ -94,8 +99,10 @@ export interface MeritsNFlawsService {
 
 export interface HealthService {
   health: Health;
-  setHealth(healthName: keyof Health, value: number): void;
   healthChimerical: Health;
+
+  setHealth(healthName: keyof Health, value: number): void;
+
   setHealthChimerical(healthName: keyof Health, value: number): void;
 }
 
@@ -111,8 +118,10 @@ export interface NotesService {
 
 export interface AppearanceService {
   appearanceDescription: AppearanceDescription;
-  setAppearanceDescription(appearanceDescription: AppearanceDescription): void;
   characterImage: CharacterImage;
+
+  setAppearanceDescription(appearanceDescription: AppearanceDescription): void;
+
   setCharacterImage(characterImage: CharacterImage): void;
 }
 
@@ -128,8 +137,10 @@ export interface PossessionsService {
 
 export interface HistoryService {
   charHistory: CharHistory;
-  setCharHistory(charHistory: CharHistory): void;
   goals: Goals;
+
+  setCharHistory(charHistory: CharHistory): void;
+
   setGoals(goals: Goals): void;
 }
 

@@ -36,7 +36,7 @@ function formatNumber(num: number): string {
 
 export function FreebiePointsPanel(
   props: FreebiePointsPanelProps,
-): JSX.Element {
+): import("react").JSX.Element {
   const { className, freebiePointsConfig } = props;
   const { t } = useTranslation();
 

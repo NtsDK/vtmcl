@@ -1,7 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import DocumentTitle from "react-document-title";
 import Card from "react-bootstrap/cjs/Card";
+
+import DocumentTitle from "../../DocumentTitle";
 
 import { InstructionRu } from "./InstructionRu";
 import { InstructionEn } from "./InstructionEn";
@@ -9,7 +10,9 @@ import "./InstructionPage.css";
 
 interface InstructionPageProps {}
 
-export function InstructionPage(props: InstructionPageProps): JSX.Element {
+export function InstructionPage(
+  props: InstructionPageProps,
+): import("react").JSX.Element {
   const { t, i18n } = useTranslation();
 
   return (

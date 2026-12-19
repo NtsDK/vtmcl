@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { useInternalPresetProps } from "../../..";
@@ -19,7 +18,9 @@ interface AbilitiesCheckProps {
   className?: string;
 }
 
-export function AbilitiesCheck(props: AbilitiesCheckProps): JSX.Element {
+export function AbilitiesCheck(
+  props: AbilitiesCheckProps,
+): import("react").JSX.Element {
   const { className, expectedAbilitiesDots = EXPECTED_ABILITY_DOTS } = props;
   const { t } = useTranslation();
 
@@ -32,7 +33,7 @@ export function AbilitiesCheck(props: AbilitiesCheckProps): JSX.Element {
       abilities,
       abilitiesConfig,
       abilitiesExtension,
-      expectedAbilitiesDots
+      expectedAbilitiesDots,
     );
   }, [abilities, abilitiesConfig, abilitiesExtension, expectedAbilitiesDots]);
 

@@ -1,5 +1,4 @@
 import React, { MouseEventHandler } from "react";
-import * as R from "ramda";
 import classNames from "classnames";
 import { useTranslation } from "react-i18next";
 

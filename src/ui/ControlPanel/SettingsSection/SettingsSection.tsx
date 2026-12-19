@@ -8,7 +8,9 @@ import { useSettings } from "../../../charSheets/misc/services/storageAdapter";
 
 interface SettingsSectionProps {}
 
-export function SettingsSection(props: SettingsSectionProps): JSX.Element {
+export function SettingsSection(
+  props: SettingsSectionProps,
+): import("react").JSX.Element {
   const { t } = useTranslation();
   const {
     settings,

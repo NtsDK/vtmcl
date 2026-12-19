@@ -12,7 +12,9 @@ interface CheckListItemProps {
   onFix?: () => void;
 }
 
-export function CheckListItem(props: CheckListItemProps): JSX.Element {
+export function CheckListItem(
+  props: CheckListItemProps,
+): import("react").JSX.Element {
   const { checked, text, className, onFix } = props;
   const { t } = useTranslation();
 

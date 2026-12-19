@@ -9,7 +9,7 @@ interface PageNavProps {
   className?: string;
 }
 
-export function PageNav(props: PageNavProps): JSX.Element {
+export function PageNav(props: PageNavProps): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

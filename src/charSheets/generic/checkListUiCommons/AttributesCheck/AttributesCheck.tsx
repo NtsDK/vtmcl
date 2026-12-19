@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../checkListUiPrimitives/CheckListItem";
@@ -16,7 +15,9 @@ interface AttributesCheckProps {
   className?: string;
 }
 
-export function AttributesCheck(props: AttributesCheckProps): JSX.Element {
+export function AttributesCheck(
+  props: AttributesCheckProps,
+): import("react").JSX.Element {
   const { className, expectedAttributeDots = EXPECTED_ATTRIBUTE_DOTS } = props;
   const { t } = useTranslation();
 
@@ -26,7 +27,7 @@ export function AttributesCheck(props: AttributesCheckProps): JSX.Element {
     return checkAttributesFilled(
       attributes,
       attributesConfig,
-      expectedAttributeDots
+      expectedAttributeDots,
     );
   }, [attributes, attributesConfig, expectedAttributeDots]);
 

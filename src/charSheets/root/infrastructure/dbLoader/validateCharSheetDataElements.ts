@@ -1,18 +1,17 @@
-import Ajv, { JSONSchemaType } from "ajv";
+import { JSONSchemaType } from "ajv";
 
 import { Arts, Realms } from "../../../ctd/domain";
-import { Disciplines, DisciplinePaths, Rituals } from "../../../vtm/domain";
+import { DisciplinePaths, Disciplines, Rituals } from "../../../vtm/domain";
 import {
-  Profile,
-  // Abilities,
   Attributes,
   Backgrounds,
   Flaws,
-  Merits,
   Health,
+  Merits,
   Notes,
-  State,
   PresetName,
+  Profile,
+  State,
   Virtues,
 } from "../../domain";
 import { Spheres } from "../../../mta/domain";

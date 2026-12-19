@@ -4,10 +4,10 @@ import classnames from "classnames";
 
 import {
   ExperienceSection,
-  WillSection,
+  FlawsSection,
   HealthSection,
   MeritsSection,
-  FlawsSection,
+  WillSection,
 } from "../../../generic/uiSections";
 import { Subheader } from "../../../generic/uiPrimitives";
 import {
@@ -24,7 +24,9 @@ interface StatusSectionProps {
   className?: string;
 }
 
-export function StatusSection(props: StatusSectionProps): JSX.Element {
+export function StatusSection(
+  props: StatusSectionProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

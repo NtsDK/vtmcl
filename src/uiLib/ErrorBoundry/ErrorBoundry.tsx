@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import Button from "react-bootstrap/cjs/Button";
 
 import { LS_KEY } from "../../constants";
-import { str2File, makeFileName } from "../../lib/fileUtils";
+import { makeFileName, str2File } from "../../lib/fileUtils";
 
 interface ErrorBoundryProps {
   children: React.ReactNode;
@@ -47,7 +47,7 @@ export class ErrorBoundry extends Component<
     clearInterval(this.secondsIntevalId);
   }
 
-  render(): JSX.Element | React.ReactNode {
+  render(): import("react").JSX.Element | React.ReactNode {
     if (this.state.hasError) {
       return (
         <div className="tw-m-8">

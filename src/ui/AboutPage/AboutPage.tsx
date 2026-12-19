@@ -1,11 +1,11 @@
 import React from "react";
-import DocumentTitle from "react-document-title";
 import Card from "react-bootstrap/cjs/Card";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBoxArchive, faGlobe } from "@fortawesome/free-solid-svg-icons";
-import { faVk, faTelegram, faGithub } from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faTelegram, faVk } from "@fortawesome/free-brands-svg-icons";
 
+import DocumentTitle from "../../DocumentTitle";
 import { ExternalLink } from "../../uiLib/ExternalLink";
 import { UnorderedList } from "../../uiLib/UnorderedList";
 import { CURRENT_VERSION } from "../../constants";
@@ -14,7 +14,7 @@ import { SupportedFeaturesTable } from "./SupportedFeaturesTable";
 
 interface AboutPageProps {}
 
-export function AboutPage(props: AboutPageProps): JSX.Element {
+export function AboutPage(props: AboutPageProps): import("react").JSX.Element {
   const { t } = useTranslation();
 
   return (

@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../../generic/checkList";
@@ -12,7 +11,9 @@ interface DisciplinesCheckProps {
   className?: string;
 }
 
-export function DisciplinesCheck(props: DisciplinesCheckProps): JSX.Element {
+export function DisciplinesCheck(
+  props: DisciplinesCheckProps,
+): import("react").JSX.Element {
   const { className, expectedDisciplineDots } = props;
   const { t } = useTranslation();
 

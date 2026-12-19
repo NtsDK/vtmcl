@@ -13,7 +13,6 @@ import {
   disciplinePathsSource,
 } from "./disciplinePathsSource";
 
-
 const ajv = new Ajv({
   allErrors: true,
   // removeAdditional: true,

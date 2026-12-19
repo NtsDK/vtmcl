@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
-import { HashRouter as Router, Routes, Route } from "react-router-dom";
-// eslint-disable-next-line import/order
-import DocumentTitle from "react-document-title";
+import { Route, Routes } from "react-router-dom";
+
+ 
+import DocumentTitle from "./DocumentTitle";
 
 import "./i18n";
 
@@ -12,11 +13,9 @@ import "./tailwind.css";
 import "./App.css";
 
 // import { Settings } from "luxon";
-
 import { useTranslation } from "react-i18next";
 
 // import { defaultLang } from "./i18nResources";
-
 // import { Header } from "./ui/Header";
 import { ErrorNotification } from "./uiLib/ErrorNotification";
 import { CharSheetPage } from "./ui/CharSheetPage";
@@ -27,7 +26,7 @@ import { CURRENT_VERSION } from "./constants";
 import { useInternalPresetProps } from "./charSheets";
 import { useSettings } from "./charSheets/misc/services/storageAdapter";
 
-function App(): JSX.Element {
+function App(): import("react").JSX.Element {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const { displayName } = useInternalPresetProps();

@@ -15,7 +15,9 @@ interface AccordionToggleProps {
 
 // Follows Accordion pattern
 // https://www.aditus.io/patterns/accordion/
-export function AccordionToggle(props: AccordionToggleProps): JSX.Element {
+export function AccordionToggle(
+  props: AccordionToggleProps,
+): import("react").JSX.Element {
   const currentEventKey = useContext(AccordionContext);
   const { eventKey, title, ariaId, ariaControls } = props;
 

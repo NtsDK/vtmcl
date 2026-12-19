@@ -1,10 +1,9 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../../generic/checkList";
-import { checkQuintessence, EXPECTED_PARADOX_DOTS } from "../../checkListLogic";
+import { checkQuintessence } from "../../checkListLogic";
 import {
   useBackgrounds,
   useStatus,
@@ -14,7 +13,9 @@ interface QuintessenceCheckProps {
   className?: string;
 }
 
-export function QuintessenceCheck(props: QuintessenceCheckProps): JSX.Element {
+export function QuintessenceCheck(
+  props: QuintessenceCheckProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

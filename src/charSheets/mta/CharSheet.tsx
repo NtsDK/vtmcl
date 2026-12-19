@@ -16,17 +16,16 @@ import {
   Subheader,
 } from "../generic/uiPrimitives";
 import {
-  OtherTraitsSection,
-  CharHistorySection,
-  GoalsSection,
   AlliesAndContactsSection,
-  PossessionsSection,
-  CharacterImageSection,
   AppearanceDescriptionSection,
-  NotesSection,
+  CharacterImageSection,
+  CharHistorySection,
   CharSheetStarter,
-  MeritsSection,
   FlawsSection,
+  GoalsSection,
+  MeritsSection,
+  NotesSection,
+  PossessionsSection,
 } from "../generic/uiSections";
 import { useLimits } from "../root/services/storageAdapter";
 
@@ -34,11 +33,12 @@ import { SpheresSections } from "./uiSections/SpheresSection";
 import { useSpheres } from "./services/storageAdapter";
 import { AdvantagesSection } from "./uiSections/AdvantagesSection";
 import { useMtADropdownOptions } from "./dropdownContent";
+
 // import { StatusSection } from "./uiSections/StatusSection";
 
 interface CharSheetProps {}
 
-export function CharSheet(props: CharSheetProps): JSX.Element {
+export function CharSheet(props: CharSheetProps): import("react").JSX.Element {
   const { t } = useTranslation();
 
   const { limits } = useLimits();
@@ -80,9 +80,7 @@ export function CharSheet(props: CharSheetProps): JSX.Element {
             <Subheader className="tw-mb-2">
               {t("charsheet.status.flaws")}
             </Subheader>
-            <FlawsSection {...meritsNFlawsService}
-            flawOptions={flawOptions}
-            />
+            <FlawsSection {...meritsNFlawsService} flawOptions={flawOptions} />
           </div>
 
           <div className="tw-flex-1" style={{ flexGrow: 2 }}>

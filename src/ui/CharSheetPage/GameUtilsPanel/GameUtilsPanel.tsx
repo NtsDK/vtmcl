@@ -8,13 +8,16 @@ import { AccordionToggle } from "../../../uiLib/AccordionToggle";
 import { useExternalPresetProps } from "../../../charSheets";
 
 import { FreebiePointsPanel } from "./FreebiePointsPanel/FreebiePointsPanel";
+
 // import { FreebiePointsPanel } from "./FreebiePointsPanel";
 
 interface GameUtilsPanelProps {
   className?: string;
 }
 
-export function GameUtilsPanel(props: GameUtilsPanelProps): JSX.Element | null {
+export function GameUtilsPanel(
+  props: GameUtilsPanelProps,
+): import("react").JSX.Element | null {
   const { t } = useTranslation();
   const { CheckList, freebiePointsConfig } = useExternalPresetProps();
 

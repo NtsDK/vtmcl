@@ -21,7 +21,6 @@ import {
   supernaturalMeritsSource,
 } from "./meritsAndFlawsSource";
 
-
 type MeritsAndFlawsGroups =
   | "physical-merits"
   | "physical-flaws"

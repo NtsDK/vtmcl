@@ -1,20 +1,18 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../../generic/checkList";
-import {
-  checkArete,
-  EXPECTED_ARETE_DOTS,
-} from "../../checkListLogic";
+import { checkArete, EXPECTED_ARETE_DOTS } from "../../checkListLogic";
 import { useStatus } from "../../../generic/services/storageAdapter";
 
 interface AreteCheckProps {
   className?: string;
 }
 
-export function AreteCheck(props: AreteCheckProps): JSX.Element {
+export function AreteCheck(
+  props: AreteCheckProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

@@ -5,7 +5,9 @@ import { UnorderedList } from "../../../uiLib/UnorderedList";
 
 interface InstructionEnProps {}
 
-export function InstructionEn(props: InstructionEnProps): JSX.Element {
+export function InstructionEn(
+  props: InstructionEnProps,
+): import("react").JSX.Element {
   return (
     <div className="InstructionEn">
       <div className="tw-mb-8">
