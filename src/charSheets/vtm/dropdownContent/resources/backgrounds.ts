@@ -14,11 +14,11 @@ export const sourceArr = [
 ];
 
 export const v20_backgrounds_en: string[] = sortStrArr(
-  R.pluck("en", sourceArr)
+  R.pluck("en", sourceArr),
 );
 
 export const v20_backgrounds_ru: string[] = sortStrArr(
-  R.pluck("ru", sourceArr)
+  R.pluck("ru", sourceArr),
 );
 
 export const v20_translateBackground = makeTranslateFunction(sourceArr);

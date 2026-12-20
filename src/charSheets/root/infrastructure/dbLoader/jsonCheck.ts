@@ -1,8 +1,7 @@
-import { CharSheetInJson } from "./types";
 import { CURRENT_VERSION } from "../../../../constants";
 import { defaultBackgroundUrl } from "../../../misc/services/initialValues";
-// import { defaultBackgroundUrl } from "../../services/defaultBackground";
-// import { defaultBackgroundUrl } from "../../charSheets/root/services/defaultBackground";
+
+import { CharSheetInJson } from "./types";
 
 export const m: CharSheetInJson = {
   Version: CURRENT_VERSION,
@@ -29,6 +28,10 @@ export const m: CharSheetInJson = {
       motley: "",
       seeming: "",
       residence: "",
+
+      affiliation: "",
+      sect: "",
+      essence: "",
     },
     attributes: {
       strength: 3,
@@ -84,6 +87,18 @@ export const m: CharSheetInJson = {
       hearthWisdom: 0,
       seneschal: 0,
       theology: 0,
+
+      dodge: 0,
+      linguistics: 0,
+      security: 0,
+
+      art: 0,
+      martialArts: 0,
+      meditation: 0,
+      research: 0,
+      cosmology: 0,
+      esoterica: 0,
+      enigmas_mta: 0,
     },
     abilitiesExtension: {
       talentName1: "",
@@ -139,6 +154,11 @@ export const m: CharSheetInJson = {
       roadName: "",
       auraName: "",
       auraModifier: "",
+
+      // mta
+      arete: 0,
+      quintessence: 0,
+      paradox: 0,
     },
     health: {
       bruised: 0,
@@ -175,6 +195,17 @@ export const m: CharSheetInJson = {
       time: 0,
     },
     numinaAndOtherTraits: [],
+    spheres: {
+      correspondence: 0,
+      entropy: 0,
+      forces: 0,
+      life: 0,
+      matter: 0,
+      mind: 0,
+      prime: 0,
+      spirit: 0,
+      time: 0,
+    },
   },
   Settings: {
     backgroundColor: "#ababab",

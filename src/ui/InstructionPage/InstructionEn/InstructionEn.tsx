@@ -5,13 +5,16 @@ import { UnorderedList } from "../../../uiLib/UnorderedList";
 
 interface InstructionEnProps {}
 
-export function InstructionEn(props: InstructionEnProps): JSX.Element {
+export function InstructionEn(
+  props: InstructionEnProps,
+): import("react").JSX.Element {
   return (
     <div className="InstructionEn">
       <div className="tw-mb-8">
         <h1 className="tw-text-lg tw-mb-4">Character sheet demo</h1>
 
         <iframe
+          loading="lazy"
           className="tw-mx-auto"
           width="640"
           height="360"
@@ -30,17 +33,17 @@ export function InstructionEn(props: InstructionEnProps): JSX.Element {
           universe 20th Anniversary Edition.
         </p>
         <p>
-          World of Darkness is a modern world with The World of Darkness
-          universe is a version of the modern world in which mythical creatures
-          operate: vampires, werewolves, magicians, changelings and others. Each
-          species of creatures has its own vision of the history of the world,
-          the structure of society and its own conflict of existence.
+          The World of Darkness universe is a version of the modern world in
+          which mythical creatures operate: vampires, werewolves, magicians,
+          changelings and others. Each species of creatures has its own vision
+          of the history of the world, the structure of society and its own
+          conflict of existence.
         </p>
         <p>
           Current version implements single page character sheets for Vampires
           and Changelings.
         </p>
-        <p>
+        <div>
           More information in the Internet
           <UnorderedList>
             <li>
@@ -59,7 +62,7 @@ export function InstructionEn(props: InstructionEnProps): JSX.Element {
               </ExternalLink>
             </li>
           </UnorderedList>
-        </p>
+        </div>
       </div>
       <div>
         <h2 className="tw-text-lg tw-mb-4">Character sheet features</h2>

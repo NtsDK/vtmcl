@@ -1,4 +1,5 @@
 import React from "react";
+
 import addSquaredButtonImgUrl from "../../../../../images/add-squared-button.svg";
 
 interface AddEntityButtonProps {
@@ -6,7 +7,9 @@ interface AddEntityButtonProps {
   onClick: () => void;
 }
 
-export function AddEntityButton(props: AddEntityButtonProps): JSX.Element {
+export function AddEntityButton(
+  props: AddEntityButtonProps,
+): import("react").JSX.Element {
   const { title, onClick } = props;
 
   return (

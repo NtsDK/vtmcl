@@ -1,9 +1,7 @@
-import { PresetName, Limits, CharSheet, ErrorDescription } from "../domain";
+import { CharSheet, ErrorDescription, Limits, PresetName } from "../domain";
 
 export interface CombinedRootService
-  extends PresetService,
-    LimitService,
-    CharSheetStorageService {}
+  extends PresetService, LimitService, CharSheetStorageService {}
 
 export interface PresetService {
   preset: PresetName;
@@ -15,8 +13,9 @@ export interface LimitService {
 }
 
 export interface CharSheetStorageService {
-  setCharSheet(charSheet: CharSheet): void;
   charSheet: CharSheet;
+
+  setCharSheet(charSheet: CharSheet): void;
 }
 
 export interface ErrorDescriptionService {

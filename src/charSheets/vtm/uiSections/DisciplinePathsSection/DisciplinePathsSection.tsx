@@ -14,7 +14,7 @@ interface DisciplinePathsSectionProps extends DisciplinePathsService {
 }
 
 export const DisciplinePathsSection = memo(function DisciplinePathsSection(
-  props: DisciplinePathsSectionProps
+  props: DisciplinePathsSectionProps,
 ) {
   const { t } = useTranslation();
   const {

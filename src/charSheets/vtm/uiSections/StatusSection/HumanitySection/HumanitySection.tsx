@@ -11,7 +11,7 @@ interface HumanitySectionProps extends StatusService {
 }
 
 export const HumanitySection = memo(function HumanitySection(
-  props: HumanitySectionProps
+  props: HumanitySectionProps,
 ) {
   const { t } = useTranslation();
   const { state, setState, className, pathOptions } = props;

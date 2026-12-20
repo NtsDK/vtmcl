@@ -2,9 +2,9 @@ import * as R from "ramda";
 
 import { CharSheet, FreebiePointsConfig } from "../../root/domain";
 import {
-  sumAttributes,
   attributesConfig,
   sumAbilities,
+  sumAttributes,
   sumBackgrounds,
   willpowerRating,
 } from "../../generic/presetSettings";

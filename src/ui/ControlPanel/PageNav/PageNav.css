@@ -1,6 +1,7 @@
 .PageNav a.active {
   color: #fff;
-  background-color: #337ab7;
+  background-color: var(--action-bg);
+  font-weight: bold;
 }
 
 .PageNav a {

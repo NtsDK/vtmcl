@@ -22,4 +22,8 @@ export const profile = {
   motley: "Группа:",
 
   residence: "Проживание:",
+
+  essence: "Сущность:",
+  affiliation: "Принадлежность:",
+  sect: "Фракция:",
 };

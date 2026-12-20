@@ -1,5 +1,6 @@
 import React, { memo } from "react";
 import { useTranslation } from "react-i18next";
+
 import { StatusService } from "../../../../generic/application/ports";
 import { RatingPoolSection } from "../../../../generic/uiPrimitives";
 
@@ -8,7 +9,7 @@ interface BanalitySectionProps extends StatusService {
 }
 
 export const BanalitySection = memo(function BanalitySection(
-  props: BanalitySectionProps
+  props: BanalitySectionProps,
 ) {
   const { t } = useTranslation();
   const { className, state, setState } = props;

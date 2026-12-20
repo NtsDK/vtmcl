@@ -4,17 +4,14 @@ import {
   generateEnRuEntities,
   generateSequence,
   makeTranslateFunction,
-  generateIdEnRuEntities,
   sortStrArr,
-  IdEnRuEntity,
-  EnRuEntity,
 } from "../../../generic/dropdownContent";
 import {
-  checkNumberEquivalence,
   allMeritsAndFlaws as vtmMeritsAndFlaws,
+  checkNumberEquivalence,
   v20_flaws_en,
-  v20_merits_en,
   v20_flaws_ru,
+  v20_merits_en,
   v20_merits_ru,
 } from "../../../vtm/dropdownContent/resources/meritsAndFlaws";
 

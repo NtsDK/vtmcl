@@ -42,7 +42,7 @@ export class CompositeReducer<StateObj, Actions = never> {
   }
 
   assign<U extends ActionMap<StateObj>>(
-    newActionMap: U
+    newActionMap: U,
   ): CompositeReducer<
     StateObj,
     Actions | TupleUnionToObject<ObjectEntries<U>>

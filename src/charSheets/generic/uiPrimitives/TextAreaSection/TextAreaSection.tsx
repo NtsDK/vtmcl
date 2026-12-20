@@ -24,7 +24,7 @@ export function TextAreaSection(props: TextAreaSectionProps) {
             `tw-flex-1 tw-w-full tw-bg-transparent
             tw-border-none hover:tw-outline hover:tw-outline-1
             hover:tw-outline-red-600`,
-            className
+            className,
           )}
           value={value}
           onChange={(e) => setValue(e.target.value)}
@@ -39,7 +39,7 @@ export function TextAreaSection(props: TextAreaSectionProps) {
             `tw-flex-1 tw-w-full tw-bg-transparent
             tw-border-none hover:tw-outline hover:tw-outline-1
             hover:tw-outline-red-600`,
-            className
+            className,
           )}
           value={value}
           onChange={(e) => setValue(e.target.value)}

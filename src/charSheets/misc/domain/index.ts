@@ -1,9 +1,7 @@
 export type Version = string;
 
 export type CharsheetBackMode =
-  | "charsheet-image"
-  | "charsheet-none"
-  | "charsheet-color";
+  "charsheet-image" | "charsheet-none" | "charsheet-color";
 
 export interface Settings {
   backgroundColor: string;

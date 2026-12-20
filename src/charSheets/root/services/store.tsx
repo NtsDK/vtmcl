@@ -1,18 +1,15 @@
 import React, {
-  useState,
+  createContext,
   PropsWithChildren,
-  useEffect,
-  useReducer,
-  useMemo,
   useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
 } from "react";
-import * as R from "ramda";
 
 import { CharSheet, ErrorDescription } from "../domain";
-import {
-  getCharSheetFromLS,
-  saveCharSheetInLS,
-} from "../infrastructure/lsDbService";
+import { SavedSheet, saveCharSheetInLS } from "../infrastructure/lsDbService";
 import {
   CombinedRootService,
   ErrorDescriptionService,
@@ -27,15 +24,16 @@ import { vtmActions } from "../../vtm/services/actions";
 import { ctdActions } from "../../ctd/services/actions";
 import { hh2Actions } from "../../hh2/services/actions";
 import { CombinedHH2Service } from "../../hh2/application/ports";
+import { CombinedMtAService } from "../../mta/application/ports";
+import { mtaActions } from "../../mta/services/actions";
 
 import { initialCharSheet } from "./initialValues";
 import { getLimits } from "./getLimits";
 import { CompositeReducer } from "./CompositeReducer";
 import { rootActions } from "./actions";
 
-type TakeActions<Reducer> = Reducer extends CompositeReducer<any, infer T>
-  ? T
-  : never;
+type TakeActions<Reducer> =
+  Reducer extends CompositeReducer<any, infer T> ? T : never;
 
 type TakeActionPairs<R extends { type: string; props: any }> = R extends unknown
   ? [R["type"], R["props"]]
@@ -46,23 +44,30 @@ type MergeTuples<T extends { type: string; props: any }> = {
 };
 
 export interface StateStore
-  extends CombinedRootService,
+  extends
+    CombinedRootService,
     CombinedGenericService,
     CombinedCtDService,
     CombinedVtMService,
     CombinedMiscService,
     CombinedHH2Service,
-    ErrorDescriptionService {}
+    CombinedMtAService,
+    ErrorDescriptionService {
+  freebieStart?: CharSheet;
+  setFreebieStart(sheet?: CharSheet): void;
+  storageError: "unreadable" | "unsaved" | null;
+}
 
-// @ts-ignore
-const StoreContext = React.createContext<StateStore>({
-  ...initialCharSheet,
-  errorDescription: null,
-  limits: { bloodPerTurnLimit: 1, bloodpool: 20, parameterLimit: 5 },
-});
-export const useStore = () => useContext(StoreContext);
+const StoreContext = createContext<StateStore | null>(null);
+export function useStore(): StateStore {
+  const store = useContext(StoreContext);
+  if (!store) throw new Error("Missing character sheet provider");
+  return store;
+}
 
-interface ProviderProps {}
+interface ProviderProps {
+  saved?: SavedSheet;
+}
 
 const reducer = new CompositeReducer<CharSheet>()
   .assign(rootActions)
@@ -70,29 +75,33 @@ const reducer = new CompositeReducer<CharSheet>()
   .assign(genericActions)
   .assign(vtmActions)
   .assign(ctdActions)
-  .assign(hh2Actions);
+  .assign(hh2Actions)
+  .assign(mtaActions);
 
 export const Provider: React.FC<PropsWithChildren<ProviderProps>> = ({
   children,
+  saved,
 }) => {
-  const [initialized, setInitialized] = useState(false);
-
-  const [charSheet, dispatch] = useReducer(reducer.reduce, initialCharSheet);
-
-  const limits = useMemo(() => {
-    return getLimits(charSheet);
-  }, [charSheet.preset, charSheet.profile.generation]);
-
-  useEffect(() => {
-    dispatch({
-      type: "setState",
-      props: ["bloodPerTurn", String(limits.bloodPerTurnLimit)],
-    });
-  }, [limits.bloodPerTurnLimit]);
+  const [charSheet, dispatch] = useReducer(
+    reducer.reduce,
+    saved?.sheet ?? initialCharSheet,
+  );
+  const [freebieStart, setFreebieStart] = useState<CharSheet>();
+  const [storageError, setStorageError] = useState<StateStore["storageError"]>(
+    saved?.unreadable ? "unreadable" : null,
+  );
+  const limits = getLimits(charSheet);
 
   useEffect(() => {
-    saveCharSheetInLS(charSheet);
-  }, [charSheet]);
+    // Never replace a saved sheet that could not be read.
+    if (saved?.unreadable) return;
+    try {
+      saveCharSheetInLS(charSheet);
+      setStorageError(null);
+    } catch {
+      setStorageError("unsaved");
+    }
+  }, [charSheet, saved]);
 
   const [errorDescription, setErrorDescription] =
     useState<ErrorDescription | null>(null);
@@ -102,6 +111,9 @@ export const Provider: React.FC<PropsWithChildren<ProviderProps>> = ({
       (acc, el) => {
         // @ts-ignore
         acc[el] = function (...rest: any[]) {
+          if (el === "setCharSheet" || el === "setPreset") {
+            setFreebieStart(undefined);
+          }
           // @ts-ignore
           dispatch({ type: el, props: [...rest] });
         };
@@ -111,19 +123,14 @@ export const Provider: React.FC<PropsWithChildren<ProviderProps>> = ({
     );
   }, [dispatch]);
 
-  if (!initialized) {
-    setInitialized(true);
-    const cs = getCharSheetFromLS();
-    if (cs !== null) {
-      functions.setCharSheet(cs);
-    }
-  }
-
   const value: StateStore = {
     ...charSheet,
     ...functions,
 
     limits,
+    storageError,
+    freebieStart,
+    setFreebieStart,
 
     charSheet,
     errorDescription,

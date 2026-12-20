@@ -3,8 +3,8 @@ import * as R from "ramda";
 import { Virtues } from "../../generic/domain";
 import { Disciplines, VtMState } from "../domain";
 import {
-  CheckNumberResult,
   checkArrSumFilled,
+  CheckNumberResult,
 } from "../../generic/checkListLogic/generic";
 
 export const EXPECTED_DISCIPLINE_DOTS = 3;
@@ -16,18 +16,18 @@ export function checkHumanity(state: VtMState, virtues: Virtues): boolean {
 
 export function checkVampireWillpower(
   state: VtMState,
-  virtues: Virtues
+  virtues: Virtues,
 ): boolean {
   return state.willpowerRating === virtues.courage;
 }
 
 export function checkDisciplines(
   disciplines: Disciplines,
-  expectedDisciplineDots: number
+  expectedDisciplineDots: number,
 ): CheckNumberResult {
   return checkArrSumFilled(
     R.pluck("value", disciplines),
-    expectedDisciplineDots
+    expectedDisciplineDots,
   );
 }
 

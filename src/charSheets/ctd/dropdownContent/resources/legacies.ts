@@ -1,20 +1,20 @@
 import * as R from "ramda";
 
 import {
+  generateEnRuEntities,
+  generateIdEnRuEntities,
+  generateSequence,
+  IdEnRuEntity,
+  makeTranslateFunction,
+  sortStrArr,
+} from "../../../generic/dropdownContent";
+
+import {
   legacyGroupsSource,
   nightmareSource,
   seelieSource,
   unseelieSource,
 } from "./legaciesSource";
-
-import {
-  generateEnRuEntities,
-  generateSequence,
-  makeTranslateFunction,
-  generateIdEnRuEntities,
-  sortStrArr,
-  IdEnRuEntity,
-} from "../../../generic/dropdownContent";
 
 type LegacyGroups = "seelie" | "unseelie" | "nightmare";
 

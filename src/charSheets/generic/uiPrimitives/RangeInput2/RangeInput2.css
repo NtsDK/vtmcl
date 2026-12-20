@@ -1,3 +1,13 @@
+.rating-grid {
+  display: inline-grid;
+  position: relative;
+  grid-template-columns: repeat(
+    var(--columns),
+    var(--cell-width, calc(1rem * var(--scale)))
+  );
+  grid-auto-rows: var(--cell-height, calc(1.25rem * var(--scale)));
+}
+
 .RangeInput2 .range-input-checkbox {
   appearance: none;
   background: url("../../../../../images/radio-on-button.svg") no-repeat 50% 50%;
@@ -9,7 +19,9 @@
   background-image: url("../../../../../images/radio-on-button.svg");
 }
 
-.RangeInput2 .range-input-checkbox:checked ~ .range-input-checkbox[data-variant="circle"] {
+.RangeInput2
+  .range-input-checkbox:checked
+  ~ .range-input-checkbox[data-variant="circle"] {
   background-image: url("../../../../../images/circumference.svg");
 }
 
@@ -17,6 +29,8 @@
   background-image: url("../../../../../images/square-filled.svg");
 }
 
-.RangeInput2 .range-input-checkbox:checked ~ .range-input-checkbox[data-variant="square"] {
+.RangeInput2
+  .range-input-checkbox:checked
+  ~ .range-input-checkbox[data-variant="square"] {
   background-image: url("../../../../../images/square-empty.svg");
 }

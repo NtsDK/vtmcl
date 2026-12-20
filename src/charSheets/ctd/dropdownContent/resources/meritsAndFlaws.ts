@@ -1,9 +1,18 @@
 import * as R from "ramda";
 
 import {
-  meritsAndFlawsGroupsSource,
+  generateEnRuEntities,
+  generateIdEnRuEntities,
+  generateSequence,
+  IdEnRuEntity,
+  makeTranslateFunction,
+  sortStrArr,
+} from "../../../generic/dropdownContent";
+
+import {
   mentalFlawsSource,
   mentalMeritsSource,
+  meritsAndFlawsGroupsSource,
   physicalFlawsSource,
   physicalMeritsSource,
   socialFlawsSource,
@@ -11,15 +20,6 @@ import {
   supernaturalFlawsSource,
   supernaturalMeritsSource,
 } from "./meritsAndFlawsSource";
-
-import {
-  generateEnRuEntities,
-  generateSequence,
-  makeTranslateFunction,
-  generateIdEnRuEntities,
-  sortStrArr,
-  IdEnRuEntity,
-} from "../../../generic/dropdownContent";
 
 type MeritsAndFlawsGroups =
   | "physical-merits"

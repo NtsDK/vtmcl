@@ -13,7 +13,7 @@ interface DisciplinesSectionProps extends DisciplinesService, LimitService {
 }
 
 export const DisciplinesSection = memo(function DisciplinesSection(
-  props: DisciplinesSectionProps
+  props: DisciplinesSectionProps,
 ) {
   const { t } = useTranslation();
   const {

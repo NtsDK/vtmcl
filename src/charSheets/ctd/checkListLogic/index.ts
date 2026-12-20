@@ -1,9 +1,9 @@
 import * as R from "ramda";
 
-import { Arts, Realms, CtDState } from "../domain";
+import { Arts, CtDState, Realms } from "../domain";
 import {
-  CheckNumberResult,
   checkArrSumFilled,
+  CheckNumberResult,
 } from "../../generic/checkListLogic/generic";
 
 export const EXPECTED_ART_DOTS = 3;

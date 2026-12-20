@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useCallback, memo } from "react";
+import React, { ChangeEvent, memo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Options, Profile } from "../../../../root/domain";
@@ -8,12 +8,13 @@ interface ProfileSectionItemProps<DataContext> {
   itemName: keyof Profile;
   value: string;
   dataContext: DataContext;
-  setValue(value: string, dataContext: DataContext): void;
   options?: Options;
+
+  setValue(value: string, dataContext: DataContext): void;
 }
 
 export const ProfileSectionItem = memo(function ProfileSectionItem<DataContext>(
-  props: ProfileSectionItemProps<DataContext>
+  props: ProfileSectionItemProps<DataContext>,
 ) {
   const { itemName, options, value, dataContext, setValue } = props;
   const { t } = useTranslation();
@@ -23,14 +24,14 @@ export const ProfileSectionItem = memo(function ProfileSectionItem<DataContext>(
       const { value } = e.currentTarget;
       setValue(value, dataContext);
     },
-    [setValue, dataContext]
+    [setValue, dataContext],
   );
 
   const onSelectChange = useCallback(
     function onSelectChange(value: string) {
       setValue(value, dataContext);
     },
-    [setValue, dataContext]
+    [setValue, dataContext],
   );
 
   return (

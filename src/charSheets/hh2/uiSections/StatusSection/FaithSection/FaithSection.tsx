@@ -10,7 +10,7 @@ interface FaithSectionProps extends StatusService {
 }
 
 export const FaithSection = memo(function FaithSection(
-  props: FaithSectionProps
+  props: FaithSectionProps,
 ) {
   const { t } = useTranslation();
   const { state, setState, className } = props;

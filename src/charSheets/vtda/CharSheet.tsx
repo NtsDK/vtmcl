@@ -3,12 +3,12 @@ import { useTranslation } from "react-i18next";
 
 import { useLimits } from "../../charSheets/root/services/storageAdapter";
 import {
-  useOtherTraits,
-  useCharHistory,
   useAlliesAndContacts,
-  usePossessions,
   useAppearance,
+  useCharHistory,
   useNotes,
+  useOtherTraits,
+  usePossessions,
 } from "../generic/services/storageAdapter";
 import { CharSheetBody, SectionHeader } from "../generic/uiPrimitives";
 import {
@@ -23,12 +23,12 @@ import {
   PossessionsSection,
 } from "../generic/uiSections";
 import { AdvantagesSection } from "../vtm/uiSections/AdvantagesSection";
-
-import { useDropdownOptions } from "./dropdownContent";
-import { StatusSection } from "./uiSections/StatusSection";
 import { RitualsSection } from "../vtm/uiSections/RitualsSection";
 import { DisciplinePathsSection } from "../vtm/uiSections/DisciplinePathsSection";
 import { useDisciplinePaths, useRituals } from "../vtm/services/storageAdapter";
+
+import { StatusSection } from "./uiSections/StatusSection";
+import { useDropdownOptions } from "./dropdownContent";
 // import { StatusSection } from "./uiSections";
 
 // import { useDropdownOptions } from "./dropdownContent";
@@ -40,7 +40,7 @@ import { useDisciplinePaths, useRituals } from "../vtm/services/storageAdapter";
 
 interface CharSheetProps {}
 
-export function CharSheet(props: CharSheetProps): JSX.Element {
+export function CharSheet(props: CharSheetProps): import("react").JSX.Element {
   const { t } = useTranslation();
 
   const otherTraitsService = useOtherTraits();

@@ -13,7 +13,7 @@ interface RitualsSectionProps extends RitualsService {
 }
 
 export const RitualsSection = memo(function RitualsSection(
-  props: RitualsSectionProps
+  props: RitualsSectionProps,
 ) {
   const { t } = useTranslation();
   const {

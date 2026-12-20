@@ -5,7 +5,9 @@ import { UnorderedList } from "../../../uiLib/UnorderedList";
 
 interface InstructionRuProps {}
 
-export function InstructionRu(props: InstructionRuProps): JSX.Element {
+export function InstructionRu(
+  props: InstructionRuProps,
+): import("react").JSX.Element {
   return (
     <div className="InstructionRu">
       <div className="tw-mb-8">
@@ -14,11 +16,12 @@ export function InstructionRu(props: InstructionRuProps): JSX.Element {
         </h1>
 
         <iframe
+          loading="lazy"
           className="tw-mx-auto tw-mb-8"
           src="https://vk.com/video_ext.php?oid=3305695&id=456239345&hash=33fbd8c2e64848ce&hd=2"
           width="640"
           height="360"
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture;"
+          allow="autoplay; encrypted-media; picture-in-picture;"
           frameBorder="0"
           allowFullScreen
           title="VK video player"
@@ -26,6 +29,7 @@ export function InstructionRu(props: InstructionRuProps): JSX.Element {
 
         <div className="tw-mb-4">Зеркало на youtube</div>
         <iframe
+          loading="lazy"
           className="tw-mx-auto"
           width="640"
           height="360"
@@ -55,7 +59,7 @@ export function InstructionRu(props: InstructionRuProps): JSX.Element {
           В текущей версии реализованы одностраничные листы персонажей для
           вампиров и подменышей.
         </p>
-        <p>
+        <div>
           Больше информации можно найти в интернете. Ссылки
           <UnorderedList>
             <li>
@@ -69,7 +73,7 @@ export function InstructionRu(props: InstructionRuProps): JSX.Element {
               </ExternalLink>
             </li>
           </UnorderedList>
-        </p>
+        </div>
       </div>
       <div>
         <h2 className="tw-text-lg tw-mb-4">

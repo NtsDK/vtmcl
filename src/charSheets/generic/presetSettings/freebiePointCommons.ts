@@ -15,13 +15,13 @@ export function sumBackgrounds(charSheet: CharSheet): number {
 }
 
 export function sumAbilities(
-  abilitiesConfig: AbilitiesConfig
+  abilitiesConfig: AbilitiesConfig,
 ): (charSheet: CharSheet) => number {
   return function (charSheet: CharSheet): number {
     const mainSum = R.sum(
       R.flatten(
-        abilitiesConfig.map((el) => R.props(el.items, charSheet.abilities))
-      )
+        abilitiesConfig.map((el) => R.props(el.items, charSheet.abilities)),
+      ),
     );
     const { abilitiesExtension } = charSheet;
     const extraSum =
@@ -36,13 +36,13 @@ export function sumAbilities(
 }
 
 export function sumAttributes(
-  attributesConfig: AttributesConfig
+  attributesConfig: AttributesConfig,
 ): (charSheet: CharSheet) => number {
   return function (charSheet: CharSheet): number {
     return R.sum(
       R.flatten(
-        attributesConfig.map((el) => R.props(el.items, charSheet.attributes))
-      )
+        attributesConfig.map((el) => R.props(el.items, charSheet.attributes)),
+      ),
     );
   };
 }

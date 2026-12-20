@@ -13,7 +13,7 @@ interface BloodpoolSectionProps extends StatusService {
 }
 
 export const BloodpoolSection = memo(function BloodpoolSection(
-  props: BloodpoolSectionProps
+  props: BloodpoolSectionProps,
 ) {
   const { t } = useTranslation();
   const { className, limits, state, setState } = props;

@@ -64,4 +64,10 @@ export const status = {
   banality: "Banality",
   "banality-rating": "Banality rating",
   "banality-pool": "Banality pool",
+
+  arete: "Arete",
+  paradox: "Paradox",
+  quintessence: "Quintessence",
+  "link-q-and-p": "Link Quintessence to Paradox",
+  "unlink-q-and-p": "Unlink Quintessence from Paradox",
 };

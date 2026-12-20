@@ -5,8 +5,8 @@ export const about = {
   charsheetWithoutName: "Character Sheet {{type}}. v{{version}}",
 
   header: "About Character Sheet",
-  aboutCharsheetH1: "About Character Sheet {{type}} by NtsDK",
-  curVersion: "Version {{version}}, 18 January 2023",
+  aboutCharsheetH1: "About Character Sheet by NtsDK",
+  curVersion: "Version {{version}}, 17 Nov 2025",
   license: "Source code is open under Apache 2 license.",
   "flaticon-mention":
     "Project uses icons from www.flaticon.com, authors Freepik, Picol, Nice and Serious.",
@@ -18,8 +18,10 @@ export const about = {
   "vk-group": "Project group in Vkontakte",
   "tg-channel": "Project channel in Telegram",
   "tg-chat": "Project chat in Telegram",
+  "tg-developer-channel": "Developer channel in Telegram",
   "project-source": "Project source code",
 
+  thirdPartyLinks: "Third party links",
   "studio-101":
     "Publisher and translator of role-playing games Studio 101, rulebooks on paper in Russian on sale",
   rpgbook: "Webstore stanciya «Rolevaya», e-rulebooks in Russian on sale",
@@ -28,6 +30,14 @@ export const about = {
   worldofdarkness: "World of Darkness game universe website",
 
   "version-history": "Version history",
+  "version-0.7.0":
+    "Version 0.7.0 (17 Nov 2025) - Added character sheet Mage: The Ascension.",
+  "version-0.6.1":
+    "Version 0.6.1 (19 Aug 2025) - Fixed couple bugs for V3 Revised.",
+  "version-0.6.0":
+    "Version 0.6.0 (1 Feb 2025) - Added character sheet Vampire: the Masquerade. V3 Revised.",
+  "version-0.5.0":
+    "Version 0.5.0 (19 Sep 2023) - Added character sheets for Vampire the Dark Ages and Hunters Hunted II. Fixed bug in freebie points calculation. Added English version of character sheet. Reworked code to simplify adding new types of character sheets.",
   "version-0.4.1":
     "Version 0.4.1 (20 Apr 2023) - Add freebie points panel. Improved data utilities and improved performance.",
   "version-0.4.0":
@@ -37,7 +47,7 @@ export const about = {
   "version-0.2.4":
     "Version 0.2.4 (28 Aug 2022) - Now character sheet supports all single page features of official and Studio 101 character sheets. Added selects with English translation support.",
   "version-0.2.3":
-    "Version 0.2.3 (22 Aug 2022) - Reworked UI for better keyboard accessibility. Made all names consistent with Studio 101 Russian translation. Fixed will and blood pool icons. Added aggravated damade. Added generation selection list. Improved PDF printing from browser.",
+    "Version 0.2.3 (22 Aug 2022) - Reworked UI for better keyboard accessibility. Made all names consistent with Studio 101 Russian translation. Fixed will and blood pool icons. Added aggravated damage. Added generation selection list. Improved PDF printing from browser.",
   "version-0.2.2":
     "Version 0.2.2 (1 Jul 2022) - Added character creation checklist. Minor UI updates and bug fixes.",
   "version-0.2.1":
@@ -55,6 +65,10 @@ export const about = {
   "paradox-copyright":
     "Text and illustrations, Vampire™, Vampire: the Masquerade™, World of Darkness™ © Paradox Interactive AB, 2011.",
   "studio-101-copyright": "Russian translation © «Studio 101», 2019.",
+  "paradox-copyright-2":
+    "Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit worldofdarkness.com.",
+  "non-official-notification":
+    "This character sheet is not official World of Darkness material.",
 
   // supported-features
   "supported-features": "Supported features",

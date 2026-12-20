@@ -8,9 +8,9 @@ import {
 } from "../../../generic/dropdownContent";
 import { OptionGroup } from "../../../root/domain";
 import {
+  sourceArr as v20_sourceArr,
   v20_backgrounds_en,
   v20_backgrounds_ru,
-  sourceArr as v20_sourceArr,
 } from "../../../vtm/dropdownContent/resources/backgrounds";
 
 import { backgroundsSource } from "./backgroundsSource";

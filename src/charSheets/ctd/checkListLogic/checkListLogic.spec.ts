@@ -2,16 +2,16 @@ import * as R from "ramda";
 
 import {
   initialArts,
-  initialRealms,
   initialCtDState,
+  initialRealms,
 } from "../services/initialValues";
 
 import {
+  checkArts,
+  checkBanality,
   checkChangelingWillpower,
   checkGlamour,
-  checkBanality,
   checkRealms,
-  checkArts,
 } from "./index";
 
 describe("Changeling character checks", () => {
@@ -32,16 +32,16 @@ describe("Changeling character checks", () => {
     });
   });
   describe("checkGlamour", () => {
-    it("Banality = 0 - invalid", () => {
+    it("Glamour = 0 - invalid", () => {
       const state = R.clone(initialCtDState);
       expect(checkGlamour(state)).toStrictEqual(false);
     });
-    it("Banality = 4 - valid", () => {
+    it("Glamour = 4 - valid", () => {
       const state = R.clone(initialCtDState);
       state.glamourRating = 4;
       expect(checkGlamour(state)).toStrictEqual(true);
     });
-    it("Banality = 5 - invalid", () => {
+    it("Glamour = 5 - invalid", () => {
       const state = R.clone(initialCtDState);
       state.glamourRating = 5;
       expect(checkGlamour(state)).toStrictEqual(false);
@@ -107,7 +107,7 @@ describe("Changeling character checks", () => {
         checked: false,
       });
     });
-    it("Small discipline points - invalid", () => {
+    it("Small arts points - invalid", () => {
       const arts = R.clone(initialArts);
       arts.push(
         {
@@ -117,14 +117,14 @@ describe("Changeling character checks", () => {
         {
           name: "223322",
           value: 1,
-        }
+        },
       );
       expect(checkArts(arts)).toStrictEqual({
         value: 2,
         checked: false,
       });
     });
-    it("Enough discipline points - valid", () => {
+    it("Enough arts points - valid", () => {
       const arts = R.clone(initialArts);
       arts.push(
         {
@@ -134,14 +134,14 @@ describe("Changeling character checks", () => {
         {
           name: "223322",
           value: 2,
-        }
+        },
       );
       expect(checkArts(arts)).toStrictEqual({
         value: 3,
         checked: true,
       });
     });
-    it("Too many discipline points - invalid", () => {
+    it("Too many arts points - invalid", () => {
       const arts = R.clone(initialArts);
       arts.push(
         {
@@ -151,7 +151,7 @@ describe("Changeling character checks", () => {
         {
           name: "223322",
           value: 2,
-        }
+        },
       );
       expect(checkArts(arts)).toStrictEqual({
         value: 5,

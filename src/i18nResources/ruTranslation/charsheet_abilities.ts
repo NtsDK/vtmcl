@@ -12,7 +12,7 @@ export const abilities = {
   subterfuge: "Хитрость",
   awareness: "Шестое чувство",
   empathy: "Эмпатия",
-  // 'dodge': 'Уворот',
+  dodge: "Уклонение",
 
   skills: "Навыки",
   drive: "Вождение",
@@ -26,7 +26,7 @@ export const abilities = {
   melee: "Фехтование",
   etiquette: "Этикет",
 
-  // 'security': 'Безопасность',
+  security: "Взлом",
 
   knowledges: "Знания",
   academics: "Гум. науки",
@@ -40,7 +40,7 @@ export const abilities = {
   technology: "Электроника",
   law: "Законы",
 
-  // 'linguistics': 'Языки',
+  linguistics: "Лингвистика",
 
   "extension-talent": "Дополнительный талант {{id}}",
   "extension-skill": "Дополнительный навык {{id}}",
@@ -57,4 +57,12 @@ export const abilities = {
   hearthWisdom: "Житейская мудрость",
   seneschal: "Распорядительство",
   theology: "Теология",
+
+  art: "Искусство",
+  martialArts: "Боевые искусства",
+  meditation: "Медитация",
+  research: "Исследование",
+  cosmology: "Космология",
+  esoterica: "Эзотерика",
+  enigmas_mta: "Загадки",
 };

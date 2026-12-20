@@ -1,20 +1,20 @@
-import Ajv, { JSONSchemaType } from "ajv";
+import { JSONSchemaType } from "ajv";
 
 import { Arts, Realms } from "../../../ctd/domain";
-import { Disciplines, DisciplinePaths, Rituals } from "../../../vtm/domain";
+import { DisciplinePaths, Disciplines, Rituals } from "../../../vtm/domain";
 import {
-  Profile,
-  // Abilities,
   Attributes,
   Backgrounds,
   Flaws,
-  Merits,
   Health,
+  Merits,
   Notes,
-  State,
   PresetName,
+  Profile,
+  State,
   Virtues,
 } from "../../domain";
+import { Spheres } from "../../../mta/domain";
 
 export const notesSchema: JSONSchemaType<Notes> = {
   type: "string",
@@ -28,7 +28,14 @@ export const possessionsSchema = notesSchema;
 
 export const presetSchema: JSONSchemaType<PresetName> = {
   type: "string",
-  enum: ["vampire_v20", "changeling_v20", "hunter_v20", "vampire_da_v20"],
+  enum: [
+    "vampire_v20",
+    "changeling_v20",
+    "hunter_v20",
+    "vampire_da_v20",
+    "vampire_v3_revised",
+    "mage_v20",
+  ],
 };
 
 export const profileSchema: JSONSchemaType<Profile> = {
@@ -55,6 +62,10 @@ export const profileSchema: JSONSchemaType<Profile> = {
     seeming: { type: "string" },
 
     residence: { type: "string" },
+
+    affiliation: { type: "string" },
+    sect: { type: "string" },
+    essence: { type: "string" },
   },
   required: [
     "name",
@@ -78,6 +89,10 @@ export const profileSchema: JSONSchemaType<Profile> = {
     "seeming",
 
     "residence",
+
+    "affiliation",
+    "sect",
+    "essence",
   ],
   additionalProperties: false,
 };
@@ -137,13 +152,13 @@ export const realmsSchema: JSONSchemaType<Realms> = {
 export const healthSchema: JSONSchemaType<Health> = {
   type: "object",
   properties: {
-    bruised: { type: "number" },
-    hurt: { type: "number" },
-    injured: { type: "number" },
-    wounded: { type: "number" },
-    mauled: { type: "number" },
-    crippled: { type: "number" },
-    incapacitated: { type: "number" },
+    bruised: { type: "integer", minimum: 0, maximum: 3 },
+    hurt: { type: "integer", minimum: 0, maximum: 3 },
+    injured: { type: "integer", minimum: 0, maximum: 3 },
+    wounded: { type: "integer", minimum: 0, maximum: 3 },
+    mauled: { type: "integer", minimum: 0, maximum: 3 },
+    crippled: { type: "integer", minimum: 0, maximum: 3 },
+    incapacitated: { type: "integer", minimum: 0, maximum: 3 },
   },
   required: [
     "bruised",
@@ -189,6 +204,10 @@ export const stateSchema: JSONSchemaType<State> = {
     nightmare: { type: "number" },
 
     faith: { type: "number" },
+
+    arete: { type: "number" },
+    quintessence: { type: "number" },
+    paradox: { type: "number" },
   },
   required: [
     "humanity",
@@ -214,6 +233,9 @@ export const stateSchema: JSONSchemaType<State> = {
     "banalityPool",
     "nightmare",
     "faith",
+    "arete",
+    "quintessence",
+    "paradox",
   ],
   additionalProperties: false,
 };
@@ -260,3 +282,30 @@ const stringArraySchema: JSONSchemaType<Flaws & Merits> = {
 
 export const meritsSchema = stringArraySchema;
 export const flawsSchema = stringArraySchema;
+
+export const spheresSchema: JSONSchemaType<Spheres> = {
+  type: "object",
+  properties: {
+    correspondence: { type: "number" },
+    entropy: { type: "number" },
+    forces: { type: "number" },
+    life: { type: "number" },
+    matter: { type: "number" },
+    mind: { type: "number" },
+    prime: { type: "number" },
+    spirit: { type: "number" },
+    time: { type: "number" },
+  },
+  required: [
+    "correspondence",
+    "entropy",
+    "forces",
+    "life",
+    "matter",
+    "mind",
+    "prime",
+    "spirit",
+    "time",
+  ],
+  additionalProperties: false,
+};

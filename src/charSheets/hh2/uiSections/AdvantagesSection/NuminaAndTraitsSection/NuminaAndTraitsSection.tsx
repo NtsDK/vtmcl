@@ -8,14 +8,13 @@ import { OptionGroup } from "../../../../../charSheets/root/domain";
 import { NuminaAndTraitsService } from "../../../application/ports";
 
 interface NuminaAndTraitsSectionProps
-  extends NuminaAndTraitsService,
-    LimitService {
+  extends NuminaAndTraitsService, LimitService {
   numinaAndTraitsOptions?: OptionGroup[];
   className?: string;
 }
 
 export const NuminaAndTraitsSection = memo(function NuminaAndTraitsSection(
-  props: NuminaAndTraitsSectionProps
+  props: NuminaAndTraitsSectionProps,
 ) {
   const { t } = useTranslation();
   const {

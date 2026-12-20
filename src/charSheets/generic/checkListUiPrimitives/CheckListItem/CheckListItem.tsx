@@ -12,7 +12,9 @@ interface CheckListItemProps {
   onFix?: () => void;
 }
 
-export function CheckListItem(props: CheckListItemProps): JSX.Element {
+export function CheckListItem(
+  props: CheckListItemProps,
+): import("react").JSX.Element {
   const { checked, text, className, onFix } = props;
   const { t } = useTranslation();
 
@@ -20,21 +22,23 @@ export function CheckListItem(props: CheckListItemProps): JSX.Element {
     <li
       className={classnames("CheckListItem tw-flex tw-items-center", className)}
     >
-      <label
+      <div
         className={classnames("tw-grow tw-flex", {
           "tw-line-through": checked,
         })}
       >
         <CheckListBadge checked={checked} className="tw-mr-3 tw-h-fit" />
         <span>{text}</span>
-      </label>
-      <div className="tw-w-14 tw-text-right">
-        {onFix && !checked && (
-          <Button className="custom-btn-bg-color" onClick={onFix}>
-            {t("checklist.fix")}
-          </Button>
-        )}
       </div>
+      {onFix && !checked && (
+        <Button
+          className="custom-btn-bg-color"
+          onClick={onFix}
+          aria-label={`${t("checklist.fix")} ${text}`}
+        >
+          {t("checklist.fix")}
+        </Button>
+      )}
     </li>
   );
 }

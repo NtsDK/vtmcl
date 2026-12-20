@@ -1,5 +1,3 @@
-import * as R from "ramda";
-
 import { capitalize } from "../../../lib/miscUtils";
 import { CharSheet } from "../../root/domain";
 import { CompositeReducer, initialCharSheet } from "../../root/services/public";
@@ -16,6 +14,24 @@ describe("genericActions", () => {
       props: ["clan", "2233"],
     });
     expect(charSheet.profile.clan).toBe("2233");
+  });
+
+  it("updates blood per turn when generation changes the limit", () => {
+    const sheet = reduce(initialCharSheet, {
+      type: "setProfileItem",
+      props: ["generation", "4-е"],
+    });
+    expect(sheet.state.bloodPerTurn).toBe("10");
+    const edited = reduce(sheet, {
+      type: "setState",
+      props: ["bloodPerTurn", "8"],
+    });
+    const translated = reduce(edited, {
+      type: "setProfileItem",
+      props: ["generation", "4th"],
+    });
+    expect(translated.state.bloodPerTurn).toBe("8");
+    expect(initialCharSheet.state.bloodPerTurn).toBe("1");
   });
 
   it("setAttribute", () => {

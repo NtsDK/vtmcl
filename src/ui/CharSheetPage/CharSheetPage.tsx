@@ -1,25 +1,21 @@
 import React from "react";
 
-import {
-  useExternalPresetProps,
-  useTranslateDropdownOptions,
-} from "../../charSheets";
+import { useExternalPresetProps } from "../../charSheets";
+import { useMediaQuery } from "../useMediaQuery";
 
 import { GameUtilsPanel } from "./GameUtilsPanel";
 
-interface CharSheetPageProps {}
-
-export function CharSheetPage(props: CharSheetPageProps): JSX.Element {
+export function CharSheetPage(): React.JSX.Element {
   const { CharSheet } = useExternalPresetProps();
-
-  useTranslateDropdownOptions();
+  const toolsAbove = useMediaQuery("(max-width: 86rem)");
 
   return (
-    <main className="CharSheetPage tw-flex">
-      <div className="tw-mx-auto tw-my-0 print:tw-m-0">
+    <main className="CharSheetPage">
+      {toolsAbove && <GameUtilsPanel />}
+      <div className="sheet-pages">
         <CharSheet />
       </div>
-      <GameUtilsPanel />
+      {!toolsAbove && <GameUtilsPanel />}
     </main>
   );
 }

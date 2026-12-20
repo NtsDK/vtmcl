@@ -10,16 +10,16 @@ export function migrate(charSheetSrc: any): unknown {
     charSheet.Charsheet.health = charSheet.Charsheet.state.health;
     delete charSheet.Charsheet.state.health;
     charSheet.Charsheet.disciplines = Object.entries(
-      charSheet.Charsheet.disciplines
+      charSheet.Charsheet.disciplines,
     ).map((el) => ({ name: el[0], value: el[1] }));
     charSheet.Charsheet.backgrounds = Object.entries(
-      charSheet.Charsheet.backgrounds
+      charSheet.Charsheet.backgrounds,
     ).map((el) => ({ name: el[0], value: el[1] }));
     charSheet.Charsheet.merits = Object.entries(charSheet.Charsheet.merits).map(
-      (el) => el[0]
+      (el) => el[0],
     );
     charSheet.Charsheet.flaws = Object.entries(charSheet.Charsheet.flaws).map(
-      (el) => el[0]
+      (el) => el[0],
     );
     charSheet.Version = "0.2.0";
   }
@@ -150,6 +150,42 @@ export function migrate(charSheetSrc: any): unknown {
     charSheet.Charsheet.abilities.legerdemain = 0;
     charSheet.Charsheet.profile.residence = "";
     charSheet.Charsheet.numinaAndOtherTraits = [];
+  }
+  if (charSheet.Version === "0.5.0") {
+    charSheet.Version = "0.6.0";
+    charSheet.Charsheet.abilities.dodge = 0;
+    charSheet.Charsheet.abilities.security = 0;
+    charSheet.Charsheet.abilities.linguistics = 0;
+  }
+  if (charSheet.Version === "0.6.0") {
+    charSheet.Version = "0.6.1";
+  }
+  if (charSheet.Version === "0.6.1") {
+    charSheet.Version = "0.7.0";
+    charSheet.Charsheet.abilities.art = 0;
+    charSheet.Charsheet.abilities.martialArts = 0;
+    charSheet.Charsheet.abilities.meditation = 0;
+    charSheet.Charsheet.abilities.research = 0;
+    charSheet.Charsheet.abilities.cosmology = 0;
+    charSheet.Charsheet.abilities.enigmas_mta = 0;
+    charSheet.Charsheet.abilities.esoterica = 0;
+    charSheet.Charsheet.profile.essence = "";
+    charSheet.Charsheet.profile.affiliation = "";
+    charSheet.Charsheet.profile.sect = "";
+    charSheet.Charsheet.state.arete = 0;
+    charSheet.Charsheet.state.quintessence = 0;
+    charSheet.Charsheet.state.paradox = 0;
+    charSheet.Charsheet.spheres = {
+      correspondence: 0,
+      entropy: 0,
+      forces: 0,
+      life: 0,
+      matter: 0,
+      mind: 0,
+      prime: 0,
+      spirit: 0,
+      time: 0,
+    };
   }
   return charSheet;
 }

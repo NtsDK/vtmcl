@@ -1,17 +1,110 @@
-.accordion-toggle {
-  /* background-color: transparent; */
-  border: none;
-  border-bottom: 1px solid gray;
-  color:rgb(33, 37, 41);
+.ControlPanel {
+  position: sticky;
+  top: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+#panel-content {
+  width: var(--panel-width);
+}
+
+.panel-toggle,
+.app .accordion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--slate);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--panel-bg);
+  text-align: left;
+  font-weight: bold;
+}
+
+.app .accordion-toggle {
+  background: var(--bs-gray-200);
+}
+
+.app .accordion-toggle[aria-expanded="true"] {
+  background: var(--bs-gray-300);
+}
+
+.app
+  :is(
+    .panel-toggle,
+    .accordion-toggle,
+    .dropdown-item,
+    .PageNav a:not(.active)
+  ):hover {
+  background: var(--bs-gray-300);
+  color: var(--focus-blue);
+}
+
+.app :is(.panel-toggle, .accordion-toggle, .dropdown-item):active {
+  background: var(--slate);
+  color: white;
+}
+
+.accordion-toggle.collapsed .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.ControlPanel .dropdown-item {
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  white-space: normal;
   text-align: left;
 }
 
-.accordion-toggle:hover {
-  color: #0056b3;
-  background-color: transparent;
+.LangButton[aria-pressed="true"] {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
-.accordion-toggle:focus {
-  color: #0056b3;
-  background-color: transparent;
+.ControlPanel :is(input, label) {
+  max-width: 100%;
+}
+
+.ControlPanel input[type="color"] {
+  min-height: 2.75rem;
+}
+
+.ControlPanel .form-check-input {
+  border-color: var(--slate);
+}
+
+.ControlPanel .form-check-label {
+  display: block;
+  min-height: 2.75rem;
+}
+
+@media screen and (max-width: 68rem) {
+  .ControlPanel {
+    position: static;
+    max-height: none;
+  }
+
+  #panel-content {
+    width: 100%;
+  }
+
+  .panel-toggle svg {
+    transform: rotate(90deg);
+  }
+
+  .PageNav.nav {
+    flex-direction: row;
+  }
+
+  .PageNav a {
+    flex-grow: 1;
+    text-align: center;
+  }
 }

@@ -14,7 +14,7 @@ interface ProfileSectionProps extends ProfileService {
 }
 
 export const ProfileSection = memo(function ProfileSection(
-  props: ProfileSectionProps
+  props: ProfileSectionProps,
 ) {
   const { className, profileConfig, profile, setProfileItem, dropdownOptions } =
     props;
@@ -25,7 +25,7 @@ export const ProfileSection = memo(function ProfileSection(
     function setValue(value: string, itemName: keyof Profile) {
       setProfileItem(itemName, value);
     },
-    [setProfileItem]
+    [setProfileItem],
   );
 
   return (
@@ -69,7 +69,7 @@ export const ProfileSection = memo(function ProfileSection(
               />
             );
           }
-        })
+        }),
       )}
     </div>
   );

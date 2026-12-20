@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../../generic/checkList";
@@ -11,7 +10,9 @@ interface VirtuesCheckProps {
   className?: string;
 }
 
-export function VirtuesCheck(props: VirtuesCheckProps): JSX.Element {
+export function VirtuesCheck(
+  props: VirtuesCheckProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

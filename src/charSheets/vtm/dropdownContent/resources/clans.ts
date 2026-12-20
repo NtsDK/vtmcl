@@ -8,7 +8,7 @@ import {
   sortStrArr,
 } from "../../../generic/dropdownContent";
 
-import { clansSource, clanGroupsSource } from "./clansSource";
+import { clanGroupsSource, clansSource } from "./clansSource";
 
 const ajv = new Ajv({
   allErrors: true,
@@ -64,7 +64,7 @@ export const clanEntitySchema: JSONSchemaType<ClanEntity> = {
 export const validateClanEntity = ajv.compile(clanEntitySchema);
 
 export function* generateClanEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<ClanEntity, void, unknown> {
   for (let value of gen) {
     const [enLine, ruLine, groupLine] = value.split("\n");
@@ -96,13 +96,13 @@ export function* generateClanEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validateClanEntity.errors, null, "  ")
+        JSON.stringify(validateClanEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validateClanEntity.errors, null, "  ")
+          JSON.stringify(validateClanEntity.errors, null, "  "),
       );
     }
     yield el;

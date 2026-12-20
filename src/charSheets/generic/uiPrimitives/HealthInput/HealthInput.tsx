@@ -1,15 +1,12 @@
-import React, { MouseEventHandler } from "react";
-import * as R from "ramda";
-import classNames from "classnames";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 import "./HealthInput.css";
 
 interface HealthInputProps {
-  name: string;
+  label: string;
   value: number;
   onClick: (value: number) => void;
-  className?: string;
 }
 
 const damageTypes = [
@@ -19,36 +16,36 @@ const damageTypes = [
   "aggravated-damage",
 ] as const;
 
-export function HealthInput(props: HealthInputProps) {
-  const { className, name, value, onClick } = props;
+export function HealthInput({
+  label,
+  value,
+  onClick,
+}: HealthInputProps): React.JSX.Element {
   const { t } = useTranslation();
+  const damage = damageTypes[value] ?? damageTypes[0];
+  const description = t(`charsheet.status.${damage}`);
 
-  const onClickWrapper: MouseEventHandler<HTMLInputElement> = function (event) {
-    const { index } = event.currentTarget.dataset;
-    const indexNum = Number(index);
-    onClick(indexNum === value ? indexNum + 1 : indexNum);
-  };
+  function step(delta: number): void {
+    onClick((value + delta + damageTypes.length) % damageTypes.length);
+  }
 
   return (
-    <div className={classNames("HealthInput tw-flex tw-flex-wrap", className)}>
-      {damageTypes.map((damageType, index) => {
-        return (
-          <input
-            className={classNames("health-input-checkbox tw-w-5", {
-              "tw-sr-only": index !== value,
-            })}
-            key={damageType}
-            type="radio"
-            name={name}
-            title={t(`charsheet.status.${damageType}`)}
-            onClick={onClickWrapper}
-            data-index={index}
-            data-damage-type={damageType}
-            checked={index === value}
-            onChange={() => {}}
-          />
-        );
-      })}
-    </div>
+    <button
+      type="button"
+      className="HealthInput"
+      title={description}
+      aria-label={`${label}, ${description}`}
+      data-damage-type={damage}
+      onClick={() => step(1)}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          event.preventDefault();
+          step(1);
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          event.preventDefault();
+          step(-1);
+        }
+      }}
+    />
   );
 }

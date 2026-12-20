@@ -1,31 +1,33 @@
-import Ajv, { JSONSchemaType } from "ajv";
+import { JSONSchemaType } from "ajv";
+
 import { CharSheetData } from "./types";
 import {
-  attributesSchema,
-  backgroundsSchema,
-  disciplinesSchema,
-  flawsSchema,
-  meritsSchema,
-  notesSchema,
-  profileSchema,
-  stateSchema,
-  healthSchema,
-  virtuesSchema,
-  artsSchema,
-  realmsSchema,
-  presetSchema,
-  charHistorySchema,
-  goalsSchema,
-  disciplinePathsSchema,
-  ritualsSchema,
-  otherTraitsSchema,
   alliesAndContactsSchema,
   appearanceDescriptionSchema,
+  artsSchema,
+  attributesSchema,
+  backgroundsSchema,
   characterImageSchema,
-  possessionsSchema,
+  charHistorySchema,
+  disciplinePathsSchema,
+  disciplinesSchema,
+  flawsSchema,
+  goalsSchema,
+  healthSchema,
+  meritsSchema,
+  notesSchema,
   numinaAndOtherTraitsSchema,
+  otherTraitsSchema,
+  possessionsSchema,
+  presetSchema,
+  profileSchema,
+  realmsSchema,
+  ritualsSchema,
+  spheresSchema,
+  stateSchema,
+  virtuesSchema,
 } from "./validateCharSheetDataElements";
-import { abilitiesSchema, abilitiesExtensionSchema } from "./abilitiesSchema";
+import { abilitiesExtensionSchema, abilitiesSchema } from "./abilitiesSchema";
 
 export const charSheetDataSchema: JSONSchemaType<CharSheetData> = {
   type: "object",
@@ -56,6 +58,7 @@ export const charSheetDataSchema: JSONSchemaType<CharSheetData> = {
     arts: artsSchema,
     realms: realmsSchema,
     numinaAndOtherTraits: numinaAndOtherTraitsSchema,
+    spheres: spheresSchema,
   },
   required: [
     "preset",
@@ -84,6 +87,7 @@ export const charSheetDataSchema: JSONSchemaType<CharSheetData> = {
     "alliesAndContacts",
     "possessions",
     "numinaAndOtherTraits",
+    "spheres",
   ],
   additionalProperties: false,
 };

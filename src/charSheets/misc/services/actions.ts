@@ -9,37 +9,37 @@ export const miscActions: ServiceToActions<CombinedMiscService> = {
     return mutateObj(
       state,
       "settings",
-      mutateObj(state.settings, "backgroundColor", backgroundColor)
+      mutateObj(state.settings, "backgroundColor", backgroundColor),
     );
   },
   setCharsheetBackColor(
     state: CharSheet,
-    [charsheetBackColor]: [string]
+    [charsheetBackColor]: [string],
   ): CharSheet {
     return mutateObj(
       state,
       "settings",
-      mutateObj(state.settings, "charsheetBackColor", charsheetBackColor)
+      mutateObj(state.settings, "charsheetBackColor", charsheetBackColor),
     );
   },
   setCharsheetBackImage(
     state: CharSheet,
-    [charsheetBackImage_v2]: [string]
+    [charsheetBackImage_v2]: [string],
   ): CharSheet {
     return mutateObj(
       state,
       "settings",
-      mutateObj(state.settings, "charsheetBackImage_v2", charsheetBackImage_v2)
+      mutateObj(state.settings, "charsheetBackImage_v2", charsheetBackImage_v2),
     );
   },
   setCharsheetBackMode(
     state: CharSheet,
-    [charsheetBackMode]: [CharsheetBackMode]
+    [charsheetBackMode]: [CharsheetBackMode],
   ): CharSheet {
     return mutateObj(
       state,
       "settings",
-      mutateObj(state.settings, "charsheetBackMode", charsheetBackMode)
+      mutateObj(state.settings, "charsheetBackMode", charsheetBackMode),
     );
   },
 };

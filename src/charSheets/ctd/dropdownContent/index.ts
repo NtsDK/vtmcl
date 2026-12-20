@@ -1,28 +1,28 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Merge } from "../../../lib/types";
 import { CommonDropdownOptions, OptionGroup } from "../../root/domain";
 
-import { arts_ru, arts_en } from "./resources/arts";
+import { arts_en, arts_ru } from "./resources/arts";
 import {
-  c20_backgrounds_ru,
   c20_backgrounds_en,
+  c20_backgrounds_ru,
 } from "./resources/backgrounds";
-import { courts_ru, courts_en } from "./resources/courts";
+import { courts_en, courts_ru } from "./resources/courts";
 import {
-  houseDisplayGroups_ru,
   houseDisplayGroups_en,
+  houseDisplayGroups_ru,
 } from "./resources/houses";
-import { kiths_ru, kiths_en } from "./resources/kiths";
-import { legacies_ru, legacies_en } from "./resources/legacies";
+import { kiths_en, kiths_ru } from "./resources/kiths";
+import { legacies_en, legacies_ru } from "./resources/legacies";
 import {
-  c20_flaws_ru,
-  c20_merits_ru,
   c20_flaws_en,
+  c20_flaws_ru,
   c20_merits_en,
+  c20_merits_ru,
 } from "./resources/meritsAndFlaws";
-import { seemings_ru, seemings_en } from "./resources/seemings";
+import { seemings_en, seemings_ru } from "./resources/seemings";
 
 export type CtDDropdownOptions = Merge<
   CommonDropdownOptions,

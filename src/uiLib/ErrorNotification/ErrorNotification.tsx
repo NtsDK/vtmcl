@@ -1,29 +1,35 @@
 import React from "react";
 import Alert from "react-bootstrap/cjs/Alert";
+import { useTranslation } from "react-i18next";
 
-import { useErrorDescription } from "../../charSheets/root/services/storageAdapter";
+import { useStore } from "../../charSheets/root/services/store";
 
-interface ErrorNotificationProps {}
+export function StorageWarning(): React.JSX.Element | null {
+  const { storageError } = useStore();
+  const { t } = useTranslation();
+  return storageError ? (
+    <Alert className="storage-warning" variant="warning">
+      {t(`errors.${storageError}`)}
+    </Alert>
+  ) : null;
+}
 
-export function ErrorNotification(
-  props: ErrorNotificationProps,
-): JSX.Element | null {
-  const { errorDescription, setErrorDescription } = useErrorDescription();
-
-  if (errorDescription === null) {
-    return null;
-  }
+export function ErrorNotification(): React.JSX.Element | null {
+  const { t } = useTranslation();
+  const { errorDescription, setErrorDescription } = useStore();
+  if (!errorDescription) return null;
 
   return (
-    <Alert
-      className="ErrorNotification tw-w-96 tw-fixed tw-top-8 tw-right-8 tw-shadow-lg tw-shadow-black"
-      variant="danger"
-      style={{ zIndex: 2000 }}
-      onClose={() => setErrorDescription(null)}
-      dismissible
-    >
-      <Alert.Heading>{errorDescription.title}</Alert.Heading>
-      <p>{errorDescription.text}</p>
-    </Alert>
+    <div className="ErrorNotification">
+      <Alert
+        variant="danger"
+        onClose={() => setErrorDescription(null)}
+        closeLabel={t("common.close")}
+        dismissible
+      >
+        <Alert.Heading>{errorDescription.title}</Alert.Heading>
+        <p>{errorDescription.text}</p>
+      </Alert>
+    </div>
   );
 }

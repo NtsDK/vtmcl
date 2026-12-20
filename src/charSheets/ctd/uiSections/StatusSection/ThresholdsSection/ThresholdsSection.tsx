@@ -10,7 +10,7 @@ interface ThresholdsSectionProps extends StatusService {
 }
 
 export const ThresholdsSection = memo(function ThresholdsSection(
-  props: ThresholdsSectionProps
+  props: ThresholdsSectionProps,
 ) {
   const { t } = useTranslation();
   const { className, state, setState } = props;

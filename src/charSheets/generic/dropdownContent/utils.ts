@@ -2,7 +2,7 @@ import * as R from "ramda";
 
 export function* generateSequence(
   rowNumber: number,
-  str: string
+  str: string,
 ): Generator<string, void, unknown> {
   const arr = R.splitEvery(rowNumber, str.split("\n"));
   for (let i = 0; i < arr.length; i++) {
@@ -14,7 +14,7 @@ export function makeTranslateFunction(
   sourceArr: {
     en: string;
     ru: string;
-  }[]
+  }[],
 ): (str: string, prevLang: string, lang: string) => string {
   const index = sourceArr.reduce(
     (
@@ -22,7 +22,7 @@ export function makeTranslateFunction(
         "ru-en": Record<string, string>;
         "en-ru": Record<string, string>;
       },
-      { en, ru }
+      { en, ru },
     ) => {
       acc["en-ru"][en] = ru;
       acc["ru-en"][ru] = en;
@@ -31,7 +31,7 @@ export function makeTranslateFunction(
     {
       "ru-en": {},
       "en-ru": {},
-    }
+    },
   );
 
   return function (str: string, prevLang: string, lang: string): string {

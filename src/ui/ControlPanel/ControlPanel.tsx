@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Accordion from "react-bootstrap/cjs/Accordion";
-import Card from "react-bootstrap/cjs/Card";
-import Dropdown from "react-bootstrap/cjs/Dropdown";
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import classnames from "classnames";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -10,6 +9,7 @@ import {
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
 
+import { useMediaQuery } from "../useMediaQuery";
 import { AccordionToggle } from "../../uiLib/AccordionToggle";
 
 import { PageNav } from "./PageNav";
@@ -21,27 +21,59 @@ interface ControlPanelProps {
   className?: string;
 }
 
-export function ControlPanel(props: ControlPanelProps): JSX.Element {
+export function ControlPanel(
+  props: ControlPanelProps,
+): import("react").JSX.Element {
   const { t } = useTranslation();
-  const [showContent, setShowContent] = useState(true);
+  const compact = useMediaQuery("(max-width: 68rem)");
+  const [expanded, setExpanded] = useState<boolean>();
+  const showContent = expanded ?? !compact;
+  const toggle = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
 
-  const { className } = props;
+  useEffect(() => {
+    setExpanded(undefined);
+  }, [compact]);
+
+  useEffect(() => {
+    if (compact) setExpanded(false);
+  }, [compact, pathname]);
+
+  const label = t(showContent ? "buttons.hide-panel" : "buttons.show-panel");
 
   return (
     <div
-      className={classnames(
-        "ControlPanel tw-sticky tw-top-0 tw-flex tw-flex-col tw-h-screen",
-        className,
-      )}
+      className={classnames("ControlPanel", props.className)}
+      onKeyDown={(event) => {
+        if (
+          event.key === "Escape" &&
+          showContent &&
+          !event.defaultPrevented &&
+          event.currentTarget.contains(event.target as Node)
+        ) {
+          setExpanded(false);
+          toggle.current?.focus();
+        }
+      }}
     >
-      {showContent && <PageNav className="tw-flex-col tw-mb-8" />}
-
-      {showContent && (
+      <button
+        ref={toggle}
+        type="button"
+        className="panel-toggle"
+        aria-label={label}
+        aria-expanded={showContent}
+        aria-controls="panel-content"
+        onClick={() => setExpanded(!showContent)}
+      >
+        {(showContent || compact) && <span>{label}</span>}
+        <FontAwesomeIcon icon={showContent ? faChevronLeft : faChevronRight} />
+      </button>
+      <div id="panel-content" hidden={!showContent}>
+        <PageNav className="tw-flex-col" />
         <Accordion as="aside" defaultActiveKey="0">
-          <Card className="tw-bg-gray-200">
+          <Accordion.Item eventKey="0">
             <AccordionToggle
               ariaId="actionMenu-toggle"
-              eventKey="0"
               title={t("actionMenu.header")}
               ariaControls="actionMenu-panel"
             />
@@ -54,11 +86,10 @@ export function ControlPanel(props: ControlPanelProps): JSX.Element {
             >
               <ActionList />
             </Accordion.Collapse>
-          </Card>
-          <Card className="tw-bg-gray-200">
+          </Accordion.Item>
+          <Accordion.Item eventKey="1">
             <AccordionToggle
               ariaId="visualSettings-toggle"
-              eventKey="1"
               title={t("visual-settings.header")}
               ariaControls="visualSettings-panel"
             />
@@ -71,27 +102,9 @@ export function ControlPanel(props: ControlPanelProps): JSX.Element {
             >
               <SettingsSection />
             </Accordion.Collapse>
-          </Card>
+          </Accordion.Item>
         </Accordion>
-      )}
-      <div className="tw-flex-1"></div>
-      <Dropdown.Item
-        as="button"
-        type="button"
-        aria-label={t(
-          showContent ? "buttons.hide-panel" : "buttons.show-panel",
-        )}
-        onClick={() => setShowContent((prevState) => !prevState)}
-        className="tw-py-3 tw-px-6 tw-text-lg tw-flex tw-justify-end tw-items-center tw-h-16"
-      >
-        {showContent && (
-          <span className="tw-mr-4">{t("buttons.hide-panel")}</span>
-        )}
-        <FontAwesomeIcon
-          className="tw-max-h-[1.25rem]"
-          icon={showContent ? faChevronLeft : faChevronRight}
-        />
-      </Dropdown.Item>
+      </div>
     </div>
   );
 }

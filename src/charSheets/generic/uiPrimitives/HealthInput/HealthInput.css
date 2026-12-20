@@ -1,22 +1,23 @@
-.HealthInput .health-input-checkbox {
-  appearance: none;
+.HealthInput {
+  width: 1.5rem;
+  min-height: 1.5rem;
   background: url("../../../../../images/injure_no.svg") no-repeat 50% 50%;
-  background-size: 100% auto;
+  background-size: 1.25rem auto;
   print-color-adjust: exact;
 }
 
-.HealthInput .health-input-checkbox[data-damage-type="no-damage"] {
+.HealthInput[data-damage-type="no-damage"] {
   background-image: url("../../../../../images/injure_no.svg");
 }
 
-.HealthInput .health-input-checkbox[data-damage-type="bashing-damage"] {
+.HealthInput[data-damage-type="bashing-damage"] {
   background-image: url("../../../../../images/injure_wound.svg");
 }
 
-.HealthInput .health-input-checkbox[data-damage-type="lethal-damage"] {
+.HealthInput[data-damage-type="lethal-damage"] {
   background-image: url("../../../../../images/injure_deadly.svg");
 }
 
-.HealthInput .health-input-checkbox[data-damage-type="aggravated-damage"] {
+.HealthInput[data-damage-type="aggravated-damage"] {
   background-image: url("../../../../../images/injure_aggravated.svg");
 }

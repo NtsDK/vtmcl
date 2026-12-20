@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../checkListUiPrimitives/CheckListItem";
@@ -11,16 +10,22 @@ import {
 import { useBackgrounds } from "../../services/storageAdapter";
 
 interface BackgroundsCheckProps {
+  expectedBackgroundDots?: number;
   className?: string;
 }
 
-export function BackgroundsCheck(props: BackgroundsCheckProps): JSX.Element {
-  const { className } = props;
+export function BackgroundsCheck(
+  props: BackgroundsCheckProps,
+): import("react").JSX.Element {
+  const { className, expectedBackgroundDots } = props;
   const { t } = useTranslation();
 
   const { backgrounds } = useBackgrounds();
   const backgroundsFilled = useMemo(() => {
-    return checkBackgrounds(backgrounds, EXPECTED_BACKGROUND_DOTS);
+    return checkBackgrounds(
+      backgrounds,
+      expectedBackgroundDots || EXPECTED_BACKGROUND_DOTS,
+    );
   }, [backgrounds]);
 
   return (
@@ -29,7 +34,7 @@ export function BackgroundsCheck(props: BackgroundsCheckProps): JSX.Element {
       checked={backgroundsFilled.checked}
       text={t("checklist.background-dots", {
         value: backgroundsFilled.value,
-        expected: EXPECTED_BACKGROUND_DOTS,
+        expected: expectedBackgroundDots || EXPECTED_BACKGROUND_DOTS,
       })}
     />
   );

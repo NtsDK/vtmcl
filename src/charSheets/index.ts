@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as R from "ramda";
 
@@ -9,7 +9,9 @@ import { VtM } from "./vtm";
 import { VtDA } from "./vtda";
 import { CtD } from "./ctd";
 import { HH2 } from "./hh2";
-import { PresetName, InternalPresetProps, presetList } from "./root/domain";
+import { VtM_v3 } from "./vtm_v3";
+import { MtA } from "./mta";
+import { InternalPresetProps, presetList, PresetName } from "./root/domain";
 import { ExternalPresetProps, Preset } from "./types";
 
 const presetIndex: Record<PresetName, Preset> = {
@@ -17,6 +19,8 @@ const presetIndex: Record<PresetName, Preset> = {
   changeling_v20: CtD,
   hunter_v20: HH2,
   vampire_da_v20: VtDA,
+  vampire_v3_revised: VtM_v3,
+  mage_v20: MtA,
 };
 
 export function useExternalPresetProps(): ExternalPresetProps {
@@ -24,7 +28,7 @@ export function useExternalPresetProps(): ExternalPresetProps {
 
   return R.pick(
     ["CharSheet", "CheckList", "freebiePointsConfig"],
-    presetIndex[preset]
+    presetIndex[preset],
   );
 }
 

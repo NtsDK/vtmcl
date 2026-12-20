@@ -1,5 +1,3 @@
-import * as R from "ramda";
-
 import { defaultBackgroundUrl } from "../../misc/services/initialValues";
 import { CharSheet } from "../../root/domain";
 import { CompositeReducer, initialCharSheet } from "../../root/services/public";
@@ -29,7 +27,7 @@ describe("miscActions", () => {
 
   it("setCharsheetBackImage", () => {
     expect(initialCharSheet.settings.charsheetBackImage_v2).toBe(
-      defaultBackgroundUrl
+      defaultBackgroundUrl,
     );
     const charSheet = reduce(initialCharSheet, {
       type: "setCharsheetBackImage",

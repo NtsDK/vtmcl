@@ -8,7 +8,7 @@ import {
   sortStrArr,
 } from "../../../generic/dropdownContent";
 
-import { disciplinesSource, disciplineGroupsSource } from "./disciplinesSource";
+import { disciplineGroupsSource, disciplinesSource } from "./disciplinesSource";
 
 const ajv = new Ajv({
   allErrors: true,
@@ -41,7 +41,7 @@ export const disciplineEntitySchema: JSONSchemaType<DisciplineEntity> = {
 export const validateDisciplineEntity = ajv.compile(disciplineEntitySchema);
 
 export function* generateDisciplineEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<DisciplineEntity, void, unknown> {
   for (let value of gen) {
     const [en, ru, groupLine] = value.split("\n").map(R.trim);
@@ -60,13 +60,13 @@ export function* generateDisciplineEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validateDisciplineEntity.errors, null, "  ")
+        JSON.stringify(validateDisciplineEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validateDisciplineEntity.errors, null, "  ")
+          JSON.stringify(validateDisciplineEntity.errors, null, "  "),
       );
     }
     yield el;

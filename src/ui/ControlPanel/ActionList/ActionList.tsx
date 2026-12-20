@@ -16,7 +16,9 @@ interface ActionListProps {
   className?: string;
 }
 
-export function ActionList(props: ActionListProps): JSX.Element {
+export function ActionList(
+  props: ActionListProps,
+): import("react").JSX.Element {
   const { className } = props;
 
   const errorDescriptionService = useErrorDescription();

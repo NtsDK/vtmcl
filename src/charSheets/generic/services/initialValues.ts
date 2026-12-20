@@ -1,13 +1,14 @@
 import {
-  CommonState,
-  CommonProfile,
-  Attributes,
   AbilitiesExtension,
   AlliesAndContacts,
   AppearanceDescription,
+  Attributes,
   Backgrounds,
   CharacterImage,
   CharHistory,
+  CommonAbilities,
+  CommonProfile,
+  CommonState,
   Flaws,
   Goals,
   Health,
@@ -15,7 +16,6 @@ import {
   Notes,
   OtherTraits,
   Possessions,
-  CommonAbilities,
   Virtues,
 } from "../domain";
 

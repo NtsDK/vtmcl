@@ -3,21 +3,29 @@ import { useTranslation } from "react-i18next";
 import Dropdown from "react-bootstrap/cjs/Dropdown";
 import classnames from "classnames";
 
+import { useErrorDescription } from "../../../../charSheets/root/services/storageAdapter";
+
 interface FullscreenButtonProps {
   className?: string;
 }
 
-export function FullscreenButton(props: FullscreenButtonProps) {
+export function FullscreenButton(
+  props: FullscreenButtonProps,
+): React.JSX.Element {
   const { t } = useTranslation();
   const { className } = props;
 
-  function onClick() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen();
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
+  const { setErrorDescription } = useErrorDescription();
+
+  async function onClick(): Promise<void> {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await document.documentElement.requestFullscreen();
       }
+    } catch {
+      setErrorDescription({ title: t("errors.fullscreen"), text: "" });
     }
   }
 
@@ -28,7 +36,7 @@ export function FullscreenButton(props: FullscreenButtonProps) {
       onClick={onClick}
       className={classnames("FullscreenButton", className)}
     >
-      {t("actionMenu.fullcreen-toggle")}
+      {t("actionMenu.fullscreen-toggle")}
     </Dropdown.Item>
   );
 }

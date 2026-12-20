@@ -25,15 +25,15 @@ export const EXPECTED_VIRTUE_DOTS = 7;
 export function checkAttributesFilled(
   attributes: Attributes,
   attributesConfig: AttributesConfig,
-  expectedAttributeDots: readonly number[]
+  expectedAttributeDots: readonly number[],
 ): CheckArrResult {
   const list = R.reverse(
     R.sort(
       R.subtract,
       attributesConfig.map((el) =>
-        R.sum(R.props(el.items, attributes).map((el) => (el > 0 ? el - 1 : 0)))
-      )
-    )
+        R.sum(R.props(el.items, attributes).map((el) => (el > 0 ? el - 1 : 0))),
+      ),
+    ),
   );
   // console.log('list', list)
   return {
@@ -47,10 +47,10 @@ export function checkAbilitiesFilled(
   abilities: Abilities,
   abilitiesConfig: AbilitiesConfig,
   abilitiesExtension: AbilitiesExtension,
-  expectedAbilityDots: readonly number[]
+  expectedAbilityDots: readonly number[],
 ): CheckArrResult {
   const abilitySums = abilitiesConfig.map((el) =>
-    R.sum(R.props(el.items, abilities))
+    R.sum(R.props(el.items, abilities)),
   );
   const extraAbilitySums = [
     abilitiesExtension.talentValue1 + abilitiesExtension.talentValue2,
@@ -75,11 +75,11 @@ export function checkAbilitiesDotLimit(
   abilities: Abilities,
   abilitiesConfig: AbilitiesConfig,
   abilitiesExtension: AbilitiesExtension,
-  abilityLimit: number
+  abilityLimit: number,
 ): boolean {
   const isValid = R.props(
     R.flatten(R.pluck("items", abilitiesConfig)),
-    abilities
+    abilities,
   ).every((el) => el <= abilityLimit);
   const isValidExtra = R.props(
     [
@@ -90,7 +90,7 @@ export function checkAbilitiesDotLimit(
       "knowledgeValue1",
       "knowledgeValue2",
     ],
-    abilitiesExtension
+    abilitiesExtension,
   ).every((el) => (el as number) <= abilityLimit);
 
   return isValid && isValidExtra;
@@ -98,11 +98,11 @@ export function checkAbilitiesDotLimit(
 
 export function checkBackgrounds(
   backgrounds: Backgrounds,
-  expectedBackgroundDots: number
+  expectedBackgroundDots: number,
 ): CheckNumberResult {
   return checkArrSumFilled(
     R.pluck("value", backgrounds),
-    expectedBackgroundDots
+    expectedBackgroundDots,
   );
 }
 

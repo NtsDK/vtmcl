@@ -1,6 +1,5 @@
 import React, { memo } from "react";
 import classnames from "classnames";
-
 import { useTranslation } from "react-i18next";
 
 import { TextAreaSection } from "../../uiPrimitives/TextAreaSection";
@@ -11,7 +10,7 @@ interface NotesSectionProps extends NotesService {
 }
 
 export const NotesSection = memo(function NotesSection(
-  props: NotesSectionProps
+  props: NotesSectionProps,
 ) {
   const { className, notes, setNotes } = props;
   const { t } = useTranslation();
@@ -23,7 +22,7 @@ export const NotesSection = memo(function NotesSection(
       value={notes}
       className={classnames(
         "tw-outline-1 tw-outline tw-outline-slate-700",
-        className
+        className,
       )}
       rows={8}
     />

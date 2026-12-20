@@ -12,7 +12,7 @@ export interface CheckNumberResult {
 
 export function checkArrSumFilled(
   arr: number[],
-  targetValue: number
+  targetValue: number,
 ): CheckNumberResult {
   const sum = R.sum(arr);
   return {

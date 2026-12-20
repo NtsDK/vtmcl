@@ -1,4 +1,5 @@
 import { ruTranslation } from "../ruTranslation";
+
 import { profile } from "./charsheet_profile";
 import { attributes } from "./charsheet_attributes";
 import { abilities } from "./charsheet_abilities";
@@ -24,7 +25,14 @@ export const enTranslation: TranslationInfo = {
   },
   errors: {
     "error-on-file-loading": "Error on file loading",
-    "check-developer-console": "Check developer console",
+    invalidFile:
+      "Choose a JSON file exported from this app. Your current sheet is unchanged.",
+    unreadable:
+      "The saved sheet could not be read. Autosave is off to protect the original data. Download your sheet before leaving.",
+    unsaved:
+      "Changes could not be saved in the browser. Download your sheet before leaving.",
+    invalidImage: "Could not open the image. Choose a different file.",
+    fullscreen: "Full screen is unavailable.",
   },
   "visual-settings": {
     header: "Visual Settings",
@@ -47,6 +55,8 @@ export const enTranslation: TranslationInfo = {
       vampire_da_v20: "Vampire: The Dark Ages. V20",
       changeling_v20: "Changeling: The Dreaming. V20",
       hunter_v20: "The Hunters Hunted II. V20",
+      vampire_v3_revised: "Vampire: The Masquerade. V3 Revised",
+      mage_v20: "Mage: The Ascension. V20",
     },
     profile,
     attributes,
@@ -63,6 +73,9 @@ export const enTranslation: TranslationInfo = {
     possessions: "Possessions",
   },
   common: {
+    yes: "Yes",
+    no: "No",
+    close: "Close",
     to: "to",
     ok: "OK",
     cancel: "Cancel",

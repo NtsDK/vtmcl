@@ -4,13 +4,13 @@
   /* width: 50rem; */
   min-height: 58rem;
   /* max-width: 44rem; */
-  background-position-x: 50%!important;
-  background-position-y: 50%!important;
-  background-size: 100% 100%!important;
-  background-attachment: scroll!important;
-  background-repeat: no-repeat!important;
-  background-clip: border-box!important;
-  background-origin: padding-box!important;
+  background-position-x: 50% !important;
+  background-position-y: 50% !important;
+  background-size: 100% 100% !important;
+  background-attachment: scroll !important;
+  background-repeat: no-repeat !important;
+  background-clip: border-box !important;
+  background-origin: padding-box !important;
   box-sizing: content-box;
   border: 43px solid transparent;
   padding: 1rem;
@@ -23,18 +23,174 @@
   border-image-outset: 0 0 0 0;
   border-image-repeat: stretch stretch;
   /* border-image-source: url('images/border.png'); */
-  border-image-source: url('../../../../../images/border.png');
+  border-image-source: url("../../../../../images/border.png");
 
   /* margin: 0 auto; */
   break-after: page;
 }
 
+@media screen {
+  .CharSheetBody {
+    min-width: 0;
+    min-height: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .CharSheetBody :is(.tw-flex-1, input, fieldset, .stat-container-label) {
+    min-width: 0;
+  }
+
+  .CharSheetBody .stat-container-label,
+  .CharSheetBody .stat-container-input {
+    flex-basis: 7.5rem;
+    white-space: normal;
+  }
+
+  .CharSheetBody .stat-container {
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  .stat-container .RangeInput2 {
+    margin-left: 0.25rem;
+  }
+
+  .CharSheetBody .SelectButton {
+    flex-shrink: 0;
+  }
+
+  .CharSheetBody .PresetSelect {
+    max-width: 100%;
+  }
+
+  .CharSheetBody .SectionHeader img {
+    min-width: 0;
+    height: 1.25rem;
+  }
+
+  .CharSheetBody .SectionHeader {
+    align-items: center;
+  }
+
+  .CharSheetBody .SectionHeader .header-text {
+    flex: 0 1 auto;
+    padding-inline: 0.5rem;
+    overflow-wrap: normal;
+  }
+
+  .CharSheetBody .SectionHeader .line-separator {
+    flex-basis: 0;
+  }
+
+  .CharSheetBody .AddEntityButton {
+    padding: 0.375rem;
+  }
+}
+
+@media screen and (max-width: 53rem) {
+  .CharSheetBody {
+    border-width: 2rem 0.75rem;
+    border-image-width: 2rem 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .CharSheetBody .PresetSelect {
+    position: static;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.25rem;
+  }
+
+  .CharSheetBody > .tw-gap-x-4 {
+    flex-direction: column;
+    row-gap: 1.25rem;
+  }
+
+  .CharSheetBody .stat-container {
+    justify-content: space-between;
+    min-height: 2.75rem;
+    margin-block: 0;
+  }
+
+  .CharSheetBody .stat-container-label,
+  .CharSheetBody .stat-container-input {
+    flex-basis: 8rem;
+    font-size: 1rem;
+  }
+
+  .CharSheetBody :is(input:not([type]), textarea, .ProfileSectionItem label) {
+    font-size: 1rem;
+  }
+
+  .CharSheetBody
+    :is(.SelectButton, .RemoveEntityButton, .HealthInput, .health-column) {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+  }
+
+  .health-stat,
+  .ProfileSectionItem {
+    align-items: center;
+  }
+
+  .CharSheetBody .HealthInput {
+    background-size: 1.5rem auto;
+  }
+
+  .CharSheetBody input:not([type]) {
+    min-height: 2.75rem;
+  }
+
+  .CharSheetBody .RangeInput2 {
+    height: auto;
+    max-width: 100%;
+  }
+
+  .CharSheetBody .rating-grid {
+    --cell-width: min(2.75rem, (100vw - 4rem) / var(--columns));
+    --cell-height: 2.75rem;
+  }
+
+  .CharSheetBody .rating-grid input {
+    background-size: min(1.25rem, 85%) auto;
+  }
+
+  .CharSheetBody .SectionHeader {
+    font-size: 1.125rem;
+  }
+}
+
+@media screen and (max-width: 42rem) {
+  .CharSheetBody .RealmsSection [role="group"] {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .CharSheetBody .ProfileSection {
+    display: block !important;
+  }
+}
+
 @media print {
   html {
-    font-size: 22px;
+    font-size: 12px;
   }
+
   .CharSheetBody {
-    /* width: 100vw;
-    height: 100vh; */
+    min-width: 0;
+  }
+
+  .CharSheetBody :is(.tw-flex-1, input, fieldset) {
+    min-width: 0;
+  }
+
+  .CharSheetBody .stat-container {
+    flex-wrap: wrap;
+  }
+
+  .CharSheetBody:last-child {
+    break-after: auto;
   }
 }

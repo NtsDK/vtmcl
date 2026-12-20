@@ -13,7 +13,7 @@ interface BackgroundsSectionProps extends BackgroundsService, LimitService {
 }
 
 export const BackgroundsSection = memo(function BackgroundsSection(
-  props: BackgroundsSectionProps
+  props: BackgroundsSectionProps,
 ) {
   const { t } = useTranslation();
   const {

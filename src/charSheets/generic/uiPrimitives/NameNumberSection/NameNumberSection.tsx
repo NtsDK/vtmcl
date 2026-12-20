@@ -28,7 +28,9 @@ interface NameNumberSectionProps {
   nameLabel?: ParseKeys;
 }
 
-export function NameNumberSection(props: NameNumberSectionProps): JSX.Element {
+export function NameNumberSection(
+  props: NameNumberSectionProps,
+): import("react").JSX.Element {
   const {
     items,
     addItem,
@@ -57,7 +59,7 @@ export function NameNumberSection(props: NameNumberSectionProps): JSX.Element {
     function setValue(value: number, index: number) {
       setItemValue(index, value);
     },
-    [setItemValue]
+    [setItemValue],
   );
 
   return (

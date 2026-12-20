@@ -12,6 +12,6 @@ export function useNuminaAndTraits(): NuminaAndTraitsService {
       "setNuminaOrTraitValue",
       "numinaAndOtherTraits",
     ],
-    useStore()
+    useStore(),
   );
 }

@@ -1,6 +1,7 @@
 import React from "react";
-import { RangeInput2 } from "../RangeInput2";
 import classnames from "classnames";
+
+import { RangeInput2 } from "../RangeInput2";
 
 import "./RatingPoolSection.css";
 

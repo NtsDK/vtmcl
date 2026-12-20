@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import classnames from "classnames";
 
 import "./CheckListBadge.css";
@@ -8,14 +9,17 @@ interface CheckListBadgeProps {
   className?: string;
 }
 
-export function CheckListBadge(props: CheckListBadgeProps): JSX.Element {
+export function CheckListBadge(
+  props: CheckListBadgeProps,
+): import("react").JSX.Element {
   const { checked, className } = props;
+  const { t } = useTranslation();
   return (
-    <input
+    <span
       className={classnames("CheckListBadge", className)}
-      type="checkbox"
-      checked={checked}
-      readOnly={true}
+      role="img"
+      aria-label={t(checked ? "common.yes" : "common.no")}
+      data-checked={checked}
     />
   );
 }

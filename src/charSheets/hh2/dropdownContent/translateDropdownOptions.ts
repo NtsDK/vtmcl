@@ -9,7 +9,7 @@ import { translateMeritsAndFlaws } from "./resources/meritsAndFlaws";
 export function translateDropdownOptions(
   store: StateStore,
   prevLanguage: string,
-  lng: string
+  lng: string,
 ): void {
   const {
     profile,
@@ -26,27 +26,27 @@ export function translateDropdownOptions(
 
   setProfileItem(
     "nature",
-    translateArchetype(profile.nature, prevLanguage, lng)
+    translateArchetype(profile.nature, prevLanguage, lng),
   );
   setProfileItem(
     "demeanor",
-    translateArchetype(profile.demeanor, prevLanguage, lng)
+    translateArchetype(profile.demeanor, prevLanguage, lng),
   );
   setProfileItem(
     "concept",
-    translateConcept(profile.concept, prevLanguage, lng)
+    translateConcept(profile.concept, prevLanguage, lng),
   );
 
   backgrounds.forEach((background, index) => {
     setBackgroundName(
       index,
-      translateBackground(background.name, prevLanguage, lng)
+      translateBackground(background.name, prevLanguage, lng),
     );
   });
   numinaAndOtherTraits.forEach((numinaOrTrait, index) => {
     setNuminaOrTraitName(
       index,
-      translateNumina(numinaOrTrait.name, prevLanguage, lng)
+      translateNumina(numinaOrTrait.name, prevLanguage, lng),
     );
   });
   merits.forEach((merit, index) => {

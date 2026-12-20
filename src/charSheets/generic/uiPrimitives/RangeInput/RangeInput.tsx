@@ -20,7 +20,7 @@ export function RangeInput(props: RangeInputProps) {
   }
 
   const onClickWrapper: MouseEventHandler<HTMLButtonElement> = function (
-    event
+    event,
   ) {
     const { index } = event.currentTarget.dataset;
     const indexNum = Number(index);

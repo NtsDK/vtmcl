@@ -56,4 +56,14 @@ export const advantages = {
   prop: "Предметы",
   scene: "Места",
   time: "Время",
+
+  spheres: "Сферы",
+  correspondence: "Связи/Данные",
+  entropy: "Энтропия",
+  forces: "Силы",
+  life: "Жизнь",
+  matter: "Материя",
+  mind: "Разум",
+  prime: "Первооснова/Польза",
+  spirit: "Дух/Простр. наука",
 };

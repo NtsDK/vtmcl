@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -21,10 +21,10 @@ import {
   numinaDisplayGroups_ru,
 } from "./resources/numinas";
 import {
-  flaws_ru,
-  merits_ru,
   flaws_en,
+  flaws_ru,
   merits_en,
+  merits_ru,
 } from "./resources/meritsAndFlaws";
 
 export type HH2DropdownOptions = Merge<

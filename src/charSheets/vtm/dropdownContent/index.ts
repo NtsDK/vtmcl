@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -7,33 +7,33 @@ import {
 } from "../../../charSheets/root/domain";
 import { Merge } from "../../../lib/types";
 
-import { archetypes_ru, archetypes_en } from "./resources/archetypes";
+import { archetypes_en, archetypes_ru } from "./resources/archetypes";
 import {
-  v20_backgrounds_ru,
   v20_backgrounds_en,
+  v20_backgrounds_ru,
 } from "./resources/backgrounds";
-import { clanDisplayGroups_ru, clanDisplayGroups_en } from "./resources/clans";
+import { clanDisplayGroups_en, clanDisplayGroups_ru } from "./resources/clans";
 import { concepts_en, concepts_ru } from "./resources/concepts";
 import {
-  disciplinePathDisplayGroups_ru,
   disciplinePathDisplayGroups_en,
+  disciplinePathDisplayGroups_ru,
 } from "./resources/disciplinePaths";
 import {
-  disciplineDisplayGroups_ru,
   disciplineDisplayGroups_en,
+  disciplineDisplayGroups_ru,
 } from "./resources/disciplines";
-import { generations_ru, generations_en } from "./resources/generations";
+import { generations_en, generations_ru } from "./resources/generations";
 import {
-  v20_flaws_ru,
-  v20_merits_ru,
   v20_flaws_en,
+  v20_flaws_ru,
   v20_merits_en,
+  v20_merits_ru,
 } from "./resources/meritsAndFlaws";
-import { paths_ru, paths_en } from "./resources/paths";
+import { paths_en, paths_ru } from "./resources/paths";
 import {
+  ritualDisplayGroups_en,
   ritualDisplayGroups_ru,
   ritualValueOptions,
-  ritualDisplayGroups_en,
 } from "./resources/rituals";
 
 export type VtMDropdownOptions = Merge<

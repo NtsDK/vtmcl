@@ -1,13 +1,13 @@
 import Ajv, { JSONSchemaType } from "ajv";
 import * as R from "ramda";
 
-import { pathsSource } from "./pathsSource";
-
 import {
   generateSequence,
   makeTranslateFunction,
   sortStrArr,
 } from "../../../generic/dropdownContent";
+
+import { pathsSource } from "./pathsSource";
 
 const ajv = new Ajv({
   allErrors: true,
@@ -40,7 +40,7 @@ export const pathEntitySchema: JSONSchemaType<PathEntity> = {
 export const validatePathEntity = ajv.compile(pathEntitySchema);
 
 export function* generatePathEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<PathEntity, void, unknown> {
   for (let value of gen) {
     const [en, ru, groupLine] = value.split("\n").map(R.trim);
@@ -59,13 +59,13 @@ export function* generatePathEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validatePathEntity.errors, null, "  ")
+        JSON.stringify(validatePathEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validatePathEntity.errors, null, "  ")
+          JSON.stringify(validatePathEntity.errors, null, "  "),
       );
     }
     yield el;

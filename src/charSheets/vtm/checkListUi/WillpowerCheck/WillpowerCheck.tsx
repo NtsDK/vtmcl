@@ -1,6 +1,5 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../../generic/checkList";
@@ -14,7 +13,9 @@ interface WillpowerCheckProps {
   className?: string;
 }
 
-export function WillpowerCheck(props: WillpowerCheckProps): JSX.Element {
+export function WillpowerCheck(
+  props: WillpowerCheckProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

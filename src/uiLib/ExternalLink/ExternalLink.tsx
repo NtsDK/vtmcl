@@ -7,8 +7,8 @@ interface ExternalLinkProps {
 }
 
 export function ExternalLink(
-  props: PropsWithChildren<ExternalLinkProps>
-): JSX.Element {
+  props: PropsWithChildren<ExternalLinkProps>,
+): import("react").JSX.Element {
   const { href, children } = props;
 
   return (

@@ -1,14 +1,13 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { useInternalPresetProps } from "../../..";
 import { CheckListItem } from "../../checkListUiPrimitives/CheckListItem";
 import { ABILITY_LIMIT, checkAbilitiesDotLimit } from "../../checkListLogic";
 import {
-  useAbilitiesExtension,
   useAbilities,
+  useAbilitiesExtension,
 } from "../../services/storageAdapter";
 
 interface AbilitiesDotLimitCheckProps {
@@ -16,8 +15,8 @@ interface AbilitiesDotLimitCheckProps {
 }
 
 export function AbilitiesDotLimitCheck(
-  props: AbilitiesDotLimitCheckProps
-): JSX.Element {
+  props: AbilitiesDotLimitCheckProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 
@@ -30,7 +29,7 @@ export function AbilitiesDotLimitCheck(
       abilities,
       abilitiesConfig,
       abilitiesExtension,
-      ABILITY_LIMIT
+      ABILITY_LIMIT,
     );
   }, [abilities, abilitiesConfig, abilitiesExtension]);
 

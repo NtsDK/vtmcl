@@ -1,20 +1,21 @@
 import * as R from "ramda";
+
 import { useStore } from "../../root/services/store";
 import {
-  ProfileService,
-  AttributesService,
-  AbilitiesService,
   AbilitiesExtensionService,
+  AbilitiesService,
+  AlliesAndContactsService,
+  AppearanceService,
+  AttributesService,
   BackgroundsService,
   HealthService,
-  StatusService,
+  HistoryService,
   MeritsNFlawsService,
   NotesService,
-  AlliesAndContactsService,
-  PossessionsService,
-  AppearanceService,
   OtherTraitsService,
-  HistoryService,
+  PossessionsService,
+  ProfileService,
+  StatusService,
   VirtuesService,
 } from "../application/ports";
 
@@ -34,7 +35,7 @@ export function useAbilitiesExtension(): AbilitiesExtensionService {
       "setAbilityExtensionName",
       "setAbilityExtensionValue",
     ],
-    useStore()
+    useStore(),
   );
 }
 
@@ -47,13 +48,13 @@ export function useBackgrounds(): BackgroundsService {
       "setBackgroundValue",
       "removeBackground",
     ],
-    useStore()
+    useStore(),
   );
 }
 export function useHealth(): HealthService {
   return R.pick(
     ["health", "setHealth", "healthChimerical", "setHealthChimerical"],
-    useStore()
+    useStore(),
   );
 }
 export function useStatus(): StatusService {
@@ -71,7 +72,7 @@ export function useMeritsNFlaws(): MeritsNFlawsService {
       "setFlaw",
       "removeFlaw",
     ],
-    useStore()
+    useStore(),
   );
 }
 export function useNotes(): NotesService {
@@ -91,7 +92,7 @@ export function useAppearance(): AppearanceService {
       "characterImage",
       "setCharacterImage",
     ],
-    useStore()
+    useStore(),
   );
 }
 export function useOtherTraits(): OtherTraitsService {
@@ -103,14 +104,14 @@ export function useOtherTraits(): OtherTraitsService {
       "setOtherTraitValue",
       "removeOtherTrait",
     ],
-    useStore()
+    useStore(),
   );
 }
 
 export function useCharHistory(): HistoryService {
   return R.pick(
     ["charHistory", "setCharHistory", "goals", "setGoals"],
-    useStore()
+    useStore(),
   );
 }
 

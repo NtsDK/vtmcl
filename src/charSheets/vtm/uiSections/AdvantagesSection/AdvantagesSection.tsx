@@ -24,7 +24,9 @@ interface AdvantagesSectionProps {
   className?: string;
 }
 
-export function AdvantagesSection(props: AdvantagesSectionProps): JSX.Element {
+export function AdvantagesSection(
+  props: AdvantagesSectionProps,
+): import("react").JSX.Element {
   const { className, backgroundOptions, disciplineOptions } = props;
   const { t } = useTranslation();
 

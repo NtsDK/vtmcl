@@ -46,6 +46,17 @@ import {
   initialHH2State,
   initialNuminaAndOtherTraits,
 } from "../../hh2/services/initialValues";
+import {
+  initialVtM_V3Abilities,
+  initialVtM_V3Profile,
+  initialVtM_V3State,
+} from "../../vtm_v3/services/initialValues";
+import {
+  initialMtAAbilities,
+  initialMtAProfile,
+  initialMtAState,
+  initialSpheres,
+} from "../../mta/services/initialValues";
 
 export const initialPreset: PresetName = "vampire_v20";
 
@@ -54,6 +65,8 @@ export const initialProfile: Profile = {
   ...initialCommonProfile,
   ...initialCtDProfile,
   ...initialHH2Profile,
+  ...initialVtM_V3Profile,
+  ...initialMtAProfile,
 };
 
 export const initialAbilities: Abilities = {
@@ -61,6 +74,8 @@ export const initialAbilities: Abilities = {
   ...initialCtDAbilities,
   ...initialHH2Abilities,
   ...initialVtDAAbilities,
+  ...initialVtM_V3Abilities,
+  ...initialMtAAbilities,
 };
 
 export const initialState: State = {
@@ -68,6 +83,8 @@ export const initialState: State = {
   ...initialCtDState,
   ...initialHH2State,
   ...initialVtDAState,
+  ...initialVtM_V3State,
+  ...initialMtAState,
 };
 
 export const initialCharSheet: CharSheet = {
@@ -97,6 +114,7 @@ export const initialCharSheet: CharSheet = {
   characterImage: initialCharacterImage,
   alliesAndContacts: initialAlliesAndContacts,
   possessions: initialPossessions,
+  spheres: initialSpheres,
 
   arts: initialArts,
   realms: initialRealms,

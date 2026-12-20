@@ -11,11 +11,12 @@ import { DisciplinesCheck } from "../../vtm/checkListUi/DisciplinesCheck";
 import { EXPECTED_DISCIPLINE_DOTS } from "../checkListLogic";
 import { WillpowerCheck } from "../../vtm/checkListUi/WillpowerCheck";
 import { BloodpoolCheck } from "../../vtm/checkListUi/BloodpoolCheck";
+
 import { RoadCheck } from "./RoadCheck";
 
 interface CheckListProps {}
 
-export function CheckList(props: CheckListProps): JSX.Element {
+export function CheckList(props: CheckListProps): import("react").JSX.Element {
   return (
     <ul className="VampireCheckList" tab-index={0}>
       <AttributesCheck className="tw-mx-5 tw-my-3" />

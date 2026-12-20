@@ -1,13 +1,14 @@
 import Ajv, { JSONSchemaType } from "ajv";
 import * as R from "ramda";
+
 import {
+  generateIdEnRuEntities,
   generateSequence,
   makeTranslateFunction,
   sortStrArr,
-  generateIdEnRuEntities,
 } from "../../../generic/dropdownContent";
 
-import { ritualsSource, ritualGroupsSource } from "./ritualsSource";
+import { ritualGroupsSource, ritualsSource } from "./ritualsSource";
 
 // import {
 //   generateIdEnRuEntities,
@@ -68,7 +69,7 @@ export const ritualEntitySchema: JSONSchemaType<RitualEntity> = {
 export const validateRitualEntity = ajv.compile(ritualEntitySchema);
 
 export function* generateRitualEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<RitualEntity, void, unknown> {
   for (let value of gen) {
     const [en, ru, groupLine] = value.split("\n").map(R.trim);
@@ -87,13 +88,13 @@ export function* generateRitualEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validateRitualEntity.errors, null, "  ")
+        JSON.stringify(validateRitualEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validateRitualEntity.errors, null, "  ")
+          JSON.stringify(validateRitualEntity.errors, null, "  "),
       );
     }
     yield el;

@@ -1,9 +1,7 @@
-import { Disciplines, DisciplinePaths, Rituals } from "../domain";
+import { DisciplinePaths, Disciplines, Rituals } from "../domain";
 
 export interface CombinedVtMService
-  extends DisciplinesService,
-    DisciplinePathsService,
-    RitualsService {}
+  extends DisciplinesService, DisciplinePathsService, RitualsService {}
 
 export interface DisciplinesService {
   disciplines: Disciplines;

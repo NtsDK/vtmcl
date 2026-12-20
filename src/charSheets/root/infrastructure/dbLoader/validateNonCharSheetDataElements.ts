@@ -1,4 +1,5 @@
 import { JSONSchemaType } from "ajv";
+
 import { CURRENT_VERSION } from "../../../../constants";
 import { Settings, Version } from "../../../misc/domain";
 // import { Settings, Version } from "../../charSheets/misc/domain";
@@ -21,7 +22,7 @@ import { Settings, Version } from "../../../misc/domain";
 export const versionSchema: JSONSchemaType<Version> = {
   // type: "string",
   type: "string",
-  pattern: CURRENT_VERSION,
+  const: CURRENT_VERSION,
 };
 
 export const settingsSchema: JSONSchemaType<Settings> = {
@@ -30,7 +31,10 @@ export const settingsSchema: JSONSchemaType<Settings> = {
     backgroundColor: { type: "string" },
     charsheetBackColor: { type: "string" },
     charsheetBackImage_v2: { type: "string" },
-    charsheetBackMode: { type: "string" },
+    charsheetBackMode: {
+      type: "string",
+      enum: ["charsheet-image", "charsheet-none", "charsheet-color"],
+    },
   },
   required: [
     "backgroundColor",

@@ -1,6 +1,5 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../../generic/checkList";
@@ -11,7 +10,9 @@ interface BanalityCheckProps {
   className?: string;
 }
 
-export function BanalityCheck(props: BanalityCheckProps): JSX.Element {
+export function BanalityCheck(
+  props: BanalityCheckProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 

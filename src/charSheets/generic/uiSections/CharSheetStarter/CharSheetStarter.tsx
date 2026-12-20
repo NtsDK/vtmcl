@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
-import DocumentTitle from "react-document-title";
 import { useTranslation } from "react-i18next";
 
+import DocumentTitle from "../../../../DocumentTitle";
 import { CURRENT_VERSION } from "../../../../constants";
 import {
   useLimits,
@@ -22,7 +22,9 @@ import {
 
 interface CharSheetStarterProps {}
 
-export function CharSheetStarter(props: CharSheetStarterProps): JSX.Element {
+export function CharSheetStarter(
+  props: CharSheetStarterProps,
+): import("react").JSX.Element {
   const { t } = useTranslation();
 
   const profileService = useProfile();

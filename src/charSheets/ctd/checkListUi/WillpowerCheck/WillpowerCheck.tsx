@@ -1,6 +1,5 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import * as R from "ramda";
 import classnames from "classnames";
 
 import { CheckListItem } from "../../../generic/checkList";
@@ -14,7 +13,9 @@ interface WillpowerCheckProps {
   className?: string;
 }
 
-export function WillpowerCheck(props: WillpowerCheckProps): JSX.Element {
+export function WillpowerCheck(
+  props: WillpowerCheckProps,
+): import("react").JSX.Element {
   const { className } = props;
   const { t } = useTranslation();
 
@@ -24,7 +25,7 @@ export function WillpowerCheck(props: WillpowerCheckProps): JSX.Element {
     <CheckListItem
       className={classnames("WillpowerCheck", className)}
       checked={checkChangelingWillpower(state)}
-      text={t("checklist.c20-willpower-dots", {
+      text={t("checklist.ctd-willpower-dots", {
         value: state.willpowerRating,
         expected: EXPECTED_WILLPOWER_DOTS,
       })}

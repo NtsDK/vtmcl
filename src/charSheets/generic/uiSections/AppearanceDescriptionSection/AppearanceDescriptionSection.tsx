@@ -1,6 +1,5 @@
 import React, { memo } from "react";
 import classnames from "classnames";
-
 import { useTranslation } from "react-i18next";
 
 import { TextAreaSection } from "../../uiPrimitives/TextAreaSection";
@@ -12,7 +11,7 @@ interface AppearanceDescriptionSectionProps extends AppearanceService {
 
 export const AppearanceDescriptionSection = memo(
   function AppearanceDescriptionSection(
-    props: AppearanceDescriptionSectionProps
+    props: AppearanceDescriptionSectionProps,
   ) {
     const { className, appearanceDescription, setAppearanceDescription } =
       props;
@@ -25,10 +24,10 @@ export const AppearanceDescriptionSection = memo(
         value={appearanceDescription}
         className={classnames(
           "tw-outline-1 tw-outline tw-outline-slate-700",
-          className
+          className,
         )}
         rows={8}
       />
     );
-  }
+  },
 );

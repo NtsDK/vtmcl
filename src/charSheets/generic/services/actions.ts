@@ -28,17 +28,17 @@ const stringValues = [
 ] as const;
 
 function generateStringMutators<T extends readonly any[]>(
-  arr: T
+  arr: T,
 ): {
   [key in T[number] as `set${Capitalize<key>}`]: (
     state: CharSheet,
-    [value]: [string]
+    [value]: [string],
   ) => CharSheet;
 } {
   return arr.reduce((acc, itemName) => {
     acc[`set${capitalize(itemName)}`] = (
       state: CharSheet,
-      [value]: [string]
+      [value]: [string],
     ): CharSheet => {
       return mutateObj(state, itemName, value);
     };
@@ -59,17 +59,21 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
   ...res,
   setProfileItem(
     state: CharSheet,
-    [itemName, value]: [keyof Profile, string]
+    [itemName, value]: [keyof Profile, string],
   ): CharSheet {
-    return mutateObj(
-      state,
-      "profile",
-      mutateObj(state.profile, itemName, value)
-    );
+    const profile = mutateObj(state.profile, itemName, value);
+    const next = mutateObj(state, "profile", profile);
+    if (itemName === "generation") {
+      const limit = getLimits(next).bloodPerTurnLimit;
+      if (limit !== getLimits(state).bloodPerTurnLimit) {
+        next.state = { ...state.state, bloodPerTurn: String(limit) };
+      }
+    }
+    return next;
   },
   setAttribute(
     state: CharSheet,
-    [attributeName, value]: [keyof Attributes, number]
+    [attributeName, value]: [keyof Attributes, number],
   ): CharSheet {
     const limits = getLimits(state);
     return mutateObj(
@@ -78,13 +82,13 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
       mutateObj(
         state.attributes,
         attributeName,
-        applyRange(0, limits.parameterLimit, value)
-      )
+        applyRange(0, limits.parameterLimit, value),
+      ),
     );
   },
   setAbility(
     state: CharSheet,
-    [abilityName, value]: [keyof Abilities, number]
+    [abilityName, value]: [keyof Abilities, number],
   ): CharSheet {
     const limits = getLimits(state);
     return mutateObj(
@@ -93,71 +97,74 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
       mutateObj(
         state.abilities,
         abilityName,
-        applyRange(0, limits.parameterLimit, value)
-      )
+        applyRange(0, limits.parameterLimit, value),
+      ),
     );
   },
   setAbilityExtensionName(
     state: CharSheet,
-    [abilityName, name]: [AbilitiesExtensionName, string]
+    [abilityName, name]: [AbilitiesExtensionName, string],
   ): CharSheet {
     return mutateObj(
       state,
       "abilitiesExtension",
-      mutateObj(state.abilitiesExtension, abilityName, name)
+      mutateObj(state.abilitiesExtension, abilityName, name),
     );
   },
   setAbilityExtensionValue(
     state: CharSheet,
-    [abilityValue, value]: [AbilitiesExtensionValue, number]
+    [abilityValue, value]: [AbilitiesExtensionValue, number],
   ): CharSheet {
     return mutateObj(
       state,
       "abilitiesExtension",
-      mutateObj(state.abilitiesExtension, abilityValue, value)
+      mutateObj(state.abilitiesExtension, abilityValue, value),
     );
   },
 
   setHealth(
     state: CharSheet,
-    [healthName, value]: [keyof Health, number]
+    [healthName, value]: [keyof Health, number],
   ): CharSheet {
     return mutateObj(
       state,
       "health",
-      mutateObj(state.health, healthName, applyRange(0, 3, value))
+      mutateObj(state.health, healthName, applyRange(0, 3, value)),
     );
   },
   setHealthChimerical(
     state: CharSheet,
-    [healthName, value]: [keyof Health, number]
+    [healthName, value]: [keyof Health, number],
   ): CharSheet {
     return mutateObj(
       state,
       "healthChimerical",
-      mutateObj(state.healthChimerical, healthName, applyRange(0, 3, value))
+      mutateObj(state.healthChimerical, healthName, applyRange(0, 3, value)),
     );
   },
 
   setState<T extends keyof State>(
     state: CharSheet,
-    [stateName, value]: [T, State[T]]
+    [stateName, value]: [T, State[T]],
   ): CharSheet {
     const limits = getLimits(state);
     if (typeof value === "number") {
+      let max = 10;
+      if (stateName === "bloodpool") {
+        max = limits.bloodpool;
+      }
+      if (stateName === "paradox" || stateName === "quintessence") {
+        max = 20;
+      }
       return mutateObj(state, "state", {
         ...state.state,
-        [stateName]: applyRange(
-          0,
-          stateName === "bloodpool" ? limits.bloodpool : 10,
-          value
-        ),
+        [stateName]: applyRange(0, max, value),
       });
     } else {
       return mutateObj(
         state,
         "state",
-        mutateObj(state.state, stateName, value)
+        mutateObj(state.state, stateName, value),
       );
     }
   },
@@ -186,19 +193,19 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
     return mutateObj(
       state,
       "backgrounds",
-      R.append({ name: "", value: 0 }, state.backgrounds)
+      R.append({ name: "", value: 0 }, state.backgrounds),
     );
   },
   removeBackground(state: CharSheet, [index]: [number]): CharSheet {
     return mutateObj(
       state,
       "backgrounds",
-      R.remove(index, 1, state.backgrounds)
+      R.remove(index, 1, state.backgrounds),
     );
   },
   setBackgroundName(
     state: CharSheet,
-    [index, name]: [number, string]
+    [index, name]: [number, string],
   ): CharSheet {
     return mutateObj(
       state,
@@ -209,13 +216,13 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
           ...state.backgrounds[index],
           name,
         },
-        state.backgrounds
-      )
+        state.backgrounds,
+      ),
     );
   },
   setBackgroundValue(
     state: CharSheet,
-    [index, value]: [number, number]
+    [index, value]: [number, number],
   ): CharSheet {
     const limits = getLimits(state);
     return mutateObj(
@@ -227,8 +234,8 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
           ...state.backgrounds[index],
           value: applyRange(0, limits.parameterLimit, value),
         },
-        state.backgrounds
-      )
+        state.backgrounds,
+      ),
     );
   },
 
@@ -236,19 +243,19 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
     return mutateObj(
       state,
       "otherTraits",
-      R.append({ name: "", value: 0 }, state.otherTraits)
+      R.append({ name: "", value: 0 }, state.otherTraits),
     );
   },
   removeOtherTrait(state: CharSheet, [index]: [number]): CharSheet {
     return mutateObj(
       state,
       "otherTraits",
-      R.remove(index, 1, state.otherTraits)
+      R.remove(index, 1, state.otherTraits),
     );
   },
   setOtherTraitName(
     state: CharSheet,
-    [index, name]: [number, string]
+    [index, name]: [number, string],
   ): CharSheet {
     return mutateObj(
       state,
@@ -259,13 +266,13 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
           ...state.otherTraits[index],
           name,
         },
-        state.otherTraits
-      )
+        state.otherTraits,
+      ),
     );
   },
   setOtherTraitValue(
     state: CharSheet,
-    [index, value]: [number, number]
+    [index, value]: [number, number],
   ): CharSheet {
     const limits = getLimits(state);
     return mutateObj(
@@ -277,18 +284,18 @@ export const genericActions: ServiceToActions<CombinedGenericService> = {
           ...state.otherTraits[index],
           value: applyRange(0, limits.parameterLimit, value),
         },
-        state.otherTraits
-      )
+        state.otherTraits,
+      ),
     );
   },
   setVirtue(
     state: CharSheet,
-    [virtueName, value]: [keyof Virtues, number]
+    [virtueName, value]: [keyof Virtues, number],
   ): CharSheet {
     return mutateObj(
       state,
       "virtues",
-      mutateObj(state.virtues, virtueName, applyRange(1, 5, value))
+      mutateObj(state.virtues, virtueName, applyRange(1, 5, value)),
     );
   },
 };

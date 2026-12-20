@@ -2,8 +2,8 @@ import * as R from "ramda";
 
 import { useStore } from "../../root/services/store";
 import {
-  DisciplinesService,
   DisciplinePathsService,
+  DisciplinesService,
   RitualsService,
 } from "../application/ports";
 
@@ -16,7 +16,7 @@ export function useDisciplines(): DisciplinesService {
       "setDisciplineName",
       "setDisciplineValue",
     ],
-    useStore()
+    useStore(),
   );
 }
 export function useDisciplinePaths(): DisciplinePathsService {
@@ -28,12 +28,12 @@ export function useDisciplinePaths(): DisciplinePathsService {
       "setDisciplinePathName",
       "setDisciplinePathValue",
     ],
-    useStore()
+    useStore(),
   );
 }
 export function useRituals(): RitualsService {
   return R.pick(
     ["rituals", "addRitual", "setRitualName", "setRitualLevel", "removeRitual"],
-    useStore()
+    useStore(),
   );
 }

@@ -1,68 +1,198 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
-
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @font-face {
   font-family: "CentSchbkCyrill";
-  src: url('../images/CentSchbkCyrill.ttf') format("truetype");
+  src: url("../images/CentSchbkCyrill.ttf") format("truetype");
 }
 
 body {
-  font-family: CentSchbkCyrill,Helvetica Neue,Helvetica,Arial,sans-serif;
+  font-family:
+    CentSchbkCyrill,
+    Helvetica Neue,
+    Helvetica,
+    Arial,
+    sans-serif;
 }
 
-.custom-btn-bg-color {
-  background-color: #337ab7;
+:root {
+  --ink: #212529;
+  --slate: #495057;
+  --paper: #f8f9fa;
+  --nav-blue: #245c8d;
+  --focus-blue: #003e77;
+  --panel-bg: var(--paper);
+  --action-bg: var(--nav-blue);
+  --sheet-width: 53rem;
+  --panel-width: clamp(16rem, 19vw, 22rem);
 }
-/* style={{backgroundColor: '#337ab7'}} */
-/* style={{backgroundColor: '#007bff'}} */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  color: var(--ink);
+}
+
+.app-panel {
+  background: var(--panel-bg);
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.app :is(button, select, input[type="radio"], input[type="color"]):enabled,
+.app .form-check-label {
+  cursor: pointer;
+}
+
+.app :disabled {
+  cursor: not-allowed;
+}
+
+:is(.app, .modal) :focus-visible,
+.RangeInput2:has(.tw-sr-only:focus-visible) {
+  outline: 3px solid var(--focus-blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+  z-index: 1;
+}
+
+.app
+  :is(
+    .nav-link,
+    .dropdown-item,
+    .accordion-toggle,
+    .panel-toggle
+  ):focus-visible {
+  outline-offset: -4px;
+}
+
+.app .nav-link.active:focus-visible {
+  outline-color: white;
+}
+
+.app .custom-btn-bg-color {
+  --bs-btn-bg: var(--action-bg);
+  --bs-btn-border-color: var(--action-bg);
+  --bs-btn-hover-bg: var(--focus-blue);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-disabled-bg: var(--slate);
+  --bs-btn-disabled-border-color: var(--slate);
+  --bs-btn-disabled-opacity: 1;
+  min-height: 2.75rem;
+  white-space: normal;
+}
+
+.CharSheetPage {
+  display: flex;
+}
+
+.sheet-pages {
+  width: min(100%, var(--sheet-width));
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.GameUtilsPanel {
+  width: var(--panel-width);
+}
+
+.GameUtilsPanel > .accordion {
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+.GameUtilsPanel .CheckListItem {
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.GameUtilsPanel .CheckListItem > div {
+  flex-basis: 12rem;
+}
+
+.FreebiePointsPanel .tw-justify-around {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.FreebiePointsPanel .tw-w-52 {
+  max-width: 100%;
+}
+
+.AboutPage,
+.InstructionPage {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.AboutPage table {
+  overflow-wrap: normal;
+}
+
+.InstructionPage iframe {
+  width: min(100%, 40rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.app .storage-warning {
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
+.ErrorNotification {
+  position: fixed;
+  inset: auto 1rem 0 auto;
+  width: min(24rem, 100% - 2rem);
+  max-height: 40dvh;
+  overflow: auto;
+  z-index: 1050;
+}
+
+@media screen and (max-width: 86rem) {
+  .CharSheetPage {
+    display: block;
+  }
+
+  .GameUtilsPanel {
+    width: 100%;
+  }
+
+  .GameUtilsPanel > .accordion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    background: var(--panel-bg);
+    max-height: none;
+  }
+
+  .GameUtilsPanel .tw-max-w-sm {
+    max-width: none;
+  }
+}
+
+@media screen and (max-width: 68rem) {
+  .app {
+    display: block;
+  }
+}
+
+@media screen and (max-width: 42rem) {
+  .GameUtilsPanel > .accordion {
+    display: block;
+  }
+}
+
+@media print {
+  .app,
+  .CharSheetPage {
+    display: block;
+  }
+
+  .sheet-pages {
+    width: auto;
+    margin: 0;
+  }
+}

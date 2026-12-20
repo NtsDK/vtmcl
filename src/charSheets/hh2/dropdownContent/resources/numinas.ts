@@ -1,14 +1,14 @@
 import Ajv, { JSONSchemaType } from "ajv";
 import * as R from "ramda";
 
-import { numinaGroupsSource, numinaSource } from "./numinaSource";
-
 import {
   generateIdEnRuEntities,
   generateSequence,
   makeTranslateFunction,
   sortStrArr,
 } from "../../../generic/dropdownContent";
+
+import { numinaGroupsSource, numinaSource } from "./numinaSource";
 
 const ajv = new Ajv({
   allErrors: true,
@@ -41,7 +41,7 @@ export const numinaEntitySchema: JSONSchemaType<NuminaEntity> = {
 export const validateNuminaEntity = ajv.compile(numinaEntitySchema);
 
 export function* generateNuminaEntities(
-  gen: Generator<string, void, unknown>
+  gen: Generator<string, void, unknown>,
 ): Generator<NuminaEntity, void, unknown> {
   for (let value of gen) {
     const [en, ru, groupName] = value.split("\n").map(R.trim);
@@ -56,13 +56,13 @@ export function* generateNuminaEntities(
       console.error(
         "Parse resource error",
         el,
-        JSON.stringify(validateNuminaEntity.errors, null, "  ")
+        JSON.stringify(validateNuminaEntity.errors, null, "  "),
       );
       throw new Error(
         "Parse resource error: " +
           el +
           ", " +
-          JSON.stringify(validateNuminaEntity.errors, null, "  ")
+          JSON.stringify(validateNuminaEntity.errors, null, "  "),
       );
     }
     yield el;

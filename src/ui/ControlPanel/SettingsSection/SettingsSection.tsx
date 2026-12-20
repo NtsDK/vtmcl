@@ -1,14 +1,17 @@
-import React, { ChangeEvent } from "react";
+import React from "react";
 import Form from "react-bootstrap/cjs/Form";
 import Button from "react-bootstrap/cjs/Button";
 import { useTranslation } from "react-i18next";
 
+import { useImageUpload } from "../../useImageUpload";
 import { initialSettings } from "../../../charSheets/misc/services/initialValues";
 import { useSettings } from "../../../charSheets/misc/services/storageAdapter";
 
 interface SettingsSectionProps {}
 
-export function SettingsSection(props: SettingsSectionProps): JSX.Element {
+export function SettingsSection(
+  props: SettingsSectionProps,
+): import("react").JSX.Element {
   const { t } = useTranslation();
   const {
     settings,
@@ -18,18 +21,7 @@ export function SettingsSection(props: SettingsSectionProps): JSX.Element {
     setCharsheetBackImage,
   } = useSettings();
 
-  function readImage(event: ChangeEvent<HTMLInputElement>): void {
-    const reader = new FileReader();
-    reader.onload = (readerEvent) => {
-      const imageData = readerEvent.target?.result;
-      if (typeof imageData === "string") {
-        setCharsheetBackImage(imageData);
-      }
-    };
-    if (event.target.files && event.target.files[0]) {
-      reader.readAsDataURL(event.target.files[0]);
-    }
-  }
+  const readImage = useImageUpload(setCharsheetBackImage);
 
   return (
     <div className="SettingsSection">
@@ -99,6 +91,7 @@ export function SettingsSection(props: SettingsSectionProps): JSX.Element {
               </span>
               <input
                 type="file"
+                accept="image/*"
                 className="charsheet-background-image-input"
                 onChange={readImage}
                 disabled={settings.charsheetBackMode !== "charsheet-image"}

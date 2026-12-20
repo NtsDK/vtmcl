@@ -1,4 +1,4 @@
-import Ajv, { JSONSchemaType } from "ajv";
+import { JSONSchemaType } from "ajv";
 
 import { Abilities, AbilitiesExtension } from "../../domain";
 
@@ -44,6 +44,18 @@ const abilitiesProps: Record<keyof Abilities, { type: "number" }> = {
   hearthWisdom: { type: "number" },
   seneschal: { type: "number" },
   theology: { type: "number" },
+
+  dodge: { type: "number" },
+  linguistics: { type: "number" },
+  security: { type: "number" },
+
+  art: { type: "number" },
+  martialArts: { type: "number" },
+  meditation: { type: "number" },
+  research: { type: "number" },
+  cosmology: { type: "number" },
+  esoterica: { type: "number" },
+  enigmas_mta: { type: "number" },
 };
 
 export const abilitiesSchema: JSONSchemaType<Abilities> = {
